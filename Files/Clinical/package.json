@@ -1,0 +1,19 @@
+{
+  "name": "clinic-appointment-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Clinic Appointment and Intake Summary System (MERN)",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -n SERVER,CLIENT -c green,cyan \"npm:server\" \"npm:client\"",
+    "server": "npm run dev --prefix server",
+    "client": "npm run dev --prefix client",
+    "seed": "npm run seed --prefix server",
+    "install:all": "npm install && npm install --prefix server && npm install --prefix client",
+    "test:server": "npm test --prefix server",
+    "build:client": "npm run build --prefix client"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}

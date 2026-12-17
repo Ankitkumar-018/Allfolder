@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Harmonium – Hare Krishna Mahamantra</title>
+  <style>
+    :root{
+      --bg1:#0f1020; --bg2:#1a1f3b; --accent:#ffd166; --accent2:#ff9f1c; --ink:#f7f7ff;
+      --key-white:#fafafa; --key-black:#222; --key-active:#8ecae6; --panel:#2b2e4a;
+      --glass: rgba(255,255,255,0.06);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans", Arial;
+      color:var(--ink);
+      background: radial-gradient(1200px 600px at 20% -10%, #2a2a72 0%, transparent 60%),
+                  radial-gradient(1000px 700px at 120% 20%, #0b8793 0%, transparent 60%),
+                  linear-gradient(160deg, var(--bg1), var(--bg2));
+      overflow-x:hidden;
+    }
+    /* Subtle animated mantra background */
+    .mantra-bg{
+      position:fixed; inset:0; pointer-events:none; opacity:0.07; mix-blend:overlay;
+      display:grid; place-items:center; 
+      animation: float 20s linear infinite alternate;
+    }
+    .mantra-bg .text{
+      font-weight:800; letter-spacing:0.2em; text-transform:uppercase;
+      font-size: clamp(2rem, 8vw, 8rem);
+      text-align:center; line-height:1.2;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.5);
+      white-space:pre-line;
+    }
+    @keyframes float{ from{ transform:translateY(-2%) rotate(-1deg);} to{ transform:translateY(2%) rotate(1deg);} }
+
+    .container{max-width:1100px; margin:0 auto; padding:24px; position:relative;}
+    header{
+      display:flex; align-items:center; gap:16px; justify-content:space-between; flex-wrap:wrap;
+      background: var(--glass); border:1px solid rgba(255,255,255,0.08); backdrop-filter: blur(8px);
+      padding:14px 18px; border-radius:16px; box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+    .brand{display:flex; align-items:center; gap:12px}
+    .logo{
+      width:46px; height:46px; border-radius:12px; background: conic-gradient(from 210deg, #ff9f1c, #ffd166, #06d6a0, #118ab2, #ef476f, #ff9f1c);
+      box-shadow: inset 0 0 14px rgba(255,255,255,0.3), 0 6px 16px rgba(0,0,0,0.3);
+    }
+    h1{margin:0; font-size: clamp(1.1rem, 2.4vw, 1.8rem)}
+    .controls{display:flex; gap:12px; flex-wrap:wrap; align-items:center}
+    .chip{background:var(--glass); border:1px solid rgba(255,255,255,0.12); padding:8px 12px; border-radius:999px}
+    label{font-size:0.9rem; opacity:0.9}
+    input[type="range"]{accent-color:var(--accent);}
+    button{
+      all:unset; background:linear-gradient(180deg, #ffb703, #fb8500);
+      color:#1d1300; font-weight:800; padding:10px 14px; border-radius:12px; cursor:pointer;
+      box-shadow:0 6px 0 rgba(0,0,0,0.25), 0 10px 24px rgba(251,133,0,0.35);
+      transition: transform .08s ease, box-shadow .2s ease; user-select:none;
+    }
+    button:hover{ transform: translateY(-1px) }
+    button:active{ transform: translateY(1px) }
+    .sec{margin-top:18px}
+
+    /* Harmonium */
+    .harmonium{
+      position:relative; display:grid; grid-template-columns: 18px 1fr 18px; gap:0;
+      background:linear-gradient(160deg, #3a3f65, #16182a);
+      border:1px solid rgba(255,255,255,0.12); border-radius:20px; padding:16px; margin-top:18px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+    .bellows{ background: repeating-linear-gradient( 90deg, #111 0 6px, #222 6px 12px );
+      border-radius:14px; margin:6px; transition: transform .18s ease;
+    }
+    .bellows.left{ box-shadow: inset -6px 0 18px rgba(255,255,255,0.08)}
+    .bellows.right{ box-shadow: inset 6px 0 18px rgba(255,255,255,0.08)}
+    .harmonium.playing .bellows.left{ transform: scaleX(1.06) }
+    .harmonium.playing .bellows.right{ transform: scaleX(0.94) }
+
+    .deck{
+      background:linear-gradient(180deg, #492e17, #2f1c0d);
+      border:1px solid rgba(255,255,255,0.12); border-radius:14px; padding:14px; margin:0 8px;
+      box-shadow: inset 0 4px 24px rgba(0,0,0,0.4);
+    }
+
+    .keys-wrap{ position:relative; height:260px; }
+    .black-keys, .white-keys{ position:absolute; left:0; right:0; display:flex; height:100% }
+
+    .white-keys{ gap:2px; align-items:flex-end; padding:0 8px 8px}
+    .white-key{
+      flex:1; background:linear-gradient(180deg, var(--key-white), #e6e6e6);
+      border-radius:0 0 10px 10px; height:94%; border:1px solid #d0d0d0; position:relative;
+      box-shadow: inset 0 -4px 0 rgba(0,0,0,0.1), 0 10px 20px rgba(0,0,0,0.25);
+      transition: transform .05s ease; cursor:pointer; user-select:none;
+    }
+    .white-key:active, .white-key.active{ transform: translateY(2px) }
+    .white-key .label{ position:absolute; bottom:10px; left:50%; transform:translateX(-50%); font-size:.8rem; color:#333 }
+
+    .black-keys{ gap:0; align-items:flex-start; padding:8px 16px; pointer-events:none }
+    .black-key{
+      width:6.5%; margin:0 1.7%; height:58%; background:linear-gradient(180deg, #333, #111);
+      border:1px solid #000; border-radius:0 0 8px 8px; position:relative; z-index:3;
+      box-shadow: inset 0 -4px 0 rgba(255,255,255,0.06), 0 10px 24px rgba(0,0,0,0.5);
+      pointer-events:auto; cursor:pointer; transition: transform .05s ease;
+    }
+    .black-key:active, .black-key.active{ transform: translateY(2px) }
+    .black-key .label{ position:absolute; bottom:8px; left:50%; transform:translateX(-50%); font-size:.7rem; color:#ddd }
+
+    .legend{ display:flex; gap:12px; flex-wrap:wrap; margin-top:10px; opacity:0.9 }
+    .legend .kbd{padding:4px 8px; border-radius:8px; background:#00000030; border:1px solid #ffffff20;}
+
+    .lyrics{
+      margin-top:14px; background:var(--glass); border:1px solid rgba(255,255,255,0.1); border-radius:14px; padding:12px 14px;
+      line-height:1.65; font-weight:600; text-align:center;
+    }
+    .lyrics .part{opacity:.8}
+    .lyrics .active{opacity:1; outline: none; background: linear-gradient(90deg, transparent, rgba(255,255,255,.08), transparent);
+      border-radius:8px; padding:2px 6px}
+
+    footer{ margin:28px auto 12px; text-align:center; opacity:.8; font-size:.9rem }
+    a{ color: #ffd166 }
+  </style>
+</head>
+<body>
+  <div class="mantra-bg" aria-hidden="true">
+    <div class="text">HARE KRISHNA\nHARE KRISHNA\nKRISHNA KRISHNA\nHARE HARE\nHARE RAMA\nHARE RAMA\nRAMA RAMA\nHARE HARE</div>
+  </div>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <h1>Interactive Harmonium • Hare Krishna Mahamantra</h1>
+      </div>
+      <div class="controls">
+        <div class="chip"><label>Volume <input id="vol" type="range" min="0" max="1" step="0.01" value="0.7"></label></div>
+        <div class="chip"><label>Octave <input id="oct" type="range" min="2" max="6" step="1" value="4"></label></div>
+        <div class="chip"><label>Tempo (BPM) <input id="bpm" type="range" min="60" max="160" step="1" value="96"></label></div>
+        <button id="playSeq" title="Play Hare Krishna Mahamantra">▶️ Play Mantra</button>
+        <button id="stopSeq" title="Stop">⏹ Stop</button>
+        <button id="sustain" title="Toggle Sustain">🎹 Sustain</button>
+      </div>
+    </header>
+
+    <section class="sec harmonium" id="harmonium">
+      <div class="bellows left"></div>
+      <div class="deck">
+        <div class="keys-wrap" id="keysWrap">
+          <div class="white-keys" id="whiteKeys"></div>
+          <div class="black-keys" id="blackKeys"></div>
+        </div>
+        <div class="legend">
+          <div class="kbd">Keyboard: Z S X D C V G B H N J M for white/black keys (like a piano)</div>
+          <div class="kbd">Click or press keys to play</div>
+        </div>
+        <div class="lyrics" id="lyrics"></div>
+      </div>
+      <div class="bellows right"></div>
+    </section>
+
+    <footer>
+      Made with the Web Audio API. Designed for desktop and mobile. Background features the Mahamantra. 🙏
+    </footer>
+  </div>
+
+<script>
+// ===== Utilities =====
+const noteFreq = (note)=>{ // e.g., C4 -> frequency
+  const map = {C:0, 'C#':1, Db:1, D:2, 'D#':3, Eb:3, E:4, F:5, 'F#':6, Gb:6, G:7, 'G#':8, Ab:8, A:9, 'A#':10, Bb:10, B:11};
+  const m = note.match(/([A-G]#?b?)(\d)/); if(!m) return null; const n = map[m[1]]; const o = +m[2];
+  const semis = n + (o - 4) * 12; return 440 * Math.pow(2, (semis - 9) / 12);
+};
+
+// Build key layout for 2 octaves C..B (C to B, white keys total = 14)
+const WHITE_ORDER = ['C','D','E','F','G','A','B'];
+const BLACK_MAP = { 'C':'C#', 'D':'D#', 'E':null, 'F':'F#', 'G':'G#', 'A':'A#', 'B':null };
+
+const ctx = new (window.AudioContext || window.webkitAudioContext)();
+const master = ctx.createGain(); master.gain.value = 0.7; master.connect(ctx.destination);
+
+// Gentle stereo widening
+const merger = new ChannelMergerNode(ctx, {numberOfInputs:2});
+const splitter = new ChannelSplitterNode(ctx, {numberOfOutputs:2});
+master.disconnect(); master.connect(splitter); splitter.connect(merger,0,0); splitter.connect(merger,1,1); merger.connect(ctx.destination);
+
+let sustainOn = false; const active = new Map();
+const harmoniumEl = document.getElementById('harmonium');
+
+function makeVoice(freq){
+  const g = ctx.createGain(); g.gain.value = 0;
+  const lpf = ctx.createBiquadFilter(); lpf.type='lowpass'; lpf.frequency.value = 1600; lpf.Q.value = 0.7;
+  const osc1 = ctx.createOscillator(); osc1.type='sawtooth'; osc1.frequency.value = freq;
+  const osc2 = ctx.createOscillator(); osc2.type='sawtooth'; osc2.frequency.value = freq * 2; // 2nd harmonic for reed brightness
+  osc2.detune.value = 5; // slight detune
+
+  // very gentle vibrato
+  const lfo = ctx.createOscillator(); lfo.frequency.value = 5.2; const lfoGain = ctx.createGain(); lfoGain.gain.value = 3;
+  lfo.connect(lfoGain); lfoGain.connect(osc1.detune); lfo.start();
+
+  osc1.connect(lpf); osc2.connect(lpf); lpf.connect(g); g.connect(master);
+  osc1.start(); osc2.start();
+
+  return { g, stop(){ try{ osc1.stop(); osc2.stop(); }catch{} } };
+}
+
+function envOn(voice){
+  const now = ctx.currentTime; const g = voice.g.gain; harmoniumEl.classList.add('playing');
+  g.cancelScheduledValues(now); g.setValueAtTime(g.value, now);
+  g.linearRampToValueAtTime(1.0, now + 0.03); // quick attack
+  g.linearRampToValueAtTime(0.85, now + 0.2); // slight decay
+}
+function envOff(voice){
+  const now = ctx.currentTime; const g = voice.g.gain;
+  const rel = sustainOn ? 0.5 : 0.18; g.cancelScheduledValues(now);
+  g.setTargetAtTime(0.0001, now, rel);
+  setTimeout(()=>{ if(g.value < 0.002) harmoniumEl.classList.remove('playing'); }, 220);
+}
+
+function press(note){
+  const id = note;
+  if(active.has(id)) return;
+  const f = noteFreq(note);
+  const v = makeVoice(f);
+  active.set(id, v);
+  envOn(v);
+  highlightKey(id, true);
+}
+function release(note){
+  const id = note; const v = active.get(id); if(!v) return;
+  if(!sustainOn){ envOff(v); setTimeout(()=>{ v.stop(); }, 400); active.delete(id); highlightKey(id, false); }
+}
+
+// ===== Build UI Keys =====
+const whiteKeysContainer = document.getElementById('whiteKeys');
+const blackKeysContainer = document.getElementById('blackKeys');
+const lyricsEl = document.getElementById('lyrics');
+
+let baseOct = 4; // controlled by slider
+function buildKeys(){
+  whiteKeysContainer.innerHTML = ''; blackKeysContainer.innerHTML='';
+  const whites = [];
+  for(let o=baseOct; o<baseOct+2; o++){
+    for(const w of WHITE_ORDER){ whites.push(`${w}${o}`); }
+  }
+  // add final C top for completion
+  whites.push(`C${baseOct+2}`); // 15 whites total
+
+  // Render white keys
+  whites.forEach(w=>{
+    const k = document.createElement('div'); k.className='white-key'; k.dataset.note=w; k.innerHTML = `<div class="label">${w}</div>`;
+    k.onpointerdown = e=>{ e.preventDefault(); press(w); };
+    k.onpointerup = e=>{ e.preventDefault(); release(w); };
+    k.onpointerleave = e=>{ e.preventDefault(); release(w); };
+    whiteKeysContainer.appendChild(k);
+  });
+
+  // Render black keys by scanning whites and inserting where needed
+  const blackOrder = [];
+  for(let i=0;i<whites.length;i++){
+    const w = whites[i].replace(/\d+$/, ''); const o = +whites[i].match(/(\d+)/)[1];
+    const b = BLACK_MAP[w];
+    if(b){ blackOrder.push(`${b}${o}`); }
+  }
+  blackOrder.forEach((b,i)=>{
+    // create gaps at positions after E and B (no black)
+    const name = b.replace(/\d+$/, ''); if(name==='C#' || name==='D#' || name==='F#' || name==='G#' || name==='A#'){
+      const k = document.createElement('div'); k.className='black-key'; k.dataset.note=b; k.innerHTML = `<div class="label">${b}</div>`;
+      k.onpointerdown = e=>{ e.preventDefault(); press(b); };
+      k.onpointerup = e=>{ e.preventDefault(); release(b); };
+      k.onpointerleave = e=>{ e.preventDefault(); release(b); };
+      blackKeysContainer.appendChild(k);
+    }
+  });
+}
+
+buildKeys();
+
+function highlightKey(n, on){
+  const el = document.querySelector(`[data-note="${n}"]`); if(!el) return; el.classList.toggle('active', !!on);
+}
+
+// ===== Controls =====
+const vol = document.getElementById('vol'); vol.addEventListener('input', ()=>{ master.gain.value = parseFloat(vol.value); });
+const oct = document.getElementById('oct'); oct.addEventListener('input', ()=>{ baseOct = parseInt(oct.value); buildKeys(); bindKeyboard(); });
+const sustainBtn = document.getElementById('sustain'); sustainBtn.addEventListener('click', ()=>{ sustainOn = !sustainOn; sustainBtn.style.filter = sustainOn? 'brightness(1.05) drop-shadow(0 0 8px #ffd166)' : 'none'; });
+
+// ===== Keyboard Mapping (like many web pianos) =====
+let keyMap = {};
+function bindKeyboard(){
+  const whites = document.querySelectorAll('.white-key');
+  const blacks = document.querySelectorAll('.black-key');
+  const whiteNotes = Array.from(whites).map(k=>k.dataset.note);
+  const blackNotes = Array.from(blacks).map(k=>k.dataset.note);
+  const whiteKeys = ['z','x','c','v','b','n','m',',','.','/','q','w','e','r','t','y'];
+  const blackKeys = ['s','d','g','h','j','2','3','5','6','7'];
+  keyMap = {};
+  whiteNotes.forEach((n,i)=>{ if(whiteKeys[i]) keyMap[whiteKeys[i]] = n; });
+  blackNotes.forEach((n,i)=>{ if(blackKeys[i]) keyMap[blackKeys[i]] = n; });
+}
+bindKeyboard();
+
+window.addEventListener('keydown', (e)=>{
+  if(e.repeat) return; const k = e.key.toLowerCase(); const n = keyMap[k]; if(n){ press(n); }
+});
+window.addEventListener('keyup', (e)=>{
+  const k = e.key.toLowerCase(); const n = keyMap[k]; if(n){ release(n); }
+});
+
+// ===== Mahamantra Sequencer =====
+const bpmEl = document.getElementById('bpm');
+function beatLen(){ return 60/parseInt(bpmEl.value); }
+
+// Simple, soothing melody in C major (you can tweak notes if you prefer another tune)
+const mantraPhrases = [
+  {text:'Hare Krishna Hare Krishna', notes:[ 'G4','A4','G4','E4',  'G4','A4','G4','E4' ]},
+  {text:'Krishna Krishna Hare Hare', notes:[ 'E4','F4','E4','D4',  'C4','D4','E4','(rest)' ]},
+  {text:'Hare Rama Hare Rama', notes:[ 'G4','A4','G4','E4',  'G4','A4','G4','E4' ]},
+  {text:'Rama Rama Hare Hare', notes:[ 'E4','F4','E4','D4',  'C4','D4','C4','(rest)' ]},
+];
+
+function renderLyrics(){
+  lyricsEl.innerHTML = mantraPhrases.map((p,i)=>`<span class="part" data-i="${i}">${p.text}</span>`).join(' • ');
+}
+renderLyrics();
+
+let seqTimer = []; let running = false;
+function clearTimers(){ seqTimer.forEach(t=>clearTimeout(t)); seqTimer=[]; }
+function setActivePhrase(i){
+  document.querySelectorAll('.lyrics .part').forEach((el,idx)=>{ el.classList.toggle('active', idx===i); });
+}
+
+function scheduleNote(note, when, dur){
+  if(note==='(rest)'){ return; }
+  const n = note; const f = noteFreq(n); const v = makeVoice(f);
+  seqTimer.push(setTimeout(()=>{ envOn(v); highlightKey(n, true); }, Math.max(0, (when-ctx.currentTime)*1000)));
+  seqTimer.push(setTimeout(()=>{ envOff(v); highlightKey(n, false); setTimeout(()=>v.stop(), 400); }, Math.max(0, (when+dur-ctx.currentTime)*1000)));
+}
+
+function playMantra(){
+  running = true; clearTimers();
+  const b = beatLen(); let t = ctx.currentTime + 0.05; // slight lead
+  let phraseStart = 0;
+  mantraPhrases.forEach((p,pi)=>{
+    setActivePhrase(pi);
+    seqTimer.push(setTimeout(()=>setActivePhrase(pi), Math.max(0, (t - ctx.currentTime)*1000)));
+    p.notes.forEach((n,ni)=>{ const dur = (ni%4===3)? b*1.2 : b*0.9; scheduleNote(n, t, dur); t += b; });
+    t += b*0.5; // gap between phrases
+  });
+  // loop softly after a pause
+  seqTimer.push(setTimeout(()=>{ if(running) playMantra(); }, Math.max(0, (t - ctx.currentTime + 1.0)*1000)));
+}
+
+function stopMantra(){ running=false; clearTimers(); setActivePhrase(-1); }
+
+// Buttons
+const playBtn = document.getElementById('playSeq'); const stopBtn = document.getElementById('stopSeq');
+playBtn.addEventListener('click', ()=>{
+  ctx.resume();
+  stopMantra();   // ✅ stop old mantra first
+  playMantra();   // ✅ start fresh
+});
+stopBtn.addEventListener('click', ()=>{ stopMantra(); });
+
+// Update lyrics highlight when tempo changes (no need to stop)
+bpmEl.addEventListener('input', ()=>{});
+
+// Prevent iOS audio lock
+window.addEventListener('click', ()=>{ if(ctx.state!=='running') ctx.resume(); }, {once:true});
+</script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grow With Us — Data-Driven Digital Marketing Agency</title>
+<meta name="description" content="Grow With Us is a data-driven digital marketing agency. SEO, paid ads, social, email, CRO and analytics that turn clicks into customers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--orange:#FF4D00;--black:#000;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--orange);color:var(--black);overflow-x:hidden;line-height:1.5}
+::selection{background:var(--black);color:var(--orange)}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Archivo Black',sans-serif;text-transform:uppercase;letter-spacing:-0.04em;line-height:.88;font-weight:400}
+.mono{font-family:'Space Mono',monospace;letter-spacing:-0.02em}
+.wrap{padding:0 4vw}
+
+/* NAV */
+.nav{position:fixed;top:16px;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:0 4vw;pointer-events:none}
+.nav>*{pointer-events:auto}
+.logo{font-family:'Archivo Black';text-transform:uppercase;letter-spacing:-0.04em;font-size:20px;line-height:.85;background:var(--orange);padding:4px 0}
+.pill{background:var(--black);border-radius:999px;padding:6px;display:flex;gap:2px}
+.pill a{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:-0.02em;color:var(--white);text-transform:uppercase;padding:9px 16px;border-radius:999px;transition:background .15s,color .15s}
+.pill a:hover{background:var(--white);color:var(--black)}
+.social{display:flex;gap:8px}
+.social a{width:36px;height:36px;border-radius:50%;background:var(--black);color:var(--white);display:grid;place-items:center;font-family:'Space Mono';font-size:11px;transition:background .15s,color .15s}
+.social a:hover{background:var(--white);color:var(--black)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding-top:110px}
+.hero h1{font-size:16vw;text-align:center;padding:0 2vw 4vw}
+.meta{border-top:2px solid var(--black);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:20px 4vw;font-family:'Space Mono',monospace;font-size:13px;letter-spacing:-0.02em;text-transform:uppercase}
+.meta .r{text-align:right}
+.spin{position:relative;width:120px;height:120px;display:grid;place-items:center}
+.spin svg.ring{position:absolute;inset:0;animation:spin 12s linear infinite}
+.spin svg.ring text{font-family:'Space Mono',monospace;font-size:11.5px;letter-spacing:2px;fill:var(--black);text-transform:uppercase}
+.spin .arrow{font-size:34px;font-family:'Archivo Black'}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* MARQUEE */
+.marquee-sec{background:var(--black);transform:skewY(-2deg);padding:3vw 0;margin:6vw 0;overflow:hidden}
+.row{display:flex;width:max-content;white-space:nowrap}
+.row span{font-family:'Archivo Black';text-transform:uppercase;letter-spacing:-0.04em;line-height:.95;font-size:10vw;padding-right:3vw}
+.r1{color:var(--orange);animation:scrl 30s linear infinite}
+.r2{color:rgba(255,255,255,.8);animation:scrl 30s linear infinite reverse}
+@keyframes scrl{to{transform:translateX(-50%)}}
+
+/* DARK SECTIONS */
+.dark{background:var(--black);color:var(--white)}
+.label{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:-0.02em;color:var(--orange);text-transform:uppercase;margin-bottom:24px;display:block}
+section.pad{padding:10vw 4vw}
+
+/* METRICS */
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid rgba(255,255,255,.2)}
+.metric{padding:6vw 4vw;border-right:1px solid rgba(255,255,255,.2)}
+.metric:last-child{border-right:0}
+.metric b{display:block;font-family:'Archivo Black';font-size:9vw;letter-spacing:-0.04em;line-height:.85}
+.metric span{font-family:'Space Mono';font-size:12px;letter-spacing:-0.02em;text-transform:uppercase;color:var(--orange);display:block;margin-top:14px}
+
+/* SERVICES */
+.services h2,.cases h2,.process h2,.industries h2,.stack h2{font-size:9vw;margin-bottom:5vw}
+.svc{display:grid;grid-template-columns:90px 1fr 340px;gap:24px;align-items:center;padding:36px 0;border-top:1px solid rgba(255,255,255,.2);cursor:pointer}
+.svc:last-child{border-bottom:1px solid rgba(255,255,255,.2)}
+.svc .n{font-family:'Space Mono';color:var(--orange);font-size:14px}
+.svc h3{font-size:7vw;transition:transform .25s}
+.svc:hover h3{transform:translateX(16px)}
+.svc p{font-size:15px;color:rgba(255,255,255,.7)}
+.svc .go{position:relative}
+.svc .arr{position:absolute;right:0;top:-70px;font-family:'Archivo Black';font-size:48px;color:var(--orange);opacity:0;transform:rotate(0);transition:all .25s}
+.svc:hover .arr{opacity:1;transform:rotate(45deg)}
+
+/* CASES */
+.case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid rgba(255,255,255,.2)}
+.case{padding:32px;border-right:1px solid rgba(255,255,255,.2);display:flex;flex-direction:column;gap:24px}
+.case:last-child{border-right:0}
+.tag{align-self:flex-start;font-family:'Space Mono';font-size:11px;text-transform:uppercase;border:1px solid var(--orange);color:var(--orange);padding:4px 10px}
+.ba{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:end}
+.ba small{font-family:'Space Mono';font-size:11px;color:rgba(255,255,255,.6);text-transform:uppercase;display:block;margin-bottom:6px}
+.ba b{font-family:'Archivo Black';font-size:34px;letter-spacing:-0.04em;line-height:.9}
+.ba .after b{color:var(--orange)}
+.ba .to{font-family:'Archivo Black';color:var(--orange);font-size:24px}
+.case h3{font-size:28px}
+.case blockquote{font-size:15px;color:rgba(255,255,255,.75);border-left:2px solid var(--orange);padding-left:14px}
+.case cite{font-family:'Space Mono';font-size:12px;font-style:normal;color:#fff;display:block;margin-top:8px}
+
+/* PROCESS */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);position:relative}
+.steps:before{content:"";position:absolute;top:28px;left:28px;right:28px;height:2px;background:var(--orange)}
+.step{position:relative;padding-right:20px}
+.step .dot{width:56px;height:56px;background:var(--black);border:2px solid var(--orange);color:var(--orange);display:grid;place-items:center;font-family:'Space Mono';font-weight:700;position:relative;z-index:1;transition:all .2s}
+.step:hover .dot{background:var(--orange);color:var(--black)}
+.step h3{font-size:22px;margin:24px 0 10px}
+.step p{font-size:14px;color:rgba(255,255,255,.7)}
+
+/* INDUSTRIES */
+.ind-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.ind{background:#111;border:1px solid rgba(255,255,255,.2);color:var(--orange);aspect-ratio:1/1.25;padding:18px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .2s,background .2s,color .2s}
+.ind:hover{transform:scale(1.06);background:var(--orange);color:var(--black)}
+.ind span{font-family:'Space Mono';font-size:12px}
+.ind h3{font-size:clamp(16px,1.9vw,28px)}
+
+/* STACK */
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid rgba(255,255,255,.2);border-left:1px solid rgba(255,255,255,.2);margin-bottom:48px}
+.tool{border-right:1px solid rgba(255,255,255,.2);border-bottom:1px solid rgba(255,255,255,.2);padding:32px 20px;font-family:'Archivo Black';text-transform:uppercase;letter-spacing:-0.04em;font-size:clamp(16px,2vw,28px);text-align:center;transition:background .2s,color .2s}
+.tool:hover{background:var(--white);color:var(--black)}
+.certs{display:flex;flex-wrap:wrap;gap:10px}
+.certs span{font-family:'Space Mono';font-size:12px;text-transform:uppercase;border:1px solid var(--orange);color:var(--orange);padding:8px 14px}
+
+/* CTA */
+.cta{background:var(--black);color:var(--white);text-align:center;padding:12vw 4vw;border-top:1px solid rgba(255,255,255,.2)}
+.cta h2{font-size:14vw;margin-bottom:5vw}
+.btn{display:inline-block;background:var(--black);color:var(--white);border:2px solid var(--white);border-radius:999px;font-family:'Archivo Black';text-transform:uppercase;letter-spacing:-0.04em;font-size:clamp(20px,3vw,40px);padding:28px 56px;transition:transform .25s,background .25s,color .25s}
+.btn:hover{transform:scale(1.1);background:var(--orange);color:var(--black);border-color:var(--orange)}
+footer{background:var(--orange);border-top:2px solid var(--black);padding:24px 4vw;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-family:'Space Mono';font-size:12px;letter-spacing:-0.02em;text-transform:uppercase}
+footer nav{display:flex;gap:20px}
+footer a:hover{background:var(--black);color:var(--orange)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+ .pill{display:none}
+ .meta{grid-template-columns:1fr;gap:16px;text-align:center}.meta .r{text-align:center}.spin{margin:auto}
+ .metrics,.case-grid{grid-template-columns:1fr}
+ .metric,.case{border-right:0;border-bottom:1px solid rgba(255,255,255,.2)}
+ .svc{grid-template-columns:44px 1fr}.svc .go{grid-column:2}.svc .arr{display:none}
+ .svc h3{font-size:11vw}
+ .steps{grid-template-columns:1fr;gap:32px}.steps:before{top:0;bottom:0;left:27px;right:auto;width:2px;height:auto}
+ .step{padding-left:80px;padding-right:0}.step .dot{position:absolute;left:0;top:0}.step h3{margin-top:0}
+ .ind-grid{grid-template-columns:repeat(2,1fr)}
+ .tools{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a href="#top" class="logo">Grow<br>With Us</a>
+  <nav class="pill">
+    <a href="#services">Services</a><a href="#cases">Results</a><a href="#process">Process</a><a href="#industries">Industries</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="social"><a href="#" aria-label="LinkedIn">in</a><a href="#" aria-label="Instagram">ig</a><a href="#" aria-label="X">X</a></div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <h1>Grow your business with data-driven marketing</h1>
+  <div class="meta">
+    <div>Based in digital</div>
+    <a href="#services" class="spin" aria-label="Scroll down">
+      <svg class="ring" viewBox="0 0 120 120"><defs><path id="c" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text><textPath href="#c">Scroll down • Scroll down • Scroll down •</textPath></text></svg>
+      <span class="arrow">↓</span>
+    </a>
+    <div class="r">$50M+ revenue generated</div>
+  </div>
+</section>
+
+<div class="marquee-sec" aria-hidden="true">
+  <div class="row r1"><span>We turn clicks into customers •</span><span>We turn clicks into customers •</span><span>We turn clicks into customers •</span><span>We turn clicks into customers •</span></div>
+  <div class="row r2"><span>Grow with us • Grow with us •</span><span>Grow with us • Grow with us •</span><span>Grow with us • Grow with us •</span><span>Grow with us • Grow with us •</span></div>
+</div>
+
+<div class="dark">
+  <div class="metrics">
+    <div class="metric"><b>200+</b><span>Clients served</span></div>
+    <div class="metric"><b>35%</b><span>Avg ROI increase</span></div>
+    <div class="metric"><b>50+</b><span>Case studies</span></div>
+  </div>
+
+  <section class="pad services" id="services">
+    <span class="label">( 01 ) Services</span>
+    <h2>What we do</h2>
+    <div>
+      <div class="svc"><span class="n">01</span><h3>SEO &amp; Content Marketing</h3><div class="go"><p>Rank higher, earn trust and own the search results that matter to your buyers.</p><span class="arr">↗</span></div></div>
+      <div class="svc"><span class="n">02</span><h3>Paid Advertising</h3><div class="go"><p>Google, Meta and LinkedIn campaigns built to scale profitably, not just spend.</p><span class="arr">↗</span></div></div>
+      <div class="svc"><span class="n">03</span><h3>Social Media Marketing</h3><div class="go"><p>Content and community that turn followers into advocates and advocates into revenue.</p><span class="arr">↗</span></div></div>
+      <div class="svc"><span class="n">04</span><h3>Email Marketing</h3><div class="go"><p>Lifecycle flows and campaigns that nurture leads and lift repeat purchase.</p><span class="arr">↗</span></div></div>
+      <div class="svc"><span class="n">05</span><h3>CRO</h3><div class="go"><p>Test, learn and ship landing pages and funnels that convert more of your traffic.</p><span class="arr">↗</span></div></div>
+      <div class="svc"><span class="n">06</span><h3>Analytics &amp; Reporting</h3><div class="go"><p>Clean tracking and honest dashboards so every dollar is accounted for.</p><span class="arr">↗</span></div></div>
+    </div>
+  </section>
+
+  <section class="pad cases" id="cases" style="border-top:1px solid rgba(255,255,255,.2)">
+    <span class="label">( 02 ) Case studies</span>
+    <h2>Proof, not promises</h2>
+    <div class="case-grid">
+      <article class="case"><span class="tag">E-commerce</span><h3>Lumen Home</h3>
+        <div class="ba"><div><small>Before</small><b>1.2%</b></div><span class="to">→</span><div class="after"><small>After</small><b>4.8%</b></div></div>
+        <span class="mono" style="font-size:12px;color:rgba(255,255,255,.6)">CONVERSION RATE · 6 MONTHS</span>
+        <blockquote>“They rebuilt our funnel and revenue doubled within a quarter.”<cite>— Maya R., Head of Growth</cite></blockquote></article>
+      <article class="case"><span class="tag">SaaS</span><h3>Stackwise</h3>
+        <div class="ba"><div><small>Before</small><b>$142</b></div><span class="to">→</span><div class="after"><small>After</small><b>$58</b></div></div>
+        <span class="mono" style="font-size:12px;color:rgba(255,255,255,.6)">COST PER LEAD · 4 MONTHS</span>
+        <blockquote>“Our CAC fell by more than half and pipeline kept growing.”<cite>— Daniel K., CMO</cite></blockquote></article>
+      <article class="case"><span class="tag">Healthcare</span><h3>CarePoint Clinics</h3>
+        <div class="ba"><div><small>Before</small><b>310</b></div><span class="to">→</span><div class="after"><small>After</small><b>1,240</b></div></div>
+        <span class="mono" style="font-size:12px;color:rgba(255,255,255,.6)">MONTHLY BOOKINGS · 8 MONTHS</span>
+        <blockquote>“Local SEO and paid search filled our calendar for the first time.”<cite>— Dr. Priya S., Founder</cite></blockquote></article>
+    </div>
+  </section>
+
+  <section class="pad process" id="process" style="border-top:1px solid rgba(255,255,255,.2)">
+    <span class="label">( 03 ) Process</span>
+    <h2>How we grow you</h2>
+    <div class="steps">
+      <div class="step"><div class="dot">01</div><h3>Discovery</h3><p>Audit your funnel, data, competitors and goals to find the biggest levers.</p></div>
+      <div class="step"><div class="dot">02</div><h3>Strategy</h3><p>A prioritized roadmap with channels, budgets and clear targets.</p></div>
+      <div class="step"><div class="dot">03</div><h3>Implementation</h3><p>We build, launch and track campaigns, content and landing pages.</p></div>
+      <div class="step"><div class="dot">04</div><h3>Optimization</h3><p>Weekly testing and iteration to push cost down and results up.</p></div>
+      <div class="step"><div class="dot">05</div><h3>Reporting</h3><p>Transparent dashboards and reviews tied to revenue, not vanity metrics.</p></div>
+    </div>
+  </section>
+
+  <section class="pad industries" id="industries" style="border-top:1px solid rgba(255,255,255,.2)">
+    <span class="label">( 04 ) Industries</span>
+    <h2>Who we serve</h2>
+    <div class="ind-grid">
+      <div class="ind"><span>01</span><h3>E-commerce</h3></div>
+      <div class="ind"><span>02</span><h3>SaaS</h3></div>
+      <div class="ind"><span>03</span><h3>Health&shy;care</h3></div>
+      <div class="ind"><span>04</span><h3>Finance</h3></div>
+      <div class="ind"><span>05</span><h3>Real Estate</h3></div>
+      <div class="ind"><span>06</span><h3>Professional Services</h3></div>
+    </div>
+  </section>
+
+  <section class="pad stack" style="border-top:1px solid rgba(255,255,255,.2)">
+    <span class="label">( 05 ) Tech stack</span>
+    <h2>Tools we run on</h2>
+    <div class="tools">
+      <div class="tool">Google Analytics</div><div class="tool">SEMrush</div><div class="tool">HubSpot</div><div class="tool">Google Ads</div>
+      <div class="tool">Meta Ads</div><div class="tool">Klaviyo</div><div class="tool">Ahrefs</div><div class="tool">Hotjar</div>
+    </div>
+    <div class="certs"><span>Google Ads Certified</span><span>Google Analytics Certified</span><span>HubSpot Partner</span><span>Meta Business Partner</span><span>SEMrush Agency Partner</span></div>
+  </section>
+
+  <section class="cta" id="contact">
+    <h2>Ready to grow?</h2>
+    <a href="mailto:hello@growwithus.com" class="btn">Get free audit</a>
+  </section>
+</div>
+</main>
+
+<footer>
+  <span>© 2026 Grow With Us. All rights reserved.</span>
+  <nav><a href="#">LinkedIn</a><a href="#">Instagram</a><a href="#">X</a></nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "Food Delivery Delay Prediction",
+  "description": "Interactive Jupyter Notebook builder, synthetic dataset generator, model training simulator, and academic report for food delivery delay detection.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

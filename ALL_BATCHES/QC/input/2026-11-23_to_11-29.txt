@@ -1,0 +1,70 @@
+174854    Academic Session 6 - Dictionaries, JSON, Tuples and Sets    2026-11-20 20:00    IITP-AIAG-TA-I-2610    Academic Session
+175980    Academic Session 23 - Multiple Regression, Overfitting, Ridge and Lasso    2026-11-20 20:00    IITP-AIML-EN-IV-2607    Academic Session
+174742    Academic Session 29 - LLM Fundamentals: How Language Models Work    2026-11-20 20:00    IITP-AIML-TA-II-2607    Academic Session
+176375    Master class 1 - The Mathematical Understanding of Data    2026-11-20 20:00    IITP-AIML-TA-III-2610    Academic Session
+175968    Academic Session 23 - Multiple Regression, Overfitting, Ridge and Lasso    2026-11-20 20:00    IITP-AIMLPX-ADV-2608    Academic Session
+175972    Academic Session 23 -  Multiple Regression, Overfitting, Ridge and Lasso    2026-11-20 20:00    IITP-AIMLPX-APP-2608    Academic Session
+175976    Academic Session 23 - Multiple Regression, Overfitting, Ridge and Lasso    2026-11-20 20:00    IITP-AIMLPX-SPL-2608    Academic Session
+175984    Academic Session 23 - Multiple Regression, Overfitting, Ridge and Lasso    2026-11-20 20:00    IITP-WE-AIML-EN-I-2607    Academic Session
+174798    Academic Session 29 - LLM Fundamentals: How Language Models Work    2026-11-20 20:00    IITR-AIML-TA-I-2606    Academic Session
+177047    Masterclass 3: Introduction to ROS    2026-11-21 14:00    IITH-AIMLX-EN-II-2607    Academic Session
+176825    Academic Session 4: Functions for Reusable Code and Reading Classes    2026-11-21 17:00    IITP-AAIPX-LP-II-2610    Academic Session
+176827    Academic Session 4: Functions for Reusable Code and Reading Classes    2026-11-21 17:00    IITP-AIDA-EN-III-2610    Academic Session
+176829    Academic Session 4: Functions for Reusable Code and Reading Classes    2026-11-21 17:00    IITP-AIMLPX-ADV-II-2610    Academic Session
+176826    Academic Session 4: AI for Documents and Research    2026-11-21 17:00    IITP-GAIPX-ACC-II-2610    Academic Session
+176828    Academic Session 4: AI for Documents and Research    2026-11-21 17:00    IITP-GAIPX-TESS-II-2610    Academic Session
+177049    Academic Session 23 - Unsupervised Learning - Clustering and Dimensionality Reduction    2026-11-22 14:00    IITH-AIMLX-EN-II-2607    Academic Session
+174724    Academic Session 5: Lists and String Handling    2026-11-22 17:00    IITP-AAIPX-LP-II-2610    Academic Session
+174716    Academic Session 5: Lists and String Handling    2026-11-22 17:00    IITP-AIDA-EN-III-2610    Academic Session
+175981    Academic Session 24 - Building a Logistic Regression Classifier    2026-11-22 17:00    IITP-AIML-EN-IV-2607    Academic Session
+175969    Academic Session 24 - Building a Logistic Regression Classifier    2026-11-22 17:00    IITP-AIMLPX-ADV-2608    Academic Session
+174691    Academic Session 5: Lists and String Handling    2026-11-22 17:00    IITP-AIMLPX-ADV-II-2610    Academic Session
+175973    Academic Session 24 - Building a Logistic Regression Classifier    2026-11-22 17:00    IITP-AIMLPX-APP-2608    Academic Session
+175977    Academic Session 24 - Building a Logistic Regression Classifier    2026-11-22 17:00    IITP-AIMLPX-SPL-2608    Academic Session
+174766    Academic Session 5: AI for Spreadsheets and Data    2026-11-22 17:00    IITP-GAIPX-ACC-II-2610    Academic Session
+174750    Academic Session 5: AI for Spreadsheets and Data    2026-11-22 17:00    IITP-GAIPX-TESS-II-2610    Academic Session
+175985    Academic Session 24 - Building a Logistic Regression Classifier    2026-11-22 17:00    IITP-WE-AIML-EN-I-2607    Academic Session
+174860    Academic Session 7 - Relational Databases and SELECT Queries    2026-11-23 20:00    IITP-AIAG-TA-I-2610    Academic Session
+175113    Academic session 4 - AI for Documents and Research    2026-11-24 20:00    IIITD-DSAIML-EN-I-2611    Academic Session
+176389    IM Session 13 - EDA Checklist in Practice    2026-11-24 20:00    IITP-AIML-TA-III-2610    Academic Session
+174726    Masterclass 1: Python Files and Data Handling    2026-11-25 20:00    IITP-AAIPX-LP-II-2610    Academic Session
+174718    Masterclass 1: Python Files and Data Handling    2026-11-25 20:00    IITP-AIDA-EN-III-2610    Academic Session
+176009    Academic Session 30 - Calling LLMs with APIs    2026-11-25 20:00    IITP-AIML-TA-II-2607    Academic Session
+174737    Masterclass 1: Python Files and Data Handling    2026-11-25 20:00    IITP-AIMLPX-ADV-II-2610    Academic Session
+175965    Academic Session 30 - Calling LLMs with APIs    2026-11-25 20:00    IITR-AIML-TA-I-2606    Academic Session
+175096    Academic session 5 - Colab, Variables and Condition Logic    2026-11-26 20:00    IIITD-DSAIML-EN-I-2611    Academic Session
+174851    Masterclass 1 - Python Files and Data Handling    2026-11-26 20:00    IITP-AIAG-TA-I-2610    Academic Session
+174823    Academic Session 61 - Diffusion Models    2026-11-26 20:00    IITP-AIML-2604    Academic Session
+176376    IM Session 14 - APIs, JSON & Data Ethics    2026-11-26 20:00    IITP-AIML-TA-III-2610    Academic Session
+175433    Academic Session 17- Snack App: Ingest, Clean, Explore    2026-11-26 20:00    IITP-AIML-TE-IV-2609    Academic Session
+174839    Academic Session 27 - Summarise Compare and Report with GenAI    2026-11-26 20:00    IITP-GenAI-TE-I-2608    Academic Session
+174867    Academic Session 8 - Text, Dates and Calculated Columns    2026-11-27 20:00    IITP-AIAG-TA-I-2610    Academic Session
+176010    Academic Session 31 - Prompt Engineering & Reasoning    2026-11-27 20:00    IITP-AIML-TA-II-2607    Academic Session
+176350    Masterclass: From Tables to Relationships - The Mathematics of Data Organisation    2026-11-27 20:00    IITP-AIML-TA-III-2610    Academic Session
+176006    Academic Session 35- Cleaning Data with Pandas    2026-11-27 20:00    IITP-GenAI-TA-I2606    Academic Session
+176014    Academic Session 31 - Prompt Engineering & Reasoning    2026-11-27 20:00    IITR-AIML-TA-I-2606    Academic Session
+177540    Masterclass 4: Autonomous Navigation Technologies    2026-11-28 14:00    IITH-AIMLX-EN-II-2607    Academic Session
+174646    Academic Session 8: Why AI Took Off    2026-11-28 15:00    IITP-AIO-EN-I-2610    Academic Session
+174725    Academic Session 6: Dictionaries and JSON with Tuples and Sets    2026-11-28 17:00    IITP-AAIPX-LP-II-2610    Academic Session
+174717    Academic Session 6: Dictionaries and JSON with Tuples and Sets    2026-11-28 17:00    IITP-AIDA-EN-III-2610    Academic Session
+175982    Academic Session 25 - Classification Metrics and Model Choice    2026-11-28 17:00    IITP-AIML-EN-IV-2607    Academic Session
+175970    Academic Session 25 - Classification Metrics and Model Choice    2026-11-28 17:00    IITP-AIMLPX-ADV-2608    Academic Session
+174696    Academic Session 6: Dictionaries and JSON with Tuples and Sets    2026-11-28 17:00    IITP-AIMLPX-ADV-II-2610    Academic Session
+175974    Academic Session 25 - Classification Metrics and Model Choice    2026-11-28 17:00    IITP-AIMLPX-APP-2608    Academic Session
+175978    Academic Session 25 - Classification Metrics and Model Choice    2026-11-28 17:00    IITP-AIMLPX-SPL-2608    Academic Session
+174767    Academic Session 6: AI for Writing and Meeting Communication    2026-11-28 17:00    IITP-GAIPX-ACC-II-2610    Academic Session
+174751    Academic Session 6: AI for Writing and Meeting Communication    2026-11-28 17:00    IITP-GAIPX-TESS-II-2610    Academic Session
+175986    Academic Session 25 - Classification Metrics and Model Choice    2026-11-28 17:00    IITP-WE-AIML-EN-I-2607    Academic Session
+172471    Academic Session 15- Insight Communication & Storytelling with Tableau    2026-11-28 17:00    WE-DA-TE-II-2609    Academic Session
+175940    Academic Session 18 - ML Workflow, Framing & Baselines    2026-11-28 20:00    IITP-AIML-TE-IV-2609    Academic Session
+175957    Academic Session 28 -Breaking Down the Workflow    2026-11-28 20:00    IITP-GenAI-TE-I-2608    Academic Session
+177543    Academic Session 24 - Building a Complete ML Pipeline    2026-11-29 14:00    IITH-AIMLX-EN-II-2607    Academic Session
+172498    Academic Session 16- Business Analysis Fundamentals with Tableau    2026-11-29 14:00    WE-DA-TE-II-2609    Academic Session
+174635    Academic Session 9: Assessing Your Organisation's AI Maturity    2026-11-29 15:00    IITP-AIO-EN-I-2610    Academic Session
+175983    Academic Session 26 - Decision Trees and Random Forests    2026-11-29 17:00    IITP-AIML-EN-IV-2607    Academic Session
+175971    Academic Session 26 - Decision Trees and Random Forests    2026-11-29 17:00    IITP-AIMLPX-ADV-2608    Academic Session
+175975    Academic Session 26 - Decision Trees and Random Forests    2026-11-29 17:00    IITP-AIMLPX-APP-2608    Academic Session
+175979    Academic Session 26 - Decision Trees and Random Forests    2026-11-29 17:00    IITP-AIMLPX-SPL-2608    Academic Session
+174770    Academic Session 7: Applied Mini-Project: A Day's Work With AI    2026-11-29 17:00    IITP-GAIPX-ACC-II-2610    Academic Session
+174754    Academic Session 7: Applied Mini-Project: A Day's Work With AI    2026-11-29 17:00    IITP-GAIPX-TESS-II-2610    Academic Session
+175987    Academic Session 26 - Decision Trees and Random Forests    2026-11-29 17:00    IITP-WE-AIML-EN-I-2607    Academic Session

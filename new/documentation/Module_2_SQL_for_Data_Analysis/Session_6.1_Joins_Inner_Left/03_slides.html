@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Session 6.1 — Joins I: INNER and LEFT</title>
+<style>
+  :root{
+    --bg:#0a0f1e; --bg2:#0d1424; --surface:#121a2e; --surface2:#161f36;
+    --border:#22304a; --text:#eef2fa; --muted:#93a1bd;
+    --accent:#6366f1; --accent-soft:#818cf8; --accent2:#22d3ee;
+    --good:#34d399; --warn:#fbbf24; --kw:#7dd3fc;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;height:100%;background:
+      radial-gradient(circle at 10% 8%, #17213b 0%, transparent 45%),
+      radial-gradient(circle at 92% 88%, #131c34 0%, transparent 40%),
+      var(--bg);
+    color:var(--text);font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    overflow:hidden;}
+  .deck{position:relative;width:100vw;height:100vh;}
+  .slide{position:absolute;inset:0;display:none;flex-direction:column;padding:3.6vw 6.5vw 5.2vw;}
+  .slide.active{display:flex;}
+  .breadcrumb{display:flex;align-items:center;gap:.5em;color:var(--muted);
+    font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;margin-bottom:1.6rem;}
+  .breadcrumb .sep{opacity:.5;}
+  .breadcrumb .current{color:var(--accent-soft);}
+  .slide-body{flex:1;display:flex;flex-direction:column;justify-content:center;}
+  .kicker{display:inline-block;color:var(--accent2);text-transform:uppercase;
+    letter-spacing:.12em;font-size:.95rem;font-weight:700;margin-bottom:.6rem;}
+  h1{font-size:3.1rem;margin:.05em 0;line-height:1.08;font-weight:800;letter-spacing:-.01em;}
+  h2{font-size:2.05rem;margin:0 0 .7em;color:var(--text);font-weight:750;letter-spacing:-.01em;}
+  p,li{font-size:1.24rem;line-height:1.48;color:var(--text);}
+  .muted{color:var(--muted);font-size:1.06rem;}
+  ul{margin:0;padding-left:1.2em;}
+  li{margin-bottom:.5em;}
+  li::marker{color:var(--accent-soft);}
+  code{font-family:"SF Mono",Consolas,Menlo,monospace;background:var(--surface2);
+    padding:.1em .4em;border-radius:5px;font-size:.9em;color:var(--accent2);}
+  .def-card{background:linear-gradient(135deg,var(--surface),var(--surface2));
+    border:1px solid var(--border);border-left:4px solid var(--accent);
+    border-radius:12px;padding:1rem 1.4rem;margin:.7rem 0;}
+  .def-label{color:var(--accent-soft);text-transform:uppercase;font-size:.8rem;
+    font-weight:800;letter-spacing:.1em;margin-bottom:.35rem;}
+  .def-card p{margin:0;font-size:1.14rem;}
+  .code-wrap{position:relative;background:var(--bg2);border:1px solid var(--border);
+    border-radius:14px;overflow:hidden;box-shadow:0 8px 30px -12px rgba(0,0,0,.6);}
+  .code-tag{position:absolute;top:.7rem;right:.9rem;font-size:.72rem;text-transform:uppercase;
+    letter-spacing:.08em;color:var(--muted);background:var(--surface2);border:1px solid var(--border);
+    border-radius:999px;padding:.2em .7em;font-weight:700;}
+  pre{margin:0;padding:1.05rem 1.4rem;font-size:1rem;overflow-x:auto;line-height:1.45;}
+  pre code{background:none;padding:0;color:var(--text);font-size:1em;}
+  .kw{color:var(--kw);font-weight:700;}
+  table{border-collapse:collapse;font-size:1.05rem;margin-top:.6rem;width:100%;}
+  th,td{border:1px solid var(--border);padding:.5em .9em;text-align:left;}
+  th{color:var(--accent-soft);background:var(--surface);font-weight:700;}
+  tr:nth-child(even) td{background:rgba(255,255,255,.02);}
+  .two-col{display:grid;grid-template-columns:1fr 1.15fr;gap:2.2rem;align-items:center;}
+
+  /* Schema diagram */
+  .schema{display:flex;align-items:center;justify-content:center;gap:.4rem;margin-top:1rem;flex-wrap:wrap;}
+  .tbl{background:var(--surface);border:1px solid var(--border);border-radius:10px;
+    overflow:hidden;min-width:150px;}
+  .tbl .hd{background:var(--surface2);color:var(--accent-soft);font-weight:800;
+    padding:.5rem .8rem;font-size:.95rem;border-bottom:1px solid var(--border);}
+  .tbl .row{padding:.35rem .8rem;font-size:.85rem;color:var(--muted);font-family:"SF Mono",Consolas,monospace;}
+  .tbl .row.pk{color:var(--warn);font-weight:700;}
+  .tbl .row.fk{color:var(--accent2);}
+  .link{color:var(--muted);font-size:1.4rem;align-self:center;}
+
+  /* Join diagram */
+  .join-diagram{display:flex;align-items:center;justify-content:center;gap:1.5rem;margin-top:1.2rem;}
+  .join-circle{width:150px;height:150px;border-radius:50%;display:flex;align-items:center;
+    justify-content:center;font-weight:800;font-size:1rem;color:var(--text);}
+  .circ-a{background:rgba(99,102,241,.35);margin-right:-45px;}
+  .circ-b{background:rgba(34,211,238,.28);}
+  .join-label{text-align:center;color:var(--muted);font-size:.95rem;margin-top:.6rem;}
+
+  .footer{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-between;
+    align-items:center;padding:1rem 6.5vw;color:var(--muted);font-size:.85rem;
+    border-top:1px solid var(--border);background:linear-gradient(0deg, rgba(10,15,30,.9), transparent);}
+  .footer .badge{display:flex;align-items:center;gap:.6em;}
+  .footer .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);}
+  .progress-track{position:absolute;top:0;left:0;right:0;height:4px;background:var(--border);}
+  .progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s ease;}
+  .nav-btn{position:fixed;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;
+    background:var(--surface);border:1px solid var(--border);color:var(--muted);display:flex;
+    align-items:center;justify-content:center;font-size:1.3rem;cursor:pointer;opacity:.55;
+    transition:opacity .2s,color .2s;user-select:none;}
+  .nav-btn:hover{opacity:1;color:var(--accent-soft);}
+  #prevBtn{left:1.2rem;} #nextBtn{right:1.2rem;}
+  .center{justify-content:center;text-align:center;align-items:center;}
+  .center .slide-body{align-items:center;}
+  .badge-num{display:inline-flex;align-items:center;justify-content:center;width:2.4em;height:2.4em;
+    border-radius:50%;background:var(--surface);border:1px solid var(--border);color:var(--accent-soft);
+    font-weight:800;font-size:1.1rem;margin-bottom:1rem;}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+  <section class="slide active center">
+    <div class="slide-body">
+      <div class="badge-num">6.1</div>
+      <h1>Joins I</h1>
+      <h2 style="color:var(--accent-soft);font-weight:600;margin-top:.2em;">INNER and LEFT, by Intuition</h2>
+      <p class="muted">Module 2 · SQL for Data Analysis &nbsp;·&nbsp; 120 minutes</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="breadcrumb"><span>Module 2</span><span class="sep">›</span><span class="current">Learning Objectives</span></div>
+    <div class="slide-body">
+      <div class="kicker">Today's Learning Objectives</div>
+      <h2>By the end of this session you will be able to</h2>
+      <ul>
+        <li>Explain why data is split across related tables and why we join them</li>
+        <li>Write an <code>INNER JOIN</code> to combine matching rows across two tables</li>
+        <li>Write a <code>LEFT JOIN</code> and explain how it preserves unmatched rows</li>
+        <li>Predict how many rows a join will return before running it</li>
+        <li>Combine a join with <code>WHERE</code> and <code>GROUP BY</code> on a sales dataset</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="breadcrumb"><span>Module 2</span><span class="sep">›</span><span class="current">New Schema</span></div>
+    <div class="slide-body">
+      <h2>Four Related Tables</h2>
+      <div class="schema">
+        <div class="tbl">
+          <div class="hd">customers</div>
+          <div class="row pk">customer_id (PK)</div>
+          <div class="row">customer_name</div>
+          <div class="row">city</div>
+        </div>
+        <div class="link">→</div>
+        <div class="tbl">
+          <div class="hd">orders</div>
+          <div class="row pk">order_id (PK)</div>
+          <div class="row fk">customer_id (FK)</div>
+          <div class="row">order_date, status</div>
+        </div>
+        <div class="link">→</div>
+        <div class="tbl">
+          <div class="hd">order_items</div>
+          <div class="row pk">order_item_id (PK)</div>
+          <div class="row fk">order_id (FK)</div>
+          <div class="row fk">product_id (FK)</div>
+        </div>
+        <div class="link">→</div>
+        <div class="tbl">
+          <div class="hd">products</div>
+          <div class="row pk">product_id (PK)</div>
+          <div class="row">product_name</div>
+          <div class="row">category, price</div>
+        </div>
+      </div>
+      <p class="muted" style="margin-top:1rem;">A <b>foreign key</b> in one table points to a <b>primary key</b> in another — that link is what a join uses.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="breadcrumb"><span>Module 2</span><span class="sep">›</span><span class="current">Why It Matters</span></div>
+    <div class="slide-body">
+      <h2>Why Split Data Across Tables?</h2>
+      <p>If customer name and city were repeated on every order row, moving a customer to a new city means updating <i>every</i> one of their order rows.</p>
+      <div class="def-card">
+        <div class="def-label">Key Idea</div>
+        <p>Splitting related data into linked tables avoids repetition — and the bugs that repetition causes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="breadcrumb"><span>Module 2</span><span class="sep">›</span><span class="current">Core Concept</span></div>
+    <div class="slide-body">
+      <h2>INNER JOIN — Matching Rows</h2>
+      <div class="def-card">
+        <div class="def-label">Definition</div>
+        <p>Combines rows from two tables where a condition matches — only rows matching on <b>both</b> sides appear.</p>
+      </div>
+      <div class="code-wrap"><span class="code-tag">SQL</span><pre><code><span class="kw">SELECT</span> c.customer_name, o.order_date, o.status
+<span class="kw">FROM</span> customers <span class="kw">AS</span> c
+<span class="kw">INNER JOIN</span> orders <span class="kw">AS</span> o <span class="kw">ON</span> c.customer_id = o.customer_id;</code></pre></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="breadcrumb"><span>Module 2</span><span class="sep">›</span><span class="current">Visual Intuition</span></div>
+    <div class="slide-body">
+      <h2>INNER JOIN — What Actually Happens</h2>
+      <div class="join-diagram">
+        <div class="join-circle circ-a">customers</div>
+        <div class="join-circle circ-b">orders</div>
+      </div>
+      <p class="join-label">Only the overlap survives — a customer with 0 orders vanishes entirely.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="breadcrumb"><span>Module 2</span><span class="sep">›</span><span class="current">Core Concept</span></div>
+    <div class="slide-body">
+      <h2>LEFT JOIN — Preserving Unmatched Rows</h2>
+      <div class="def-card">
+        <div class="def-label">Definition</div>
+        <p>Returns every row from the left table, whether matched or not — unmatched columns become <code>NULL</code>.</p>
+      </div>
+      <div class="code-wrap"><span class="code-tag">SQL</span><pre><code><span class="kw">SELECT</span> c.customer_name, o.order_date, o.status
+<span class="kw">FROM</span> customers <span class="kw">AS</span> c
+<span class="kw">LEFT JOIN</span> orders <span class="kw">AS</span> o <span class="kw">ON</span> c.customer_id = o.customer_id;</code></pre></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="breadcrumb"><span>Module 2</span><span class="sep">›</span><span class="current">Applying It</span></div>
+    <div class="slide-body">
+      <h2>Finding Customers Who Never Ordered</h2>
+      <div class="code-wrap"><span class="code-tag">SQL</span><pre><code><span class="kw">SELECT</span> c.customer_name
+<span class="kw">FROM</span> customers <span class="kw">AS</span> c
+<span class="kw">LEFT JOIN</span> orders <span class="kw">AS</span> o <span class="kw">ON</span> c.customer_id = o.customer_id
+<span class="kw">WHERE</span> o.order_id <span class="kw">IS NULL</span>;</code></pre></div>
+      <p class="muted">Filter for <code>NULL</code> on a right-table column, after a <code>LEFT JOIN</code>. Only works with <code>LEFT JOIN</code> — never <code>INNER JOIN</code>.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="breadcrumb"><span>Module 2</span><span class="sep">›</span><span class="current">Predict First</span></div>
+    <div class="slide-body">
+      <h2>Predicting Row Counts</h2>
+      <p>6 customers (1 with zero orders), 12 total orders.</p>
+      <table>
+        <tr><th>Query</th><th>Row count</th></tr>
+        <tr><td><code>INNER JOIN</code></td><td>12</td></tr>
+        <tr><td><code>LEFT JOIN</code></td><td>13 (includes the unmatched customer once)</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="breadcrumb"><span>Module 2</span><span class="sep">›</span><span class="current">Applying It</span></div>
+    <div class="slide-body">
+      <h2>Joining Three Tables</h2>
+      <p>Units sold per category, delivered orders only.</p>
+      <div class="code-wrap"><span class="code-tag">SQL</span><pre><code><span class="kw">SELECT</span> p.category, <span class="kw">SUM</span>(oi.quantity) <span class="kw">AS</span> units_sold
+<span class="kw">FROM</span> order_items <span class="kw">AS</span> oi
+<span class="kw">INNER JOIN</span> orders <span class="kw">AS</span> o <span class="kw">ON</span> oi.order_id = o.order_id
+<span class="kw">INNER JOIN</span> products <span class="kw">AS</span> p <span class="kw">ON</span> oi.product_id = p.product_id
+<span class="kw">WHERE</span> o.status = 'Delivered'
+<span class="kw">GROUP BY</span> p.category
+<span class="kw">ORDER BY</span> units_sold <span class="kw">DESC</span>;</code></pre></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="breadcrumb"><span>Module 2</span><span class="sep">›</span><span class="current">In-Class Practice</span></div>
+    <div class="slide-body">
+      <h2>Every Customer, Every Order (or None)</h2>
+      <div class="code-wrap"><span class="code-tag">SQL</span><pre><code><span class="kw">SELECT</span> c.customer_name, c.city, o.order_date, o.status
+<span class="kw">FROM</span> customers <span class="kw">AS</span> c
+<span class="kw">LEFT JOIN</span> orders <span class="kw">AS</span> o <span class="kw">ON</span> c.customer_id = o.customer_id
+<span class="kw">ORDER BY</span> c.customer_name;</code></pre></div>
+    </div>
+  </section>
+
+  <section class="slide center">
+    <div class="slide-body">
+      <div class="kicker">Wrap-Up</div>
+      <h1 style="font-size:2.6rem;">Great work!</h1>
+      <p style="max-width:36em;">Next: subqueries — using the result of one query as an ingredient inside another.</p>
+    </div>
+  </section>
+
+  <div class="footer">
+    <div class="badge"><span class="dot"></span> Module 2 · Session 6.1 — Joins I: INNER &amp; LEFT</div>
+    <span id="counter">1 / 11</span>
+  </div>
+</div>
+<div class="nav-btn" id="prevBtn">‹</div>
+<div class="nav-btn" id="nextBtn">›</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const counter = document.getElementById('counter');
+  const progressFill = document.getElementById('progressFill');
+  let i = 0;
+  function show(n){
+    slides[i].classList.remove('active');
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides[i].classList.add('active');
+    counter.textContent = (i+1) + ' / ' + slides.length;
+    progressFill.style.width = ((i+1)/slides.length*100) + '%';
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') show(i+1);
+    else if (e.key === 'ArrowLeft') show(i-1);
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(slides.length-1);
+    else if (e.key.toLowerCase() === 'f') document.documentElement.requestFullscreen?.();
+  });
+  document.getElementById('prevBtn').addEventListener('click', (e) => { e.stopPropagation(); show(i-1); });
+  document.getElementById('nextBtn').addEventListener('click', (e) => { e.stopPropagation(); show(i+1); });
+  document.getElementById('deck').addEventListener('click', (e) => {
+    if (e.target.closest('.nav-btn')) return;
+    const rect = document.getElementById('deck').getBoundingClientRect();
+    if (e.clientX - rect.left > rect.width / 2) show(i+1); else show(i-1);
+  });
+  show(0);
+</script>
+</body>
+</html>

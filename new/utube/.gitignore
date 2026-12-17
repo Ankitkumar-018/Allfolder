@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+
+# Downloaded model weights (fetched by setup, not committed)
+ai-worker/models/**/*.onnx
+ai-worker/models/**/*.onnx.json
+ai-worker/models/**/*.bin
+
+# Playwright render video temp output
+server/**/tmp/
+
+# Build output
+dist/
+build/
+
+# Env
+.env
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# Generated media (kept locally, not in git)
+storage/projects/*
+storage/slides/*
+storage/audio/*
+storage/renders/*
+!storage/projects/.gitkeep
+!storage/slides/.gitkeep
+!storage/audio/.gitkeep
+!storage/renders/.gitkeep
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

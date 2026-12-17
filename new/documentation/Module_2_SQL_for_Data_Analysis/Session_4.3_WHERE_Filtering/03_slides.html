@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Session 4.3 — Filtering: WHERE and Operators</title>
+<style>
+  :root{
+    --bg:#0a0f1e; --bg2:#0d1424; --surface:#121a2e; --surface2:#161f36;
+    --border:#22304a; --text:#eef2fa; --muted:#93a1bd;
+    --accent:#6366f1; --accent-soft:#818cf8; --accent2:#22d3ee;
+    --good:#34d399; --warn:#fbbf24; --kw:#7dd3fc;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;height:100%;background:
+      radial-gradient(circle at 10% 8%, #17213b 0%, transparent 45%),
+      radial-gradient(circle at 92% 88%, #131c34 0%, transparent 40%),
+      var(--bg);
+    color:var(--text);
+    font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    overflow:hidden;}
+  .deck{position:relative;width:100vw;height:100vh;}
+  .slide{position:absolute;inset:0;display:none;flex-direction:column;
+    padding:3.6vw 6.5vw 5.2vw;}
+  .slide.active{display:flex;}
+  .breadcrumb{display:flex;align-items:center;gap:.5em;color:var(--muted);
+    font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;
+    font-weight:600;margin-bottom:1.6rem;}
+  .breadcrumb .sep{opacity:.5;}
+  .breadcrumb .current{color:var(--accent-soft);}
+  .slide-body{flex:1;display:flex;flex-direction:column;justify-content:center;}
+  .kicker{display:inline-block;color:var(--accent2);text-transform:uppercase;
+    letter-spacing:.12em;font-size:.95rem;font-weight:700;margin-bottom:.6rem;}
+  h1{font-size:3.1rem;margin:.05em 0;line-height:1.08;font-weight:800;letter-spacing:-.01em;}
+  h2{font-size:2.1rem;margin:0 0 .7em;color:var(--text);font-weight:750;letter-spacing:-.01em;}
+  p,li{font-size:1.28rem;line-height:1.5;color:var(--text);}
+  .muted{color:var(--muted);font-size:1.1rem;}
+  ul{margin:0;padding-left:1.2em;}
+  li{margin-bottom:.5em;}
+  li::marker{color:var(--accent-soft);}
+  code{font-family:"SF Mono",Consolas,Menlo,monospace;background:var(--surface2);
+    padding:.1em .4em;border-radius:5px;font-size:.92em;color:var(--accent2);}
+
+  .def-card{background:linear-gradient(135deg,var(--surface),var(--surface2));
+    border:1px solid var(--border);border-left:4px solid var(--accent);
+    border-radius:12px;padding:1.1rem 1.5rem;margin:.8rem 0;}
+  .def-label{color:var(--accent-soft);text-transform:uppercase;font-size:.8rem;
+    font-weight:800;letter-spacing:.1em;margin-bottom:.35rem;}
+  .def-card p{margin:0;font-size:1.2rem;}
+  .warn-card{background:linear-gradient(135deg,#241a1a,#1e1616);
+    border:1px solid #4a2a2a;border-left:4px solid var(--warn);
+    border-radius:12px;padding:1rem 1.4rem;margin:.8rem 0;}
+  .warn-label{color:var(--warn);text-transform:uppercase;font-size:.8rem;
+    font-weight:800;letter-spacing:.1em;margin-bottom:.35rem;}
+  .warn-card p{margin:0;font-size:1.12rem;}
+
+  .code-wrap{position:relative;background:var(--bg2);border:1px solid var(--border);
+    border-radius:14px;overflow:hidden;box-shadow:0 8px 30px -12px rgba(0,0,0,.6);}
+  .code-tag{position:absolute;top:.7rem;right:.9rem;font-size:.72rem;
+    text-transform:uppercase;letter-spacing:.08em;color:var(--muted);
+    background:var(--surface2);border:1px solid var(--border);border-radius:999px;
+    padding:.2em .7em;font-weight:700;}
+  pre{margin:0;padding:1.2rem 1.5rem;font-size:1.1rem;overflow-x:auto;line-height:1.5;}
+  pre code{background:none;padding:0;color:var(--text);font-size:1em;}
+  .kw{color:var(--kw);font-weight:700;}
+
+  table{border-collapse:collapse;font-size:1.1rem;margin-top:.6rem;width:100%;}
+  th,td{border:1px solid var(--border);padding:.5em .9em;text-align:left;}
+  th{color:var(--accent-soft);background:var(--surface);font-weight:700;}
+  tr:nth-child(even) td{background:rgba(255,255,255,.02);}
+  .two-col{display:grid;grid-template-columns:1fr 1.15fr;gap:2.4rem;align-items:center;}
+
+  .footer{position:absolute;bottom:0;left:0;right:0;display:flex;
+    justify-content:space-between;align-items:center;padding:1rem 6.5vw;
+    color:var(--muted);font-size:.85rem;border-top:1px solid var(--border);
+    background:linear-gradient(0deg, rgba(10,15,30,.9), transparent);}
+  .footer .badge{display:flex;align-items:center;gap:.6em;}
+  .footer .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);}
+  .progress-track{position:absolute;top:0;left:0;right:0;height:4px;background:var(--border);}
+  .progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));
+    transition:width .3s ease;}
+
+  .nav-btn{position:fixed;top:50%;transform:translateY(-50%);width:44px;height:44px;
+    border-radius:50%;background:var(--surface);border:1px solid var(--border);
+    color:var(--muted);display:flex;align-items:center;justify-content:center;
+    font-size:1.3rem;cursor:pointer;opacity:.55;transition:opacity .2s,color .2s;user-select:none;}
+  .nav-btn:hover{opacity:1;color:var(--accent-soft);}
+  #prevBtn{left:1.2rem;} #nextBtn{right:1.2rem;}
+
+  .center{justify-content:center;text-align:center;align-items:center;}
+  .center .slide-body{align-items:center;}
+  .badge-num{display:inline-flex;align-items:center;justify-content:center;
+    width:2.4em;height:2.4em;border-radius:50%;background:var(--surface);
+    border:1px solid var(--border);color:var(--accent-soft);font-weight:800;
+    font-size:1.1rem;margin-bottom:1rem;}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+  <section class="slide active center">
+    <div class="slide-body">
+      <div class="badge-num">4.3</div>
+      <h1>Filtering</h1>
+      <h2 style="color:var(--accent-soft);font-weight:600;margin-top:.2em;">WHERE and Operators</h2>
+      <p class="muted">Module 2 · SQL for Data Analysis &nbsp;·&nbsp; 120 minutes</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="breadcrumb"><span>Module 2</span><span class="sep">›</span><span class="current">Learning Objectives</span></div>
+    <div class="slide-body">
+      <div class="kicker">Today's Learning Objectives</div>
+      <h2>By the end of this session you will be able to</h2>
+      <ul>
+        <li>Filter rows with <code>WHERE</code> and comparison operators</li>
+        <li>Use <code>IN</code>, <code>BETWEEN</code>, <code>LIKE</code>, and <code>IS NULL</code></li>
+        <li>Combine conditions with <code>AND</code>, <code>OR</code>, and <code>NOT</code></li>
+        <li>Isolate a customer or product segment for analysis</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="breadcrumb"><span>Module 2</span><span class="sep">›</span><span class="current">Core Concept</span></div>
+    <div class="slide-body">
+      <h2>The WHERE Clause</h2>
+      <div class="two-col">
+        <div class="def-card">
+          <div class="def-label">Definition</div>
+          <p><code>WHERE</code> filters rows, keeping only ones where a condition is true.</p>
+        </div>
+        <div class="code-wrap"><span class="code-tag">SQL</span><pre><code><span class="kw">SELECT</span> customer_name, city, price
+<span class="kw">FROM</span> orders
+<span class="kw">WHERE</span> city = 'Mumbai';</code></pre></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="breadcrumb"><span>Module 2</span><span class="sep">›</span><span class="current">Reference</span></div>
+    <div class="slide-body">
+      <h2>Comparison Operators</h2>
+      <table>
+        <tr><th>Operator</th><th>Meaning</th></tr>
+        <tr><td><code>=</code></td><td>equal to</td></tr>
+        <tr><td><code>&gt;</code> &nbsp;<code>&gt;=</code></td><td>greater than / or equal to</td></tr>
+        <tr><td><code>&lt;</code> &nbsp;<code>&lt;=</code></td><td>less than / or equal to</td></tr>
+        <tr><td><code>!=</code> &nbsp;<code>&lt;&gt;</code></td><td>not equal to</td></tr>
+      </table>
+      <p class="muted">Same operators you used in Module 1's <code>if</code> statements — now filtering rows of a table.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="breadcrumb"><span>Module 2</span><span class="sep">›</span><span class="current">Core Concept</span></div>
+    <div class="slide-body">
+      <h2>IN — Matching Against a List</h2>
+      <div class="def-card">
+        <div class="def-label">Definition</div>
+        <p>Checks if a value matches any item in a list — cleaner than chaining several <code>OR</code>s.</p>
+      </div>
+      <div class="code-wrap"><span class="code-tag">SQL</span><pre><code><span class="kw">SELECT</span> * <span class="kw">FROM</span> orders
+<span class="kw">WHERE</span> city <span class="kw">IN</span> ('Mumbai', 'Delhi', 'Bangalore');</code></pre></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="breadcrumb"><span>Module 2</span><span class="sep">›</span><span class="current">Core Concept</span></div>
+    <div class="slide-body">
+      <h2>BETWEEN — Inclusive Range Checks</h2>
+      <div class="code-wrap"><span class="code-tag">SQL</span><pre><code><span class="kw">SELECT</span> * <span class="kw">FROM</span> orders
+<span class="kw">WHERE</span> price <span class="kw">BETWEEN</span> 700 <span class="kw">AND</span> 1500;</code></pre></div>
+      <p class="muted">Both endpoints are included — a row with <code>price = 700</code> or <code>price = 1500</code> matches.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="breadcrumb"><span>Module 2</span><span class="sep">›</span><span class="current">Core Concept</span></div>
+    <div class="slide-body">
+      <h2>LIKE — Pattern Matching on Text</h2>
+      <div class="code-wrap"><span class="code-tag">SQL</span><pre><code><span class="kw">WHERE</span> product_name <span class="kw">LIKE</span> 'Wireless%'  <span style="color:var(--good)">-- starts with</span>
+<span class="kw">WHERE</span> product_name <span class="kw">LIKE</span> '%Speaker'   <span style="color:var(--good)">-- ends with</span>
+<span class="kw">WHERE</span> product_name <span class="kw">LIKE</span> '%Table%'   <span style="color:var(--good)">-- contains</span></code></pre></div>
+      <p class="muted"><code>%</code> = any number of characters &nbsp;·&nbsp; <code>_</code> = exactly one character</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="breadcrumb"><span>Module 2</span><span class="sep">›</span><span class="current">Watch Out</span></div>
+    <div class="slide-body">
+      <h2>IS NULL — Checking Missing Data</h2>
+      <div class="def-card">
+        <div class="def-label">Definition</div>
+        <p><code>NULL</code> means unknown/missing. Test it with <code>IS NULL</code> / <code>IS NOT NULL</code> — never <code>=</code>.</p>
+      </div>
+      <div class="warn-card">
+        <div class="warn-label">⚠ Silent Trap</div>
+        <p><code>WHERE city = NULL</code> never errors — it just silently returns <b>zero rows</b>, every time.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="breadcrumb"><span>Module 2</span><span class="sep">›</span><span class="current">Core Concept</span></div>
+    <div class="slide-body">
+      <h2>Combining Conditions</h2>
+      <div class="code-wrap"><span class="code-tag">SQL</span><pre><code><span class="kw">SELECT</span> * <span class="kw">FROM</span> orders
+<span class="kw">WHERE</span> (category = 'Electronics' <span class="kw">OR</span> category = 'Books')
+  <span class="kw">AND</span> price > 700;</code></pre></div>
+      <p class="muted">Use parentheses when mixing <code>AND</code>/<code>OR</code> — same lesson as Module 1's boolean logic.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="breadcrumb"><span>Module 2</span><span class="sep">›</span><span class="current">Applying It</span></div>
+    <div class="slide-body">
+      <h2>Isolating a Real Segment</h2>
+      <p>Delivered orders from Mumbai or Delhi, priced above ₹800, excluding Books.</p>
+      <div class="code-wrap"><span class="code-tag">SQL</span><pre><code><span class="kw">SELECT</span> customer_name, city, product_name, price
+<span class="kw">FROM</span> orders
+<span class="kw">WHERE</span> status = 'Delivered'
+  <span class="kw">AND</span> city <span class="kw">IN</span> ('Mumbai', 'Delhi')
+  <span class="kw">AND</span> price > 800
+  <span class="kw">AND</span> category != 'Books';</code></pre></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="breadcrumb"><span>Module 2</span><span class="sep">›</span><span class="current">In-Class Practice</span></div>
+    <div class="slide-body">
+      <h2>Who Needs a Follow-Up Call?</h2>
+      <p>Find Pending or Cancelled orders where the city is known.</p>
+      <div class="code-wrap"><span class="code-tag">SQL</span><pre><code><span class="kw">SELECT</span> customer_name, city, status
+<span class="kw">FROM</span> orders
+<span class="kw">WHERE</span> (status = 'Pending' <span class="kw">OR</span> status = 'Cancelled')
+  <span class="kw">AND</span> city <span class="kw">IS NOT NULL</span>;</code></pre></div>
+    </div>
+  </section>
+
+  <section class="slide center">
+    <div class="slide-body">
+      <div class="kicker">Wrap-Up</div>
+      <h1 style="font-size:2.6rem;">Great work!</h1>
+      <p style="max-width:36em;">Next: sorting with <code>ORDER BY</code>, limiting rows, and cleaning text/dates with built-in functions.</p>
+    </div>
+  </section>
+
+  <div class="footer">
+    <div class="badge"><span class="dot"></span> Module 2 · Session 4.3 — WHERE and Operators</div>
+    <span id="counter">1 / 11</span>
+  </div>
+</div>
+<div class="nav-btn" id="prevBtn">‹</div>
+<div class="nav-btn" id="nextBtn">›</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const counter = document.getElementById('counter');
+  const progressFill = document.getElementById('progressFill');
+  let i = 0;
+  function show(n){
+    slides[i].classList.remove('active');
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides[i].classList.add('active');
+    counter.textContent = (i+1) + ' / ' + slides.length;
+    progressFill.style.width = ((i+1)/slides.length*100) + '%';
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') show(i+1);
+    else if (e.key === 'ArrowLeft') show(i-1);
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(slides.length-1);
+    else if (e.key.toLowerCase() === 'f') document.documentElement.requestFullscreen?.();
+  });
+  document.getElementById('prevBtn').addEventListener('click', (e) => { e.stopPropagation(); show(i-1); });
+  document.getElementById('nextBtn').addEventListener('click', (e) => { e.stopPropagation(); show(i+1); });
+  document.getElementById('deck').addEventListener('click', (e) => {
+    if (e.target.closest('.nav-btn')) return;
+    const rect = document.getElementById('deck').getBoundingClientRect();
+    if (e.clientX - rect.left > rect.width / 2) show(i+1); else show(i-1);
+  });
+  show(0);
+</script>
+</body>
+</html>

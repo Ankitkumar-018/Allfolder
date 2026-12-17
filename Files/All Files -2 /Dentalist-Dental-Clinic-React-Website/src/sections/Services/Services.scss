@@ -1,0 +1,87 @@
+@import '../../sass/colors.scss';
+
+.service-section {
+    padding-top: 100px;
+    padding-bottom: 70px;
+
+    .service-title-text {
+        padding-top: 50px;
+        max-width: 600px;
+        margin: 0 0 0 auto;
+        font-weight: 500;
+        color: #333;
+        line-height: 1.6;
+    }
+
+    .services-link {
+        margin: 50px 0 30px;
+        text-align: center;
+
+        a {
+            color: $color-blue;
+            text-decoration: none;
+            font-weight: 700;
+            background: #583fbc1e;
+            padding: 15px 25px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+
+            &:hover {
+                background: $color-blue;
+                color: #fff;
+            }
+
+            svg {
+                margin-left: 10px;
+                font-size: 20px;
+                position: relative;
+                top: -2px;
+            }
+        }
+    }
+
+    // ✅ Ensure all images in Service cards are fully visible
+    .service {
+        img {
+            width: 100%;
+            height: auto;              // Keep full image aspect ratio
+            object-fit: contain;       // Show entire image (no crop)
+            border: none;              // Remove any border
+            border-radius: 0;          // Remove corner rounding if unwanted
+            overflow: visible;         // Prevent clipping
+            display: block;
+            margin: 0 auto;
+        }
+    }
+}
+
+// ---------- Responsive Styles ----------
+@media (max-width: 575px) {
+    .service-section {
+        .service-title-text {
+            padding-top: 0;
+            margin-bottom: 10px;
+        }
+    }
+}
+
+@media (min-width: 576px) and (max-width: 767px) {
+    .service-section {
+        .service-title-text {
+            padding-top: 0;
+            margin-bottom: 30px;
+        }
+    }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+    .service-section {
+        .service-title-text {
+            padding-top: 0;
+            margin-bottom: 30px;
+        }
+    }
+}

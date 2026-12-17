@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Session 2.2 — Functions</title>
+<style>
+  :root{
+    --bg:#0f172a; --panel:#111827; --text:#f1f5f9; --muted:#94a3b8;
+    --accent:#38bdf8; --accent2:#22d3ee; --code-bg:#0b1220; --border:#1e293b;
+    --good:#34d399; --warn:#fbbf24;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--text);
+    font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;overflow:hidden;}
+  .deck{position:relative;width:100vw;height:100vh;}
+  .slide{position:absolute;inset:0;display:none;flex-direction:column;
+    justify-content:center;padding:6vw 8vw;}
+  .slide.active{display:flex;}
+  .kicker{color:var(--accent);text-transform:uppercase;letter-spacing:.12em;
+    font-size:1rem;font-weight:700;margin-bottom:.5rem;}
+  h1{font-size:3rem;margin:.1em 0;line-height:1.1;}
+  h2{font-size:2.3rem;margin:.2em 0 .6em;color:var(--accent2);}
+  p,li{font-size:1.4rem;line-height:1.55;color:var(--text);}
+  .muted{color:var(--muted);font-size:1.2rem;}
+  ul{margin:0;padding-left:1.3em;}
+  li{margin-bottom:.5em;}
+  code,.code{font-family:"SF Mono",Consolas,Menlo,monospace;}
+  pre{background:var(--code-bg);border:1px solid var(--border);border-radius:12px;
+    padding:1.1rem 1.4rem;font-size:1.25rem;overflow-x:auto;line-height:1.5;}
+  pre .c{color:var(--good);}
+  pre .w{color:var(--warn);}
+  table{border-collapse:collapse;font-size:1.3rem;margin-top:.5rem;}
+  th,td{border:1px solid var(--border);padding:.5em 1em;text-align:left;}
+  th{color:var(--accent);}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center;}
+  .tag{display:inline-block;background:var(--border);color:var(--accent2);
+    padding:.2em .7em;border-radius:999px;font-size:1rem;margin-right:.4em;}
+  .footer{position:absolute;bottom:1.2rem;left:8vw;right:8vw;display:flex;
+    justify-content:space-between;color:var(--muted);font-size:.95rem;}
+  .progress{position:absolute;top:0;left:0;height:5px;background:var(--accent);
+    transition:width .25s ease;}
+  .nav-hint{position:fixed;bottom:1rem;right:1.5rem;color:var(--muted);
+    font-size:.85rem;opacity:.7;}
+  .center{justify-content:center;align-items:center;text-align:center;}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+  <div class="progress" id="progress"></div>
+
+  <section class="slide active center">
+    <div class="kicker">Module 1 · Session 2.2</div>
+    <h1>Functions</h1>
+    <h2 style="margin-top:0">Reusable Building Blocks</h2>
+    <p class="muted">Duration: 120 minutes</p>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Today's Learning Objectives</div>
+    <h2>By the end of this session you will be able to</h2>
+    <ul>
+      <li>Define a function with parameters and call it</li>
+      <li>Return values from a function and use them</li>
+      <li>Explain why functions make code reusable and readable</li>
+      <li>Break a small task into functions</li>
+    </ul>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Core Concept</div>
+    <h2>Defining and Calling a Function</h2>
+    <div class="two-col">
+      <div>
+        <p><b>Definition:</b> a named, reusable block of code.</p>
+        <ul>
+          <li><code>def</code> starts the definition</li>
+          <li><code>name</code> is a <b>parameter</b></li>
+          <li><code>"Ananya"</code> at call time is an <b>argument</b></li>
+        </ul>
+      </div>
+      <pre>def greet(name):
+    print("Hello,", name + "!")
+
+greet("Ananya")
+greet("Rahul")</pre>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Core Concept</div>
+    <h2>Return Values</h2>
+    <pre>def add(a, b):
+    return a + b
+
+result = add(3, 4)
+print(result)   <span class="c"># 7</span></pre>
+    <p class="muted"><code>return</code> hands a value back to your program. <code>print()</code> only displays it on screen.</p>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Watch Out</div>
+    <h2>print() vs return</h2>
+    <pre>def add_and_print(a, b):
+    print(a + b)
+
+x = add_and_print(3, 4)   <span class="c"># prints 7</span>
+print(x)                   <span class="w"># None!</span></pre>
+    <p class="muted">No <code>return</code> means the function gives back <code>None</code> — even though it printed something.</p>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Why It Matters</div>
+    <h2>Reusability + Readability</h2>
+    <pre>def fizzbuzz(n):
+    if n % 3 == 0 and n % 5 == 0:
+        return "FizzBuzz"
+    elif n % 3 == 0:
+        return "Fizz"
+    elif n % 5 == 0:
+        return "Buzz"
+    else:
+        return str(n)
+
+for i in range(1, 21):
+    print(fizzbuzz(i))</pre>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Bonus</div>
+    <h2>Default Parameter Values</h2>
+    <pre>def greet(name, greeting="Hello"):
+    print(greeting + ",", name + "!")
+
+greet("Sam")              <span class="c"># Hello, Sam!</span>
+greet("Sam", "Welcome")   <span class="c"># Welcome, Sam!</span></pre>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Design Habit</div>
+    <h2>Breaking a Task into Functions</h2>
+    <pre>def calculate_total(amounts):
+    return sum(amounts)
+
+def apply_discount(total):
+    if total > 5000:
+        return total * 0.90
+    return total
+
+def print_receipt(total, final_amount):
+    print("Subtotal:", total)
+    print("Amount to pay:", final_amount)</pre>
+    <p class="muted">One function, one job. Change the discount rule in exactly one place.</p>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">In-Class Practice</div>
+    <h2>is_even() Helper Function</h2>
+    <pre>def is_even(n):
+    return n % 2 == 0
+
+for i in range(1, 21):
+    if is_even(i):
+        print(i)</pre>
+  </section>
+
+  <section class="slide center">
+    <div class="kicker">Wrap-Up</div>
+    <h1>Great work!</h1>
+    <p>You now have every flow-control tool: conditionals, loops, and functions. Next session: applying these to real-world text with <b>strings</b>.</p>
+  </section>
+
+  <div class="footer">
+    <span>Module 1 · Session 2.2 — Functions</span>
+    <span id="counter">1 / 9</span>
+  </div>
+</div>
+<div class="nav-hint">← → arrow keys to navigate · F for fullscreen</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const counter = document.getElementById('counter');
+  const progress = document.getElementById('progress');
+  let i = 0;
+  function show(n){
+    slides[i].classList.remove('active');
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides[i].classList.add('active');
+    counter.textContent = (i+1) + ' / ' + slides.length;
+    progress.style.width = ((i+1)/slides.length*100) + '%';
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') show(i+1);
+    else if (e.key === 'ArrowLeft') show(i-1);
+    else if (e.key.toLowerCase() === 'f') {
+      document.documentElement.requestFullscreen?.();
+    }
+  });
+  document.getElementById('deck').addEventListener('click', (e) => {
+    const rect = document.getElementById('deck').getBoundingClientRect();
+    if (e.clientX - rect.left > rect.width / 2) show(i+1); else show(i-1);
+  });
+  show(0);
+</script>
+</body>
+</html>

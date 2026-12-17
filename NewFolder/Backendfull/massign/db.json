@@ -1,0 +1,23 @@
+{
+    "products": [
+        {
+            "name": "Laptop",
+            "price": 50000,
+            "category": "electronics"
+        },
+        {
+            "name": "Chair",
+            "price": 5000,
+            "category": "furniture"
+        }
+    ],
+    "orders": [
+        {
+            "name": "table",
+            "price": 3000,
+            "category": "furniture",
+            "status": "pending",
+            "orderId": 0.10303462674951724
+        }
+    ]
+}

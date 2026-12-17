@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Session 1.1 — Variables, Data Types, Expressions</title>
+<style>
+  :root{
+    --bg:#0f172a; --panel:#111827; --text:#f1f5f9; --muted:#94a3b8;
+    --accent:#38bdf8; --accent2:#22d3ee; --code-bg:#0b1220; --border:#1e293b;
+    --good:#34d399; --warn:#fbbf24;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--text);
+    font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;overflow:hidden;}
+  .deck{position:relative;width:100vw;height:100vh;}
+  .slide{position:absolute;inset:0;display:none;flex-direction:column;
+    justify-content:center;padding:6vw 8vw;}
+  .slide.active{display:flex;}
+  .kicker{color:var(--accent);text-transform:uppercase;letter-spacing:.12em;
+    font-size:1rem;font-weight:700;margin-bottom:.5rem;}
+  h1{font-size:3rem;margin:.1em 0;line-height:1.1;}
+  h2{font-size:2.3rem;margin:.2em 0 .6em;color:var(--accent2);}
+  p,li{font-size:1.4rem;line-height:1.55;color:var(--text);}
+  .muted{color:var(--muted);font-size:1.2rem;}
+  ul{margin:0;padding-left:1.3em;}
+  li{margin-bottom:.5em;}
+  code,.code{font-family:"SF Mono",Consolas,Menlo,monospace;}
+  pre{background:var(--code-bg);border:1px solid var(--border);border-radius:12px;
+    padding:1.1rem 1.4rem;font-size:1.25rem;overflow-x:auto;line-height:1.5;}
+  pre .c{color:var(--good);} /* comment */
+  table{border-collapse:collapse;font-size:1.3rem;margin-top:.5rem;}
+  th,td{border:1px solid var(--border);padding:.5em 1em;text-align:left;}
+  th{color:var(--accent);}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center;}
+  .tag{display:inline-block;background:var(--border);color:var(--accent2);
+    padding:.2em .7em;border-radius:999px;font-size:1rem;margin-right:.4em;}
+  .footer{position:absolute;bottom:1.2rem;left:8vw;right:8vw;display:flex;
+    justify-content:space-between;color:var(--muted);font-size:.95rem;}
+  .progress{position:absolute;top:0;left:0;height:5px;background:var(--accent);
+    transition:width .25s ease;}
+  .nav-hint{position:fixed;bottom:1rem;right:1.5rem;color:var(--muted);
+    font-size:.85rem;opacity:.7;}
+  .center{justify-content:center;align-items:center;text-align:center;}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+  <div class="progress" id="progress"></div>
+
+  <section class="slide active center">
+    <div class="kicker">Module 1 · Session 1.1</div>
+    <h1>Python and Colab</h1>
+    <h2 style="margin-top:0">Variables, Data Types, and Expressions</h2>
+    <p class="muted">Duration: 120 minutes</p>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Today's Learning Objectives</div>
+    <h2>By the end of this session you will be able to</h2>
+    <ul>
+      <li>Work in a Google Colab notebook and run Python code</li>
+      <li>Use core data types: <code>int</code>, <code>float</code>, <code>string</code>, <code>boolean</code></li>
+      <li>Build expressions with arithmetic and comparison operators</li>
+      <li>Convert between types and avoid common beginner errors</li>
+      <li>Print and inspect results to check your work</li>
+    </ul>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Getting Oriented</div>
+    <h2>What is Google Colab?</h2>
+    <p><b>Definition:</b> a free, browser-based notebook that runs Python on Google's servers — no install needed.</p>
+    <ul>
+      <li>A notebook is made of <b>cells</b> — code cells and text (Markdown) cells</li>
+      <li>Run a cell with <span class="tag">Shift + Enter</span></li>
+      <li><code>[1]</code> next to a cell = <i>order it was run</i>, not order on the page</li>
+      <li>Runtime → Restart runtime = wipe all variables, start fresh</li>
+    </ul>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Core Concept</div>
+    <h2>Variables — a labeled box for a value</h2>
+    <div class="two-col">
+      <div>
+        <p><b>Definition:</b> a variable is a name that points to a value stored in memory.</p>
+        <ul>
+          <li><code>=</code> means "becomes", not "equals"</li>
+          <li>snake_case naming: <code>first_name</code></li>
+          <li>A variable can be reassigned any time</li>
+        </ul>
+      </div>
+      <pre>age = 21
+name = "Ananya"
+
+score = 10
+score = score + 5
+<span class="c"># score is now 15</span></pre>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Core Concept</div>
+    <h2>Data Types</h2>
+    <div class="two-col">
+      <table>
+        <tr><th>Type</th><th>Meaning</th><th>Example</th></tr>
+        <tr><td><code>int</code></td><td>whole number</td><td><code>42</code></td></tr>
+        <tr><td><code>float</code></td><td>decimal number</td><td><code>3.14</code></td></tr>
+        <tr><td><code>str</code></td><td>text, in quotes</td><td><code>"hello"</code></td></tr>
+        <tr><td><code>bool</code></td><td>True / False</td><td><code>True</code></td></tr>
+      </table>
+      <pre>age = 21
+price = 19.99
+city = "Mumbai"
+is_student = True
+
+print(type(age))
+<span class="c"># &lt;class 'int'&gt;</span></pre>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Watch Out</div>
+    <h2>Same symbol, different meaning</h2>
+    <pre>print("3" + "3")   <span class="c"># "33"  -> joins text</span>
+print(3 + 3)        <span class="c"># 6     -> adds numbers</span></pre>
+    <p class="muted">The <code>+</code> operator behaves differently depending on the <b>type</b> of the values. This is the #1 beginner surprise — always check <code>type()</code> when unsure.</p>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Core Concept</div>
+    <h2>Building Expressions — Arithmetic</h2>
+    <div class="two-col">
+      <table>
+        <tr><th>Op</th><th>Meaning</th><th>Example</th></tr>
+        <tr><td><code>+ - *</code></td><td>add, subtract, multiply</td><td><code>7 * 2 → 14</code></td></tr>
+        <tr><td><code>/</code></td><td>true division</td><td><code>7 / 2 → 3.5</code></td></tr>
+        <tr><td><code>//</code></td><td>floor division</td><td><code>7 // 2 → 3</code></td></tr>
+        <tr><td><code>%</code></td><td>modulo (remainder)</td><td><code>7 % 2 → 1</code></td></tr>
+        <tr><td><code>**</code></td><td>exponent</td><td><code>7 ** 2 → 49</code></td></tr>
+      </table>
+      <p>7 candies, 2 friends:<br>
+      <code>7 // 2</code> = 3 candies each<br>
+      <code>7 % 2</code> = 1 candy left over</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Core Concept</div>
+    <h2>Comparison Operators</h2>
+    <pre>print(5 > 3)    <span class="c"># True</span>
+print(5 == 5)   <span class="c"># True  — equality check</span>
+print(5 != 4)   <span class="c"># True  — not equal</span>
+print(5 >= 10)  <span class="c"># False</span></pre>
+    <p><b><code>=</code></b> assigns a value. <b><code>==</code></b> checks equality and returns a <code>bool</code>. Mixing these up is the #1 bug beginners hit.</p>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Core Concept</div>
+    <h2>Type Conversion (Casting)</h2>
+    <pre>age_text = "21"
+age_number = int(age_text)
+print(age_number + 5)   <span class="c"># 26</span>
+
+age = input("Enter your age: ")
+print(age + 1)   <span class="c"># TypeError!</span>
+
+age = int(input("Enter your age: "))
+print(age + 1)   <span class="c"># fixed</span></pre>
+    <p class="muted"><code>input()</code> always returns a <code>str</code> — convert before doing math on it.</p>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Common Beginner Errors</div>
+    <h2>Read the last line of the error first</h2>
+    <ul>
+      <li><code>NameError</code> — used a variable before defining it</li>
+      <li><code>SyntaxError</code> — missing colon, mismatched quotes</li>
+      <li><code>ZeroDivisionError</code> — dividing by zero</li>
+      <li><code>TypeError</code> — mixing incompatible types (e.g. str + int)</li>
+    </ul>
+    <p class="muted">Errors aren't scary — they tell you exactly where to look.</p>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Core Concept</div>
+    <h2>Print and Inspect</h2>
+    <pre>name = "Rahul"
+score = 88.5
+print("Name:", name, "Score:", score)
+print(f"{name} scored {score} marks.")</pre>
+    <p class="muted">Print intermediate values while you build — the fastest way to catch a mistake early.</p>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">In-Class Practice</div>
+    <h2>Movie Ticket Problem</h2>
+    <p>A ticket costs ₹250. Store the price and number of tickets. Calculate total cost, and check if it's over ₹1000.</p>
+    <pre>ticket_price = 250
+num_tickets = 5
+total_cost = ticket_price * num_tickets
+is_expensive = total_cost > 1000
+print("Total cost:", total_cost)
+print("Is it over ₹1000?", is_expensive)</pre>
+  </section>
+
+  <section class="slide center">
+    <div class="kicker">Wrap-Up</div>
+    <h1>Great work!</h1>
+    <p>Next session: use that <code>bool</code> to make real decisions with <code>if / elif / else</code>.</p>
+  </section>
+
+  <div class="footer">
+    <span>Module 1 · Session 1.1 — Variables, Data Types &amp; Expressions</span>
+    <span id="counter">1 / 14</span>
+  </div>
+</div>
+<div class="nav-hint">← → arrow keys to navigate · F for fullscreen</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const counter = document.getElementById('counter');
+  const progress = document.getElementById('progress');
+  let i = 0;
+  function show(n){
+    slides[i].classList.remove('active');
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides[i].classList.add('active');
+    counter.textContent = (i+1) + ' / ' + slides.length;
+    progress.style.width = ((i+1)/slides.length*100) + '%';
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') show(i+1);
+    else if (e.key === 'ArrowLeft') show(i-1);
+    else if (e.key.toLowerCase() === 'f') {
+      document.documentElement.requestFullscreen?.();
+    }
+  });
+  document.getElementById('deck').addEventListener('click', (e) => {
+    const rect = document.getElementById('deck').getBoundingClientRect();
+    if (e.clientX - rect.left > rect.width / 2) show(i+1); else show(i-1);
+  });
+  show(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Image Text Editor</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Image Text Editor</h1>
+    <label class="btn primary">Open image<input id="file" type="file" accept="image/*" hidden></label>
+    <select id="lang" title="Languages in the image">
+      <option value="eng+hin">English + Hindi</option>
+      <option value="eng">English only</option>
+      <option value="eng+hin+mar">English + Hindi + Marathi</option>
+      <option value="eng+ben">English + Bengali</option>
+      <option value="eng+tam">English + Tamil</option>
+      <option value="eng+tel">English + Telugu</option>
+      <option value="eng+guj">English + Gujarati</option>
+      <option value="eng+pan">English + Punjabi</option>
+      <option value="eng+kan">English + Kannada</option>
+      <option value="eng+mal">English + Malayalam</option>
+      <option value="eng+urd">English + Urdu</option>
+      <option value="eng+ara">English + Arabic</option>
+      <option value="eng+fra+deu+spa+por+ita">European languages</option>
+      <option value="eng+rus">English + Russian</option>
+      <option value="eng+chi_sim">English + Chinese</option>
+      <option value="eng+jpn">English + Japanese</option>
+      <option value="eng+kor">English + Korean</option>
+    </select>
+    <button id="detect" disabled>Detect text</button>
+    <button id="pick" disabled>⬚ Select area</button>
+    <button id="add" disabled>✚ Add text</button>
+    <button id="addImage" disabled>🖼 Add image</button>
+    <input id="imageFile" type="file" accept="image/*" hidden>
+    <button id="rubber" disabled>🧽 Rubber</button>
+    <label id="brushLabel" hidden>Size <input id="brush" type="range" min="6" max="80" value="24"></label>
+    <label id="keepLabel" title="Remove only text and marks. Untick to remove everything under the brush." hidden><input id="keepBg" type="checkbox" checked> Keep background</label>
+    <button id="undo" disabled>↶ Undo</button>
+    <button id="scan" disabled>📄 Scan</button>
+    <button id="compare" disabled>Hold to see original</button>
+    <button id="download" disabled>Download PNG</button>
+    <span id="status" role="status"></span>
+  </header>
+
+  <main>
+    <section id="stage">
+      <div id="empty">
+        <strong>Drop an image here</strong>
+        <span>or use "Open image", or paste with ⌘V / Ctrl+V</span>
+      </div>
+      <div id="wrap" hidden>
+        <canvas id="canvas"></canvas>
+        <canvas id="view" hidden></canvas>
+        <div id="overlay"></div>
+        <div id="corners" hidden>
+          <svg id="outline" preserveAspectRatio="none"><polygon /></svg>
+          <span class="corner"></span><span class="corner"></span><span class="corner"></span><span class="corner"></span>
+        </div>
+      </div>
+    </section>
+
+    <aside>
+      <p id="hint">Drag a box around the text you want to edit, or press "Detect text" to find all text. Click a box to edit the whole line. Double-click a word, or drag across words, to edit only those. Drag the "✥ Move" handle to move the selected text. "Select area" picks exactly what you drag; "Add text" writes new text anywhere.</p>
+
+      <div id="scanPanel" hidden>
+        <h2>Scan</h2>
+        <button type="button" id="crop">✂️ Crop &amp; straighten page</button>
+        <div id="cropActions" class="row" hidden>
+          <button type="button" id="applyCrop" class="primary">Scan</button>
+          <button type="button" id="cancelCrop">Cancel</button>
+        </div>
+        <button type="button" id="rotate">⟳ Rotate 90°</button>
+
+        <h2>Color</h2>
+        <div id="presets">
+          <button type="button" data-preset="original" class="on">Original</button>
+          <button type="button" data-preset="magic">✨ Magic color</button>
+          <button type="button" data-preset="lighten">Lighten</button>
+          <button type="button" data-preset="bw">B&amp;W</button>
+          <button type="button" data-preset="gray">Grayscale</button>
+          <button type="button" data-preset="warm">Warm</button>
+          <button type="button" data-preset="cool">Cool</button>
+          <button type="button" data-preset="sepia">Sepia</button>
+        </div>
+        <label>Brightness <input id="brightness" type="range" min="-60" max="60" value="0"></label>
+        <label>Contrast <input id="contrast" type="range" min="-60" max="80" value="0"></label>
+        <label>Warmth <input id="warmth" type="range" min="-100" max="100" value="0"></label>
+        <label>Saturation <input id="saturation" type="range" min="-100" max="100" value="0"></label>
+        <button type="button" id="resetColor">Reset color</button>
+      </div>
+
+      <div id="picturePanel" hidden>
+        <p>Drag the image to move it, and drag the orange corner to resize it. Arrow keys nudge it.</p>
+        <label>Image size <small id="sizeNote"></small>
+          <input id="imageSize" type="range" min="3" max="150" step="1">
+        </label>
+        <div class="row">
+          <button type="button" id="smaller">➖ Smaller</button>
+          <button type="button" id="bigger">➕ Bigger</button>
+        </div>
+        <button type="button" id="removeImage">🗑 Remove image</button>
+        <button type="button" class="deselect" title="Or press Esc">✖ Deselect</button>
+      </div>
+
+      <form id="panel" hidden onsubmit="return false">
+        <button type="button" class="deselect" title="Or press Esc">✖ Deselect</button>
+        <label>New text
+          <textarea id="newText" rows="2"></textarea>
+        </label>
+        <button type="button" id="bold" title="Select part of the new text first (⌘B / Ctrl+B)"><b>B</b> Bold selected text</button>
+        <button type="button" id="copy" title="Or press ⌘C then ⌘V">⧉ Make a copy</button>
+        <button type="button" id="erase">🧽 Erase text</button>
+        <label>Text currently in the image <small>(fix it if detection got it wrong)</small>
+          <input id="oldText" type="text">
+        </label>
+        <label class="check"><input id="reuse" type="checkbox"> Use the original letters from the image (exact look)</label>
+        <small id="source"></small>
+        <label class="check"><input id="fitText" type="checkbox"> Shrink long text to fit the space</label>
+        <small id="fitNote"></small>
+
+        <button type="button" id="match">Find matching font again</button>
+
+        <label>Font
+          <select id="font"></select>
+        </label>
+        <div id="suggestions"></div>
+        <label class="btn">Upload the exact font file (.ttf / .otf / .woff)
+          <input id="fontFile" type="file" accept=".ttf,.otf,.woff,.woff2" hidden>
+        </label>
+
+        <div class="grid">
+          <label>Size <input id="size" type="number" min="4" step="0.5"></label>
+          <label>Width % <input id="scaleX" type="number" min="30" max="250" step="1"></label>
+          <label>Weight
+            <select id="weight">
+              <option>300</option><option>400</option><option>500</option>
+              <option>600</option><option>700</option><option>800</option><option>900</option>
+            </select>
+          </label>
+          <label>Color <input id="color" type="color"></label>
+          <label>Move X <input id="dx" type="number" step="1"></label>
+          <label>Move Y <input id="dy" type="number" step="1"></label>
+          <label>Letter spacing <input id="spacing" type="number" step="0.25"></label>
+          <label>Word space <input id="wordSpace" type="number" step="1"></label>
+          <label>Rotation ° <input id="angle" type="number" step="0.5"></label>
+        </div>
+
+        <label>Softness (match blurry images) <input id="blur" type="range" min="0" max="3" step="0.1"></label>
+        <label>Extra thickness <input id="stroke" type="range" min="0" max="3" step="0.1"></label>
+        <label>Erase strength (raise if old letters still show) <input id="grow" type="range" min="0" max="8" step="1"></label>
+
+        <div class="row">
+          <label class="check"><input id="italic" type="checkbox"> Italic</label>
+          <label>Align
+            <select id="align">
+              <option value="left">Left</option>
+              <option value="center">Center</option>
+              <option value="right">Right</option>
+            </select>
+          </label>
+        </div>
+        <button type="button" id="restore">Restore original text</button>
+      </form>
+    </aside>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@6/dist/tesseract.min.js"></script>
+  <script src="engine.js"></script>
+  <script src="glyphs.js"></script>
+  <script src="app.js"></script>
+  <script src="scan.js"></script>
+  <script src="pictures.js"></script>
+</body>
+</html>

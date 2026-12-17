@@ -1,0 +1,186 @@
+{
+  "name": "Instagram Auto Carousel",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 9 * * *"
+            }
+          ]
+        }
+      },
+      "id": "schedule-trigger",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": "={{ $vars.GOOGLE_SHEET_ID }}",
+        "sheetName": "Topics",
+        "options": {}
+      },
+      "id": "read-topics",
+      "name": "Read Previous Topics",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [460, 300],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "google-sheets-cred",
+          "name": "Google Sheets"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows = $input.all();\nconst topics = rows.map(r => r.json.Topic || r.json.topic).filter(Boolean);\nconst previousTopics = topics.length > 0 ? topics.join(', ') : 'None yet';\n\nconst MASTER_PROMPT = `You are an autonomous Instagram Content Agent.\n\nYour goal is to grow a motivational Instagram page automatically.\n\nTASK:\nGenerate 20 completely unique Instagram carousel posts.\n\nTarget Audience:\n- Students\n- Young Professionals\n- Entrepreneurs\n- Self-improvement enthusiasts\n\nContent Categories:\n- Discipline\n- Focus\n- Productivity\n- Success\n- Confidence\n- Student Life\n- Career Growth\n- Habits\n- Time Management\n- AI & Future Careers\n\nIMPORTANT RULES:\n1. Every topic must be unique.\n2. Do not repeat topics.\n3. Do not use generic motivational quotes.\n4. Use practical and actionable advice.\n5. Write in simple Hinglish.\n6. Create highly shareable content.\n7. Optimize for saves and shares.\n8. Each slide should contain a maximum of 15 words.\n9. Create emotional impact.\n10. Every post should teach something useful.\n\nCAROUSEL STRUCTURE:\nSlide 1 = Powerful Hook\nSlide 2 = Problem\nSlide 3 = Hidden Truth\nSlide 4 = Action Step\nSlide 5 = Strong CTA\n\nCTA Examples:\n- Save this post\n- Follow for daily growth\n- Share with a friend\n- Comment \"FOCUS\"\n- Comment \"DISCIPLINE\"\n\nFOR EACH POST GENERATE:\nTopic, Title, Slide 1-5, Caption (50-100 words), 15 Hashtags\n\nOUTPUT ONLY VALID JSON.\n\nJSON FORMAT:\n{\n  \"posts\": [\n    {\n      \"topic\": \"\",\n      \"title\": \"\",\n      \"slides\": [\"\", \"\", \"\", \"\", \"\"],\n      \"caption\": \"\",\n      \"hashtags\": [\"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\"]\n    }\n  ]\n}\n\nPreviously used topics (DO NOT repeat these):\n${previousTopics}\n\nGenerate 20 posts now.`;\n\nreturn [{ json: { prompt: MASTER_PROMPT, previousTopics } }];"
+      },
+      "id": "build-prompt",
+      "name": "Build Master Prompt",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [680, 300]
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gemini-2.0-flash",
+          "mode": "list",
+          "cachedResultName": "Gemini 2.0 Flash"
+        },
+        "prompt": {
+          "messages": [
+            {
+              "content": "={{ $json.prompt }}"
+            }
+          ]
+        },
+        "options": {
+          "temperature": 0.9,
+          "maxOutputTokens": 32000
+        }
+      },
+      "id": "gemini-generate",
+      "name": "Gemini Generate Content",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [900, 300],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "gemini-cred",
+          "name": "Gemini API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $input.first().json?.content || $input.first().json?.text || '';\n\n// Strip markdown code fences if present\nconst cleaned = raw.replace(/```json\\s*/gi, '').replace(/```\\s*/g, '').trim();\n\nlet parsed;\ntry {\n  parsed = JSON.parse(cleaned);\n} catch (e) {\n  // Try to extract JSON object from text\n  const match = cleaned.match(/\\{[\\s\\S]*\\}/);\n  if (match) {\n    parsed = JSON.parse(match[0]);\n  } else {\n    throw new Error('Could not parse JSON from Gemini response: ' + raw.slice(0, 200));\n  }\n}\n\nconst posts = parsed.posts || [];\nif (!posts.length) throw new Error('No posts in parsed JSON');\n\n// Emit each post as a separate item\nreturn posts.map((post, i) => ({\n  json: {\n    postIndex: i,\n    postId: `post_${String(i + 1).padStart(2, '0')}`,\n    topic: post.topic || '',\n    title: post.title || '',\n    slides: post.slides || [],\n    caption: post.caption || '',\n    hashtags: post.hashtags || [],\n  }\n}));"
+      },
+      "id": "parse-json",
+      "name": "Parse JSON & Split Posts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1120, 300]
+    },
+    {
+      "parameters": {
+        "command": "=python3 /Users/inno/Desktop/instagramauto/scripts/generate_slides.py --brand {{ $vars.BRAND_NAME || 'YourPage' }} --post-index {{ $json.postIndex }} <<'ENDJSON'\n{{ JSON.stringify({ posts: [$json] }) }}\nENDJSON"
+      },
+      "id": "generate-images",
+      "name": "Generate Slide Images",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [1340, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = $input.first().json;\nconst postId = item.postId || 'post_01';\nconst outputDir = `/Users/inno/Desktop/instagramauto/output/${postId}`;\n\n// Read metadata\nconst fs = require('fs');\nconst metaPath = `${outputDir}/meta.json`;\nconst meta = JSON.parse(fs.readFileSync(metaPath, 'utf8'));\n\nconst slidePaths = [1,2,3,4,5].map(i => `${outputDir}/slide_${i}.png`);\nconst existingSlides = slidePaths.filter(p => fs.existsSync(p));\n\nif (!existingSlides.length) throw new Error(`No slides found at ${outputDir}`);\n\nreturn [{\n  json: {\n    ...item,\n    ...meta,\n    outputDir,\n    slidePaths: existingSlides,\n    captionWithHashtags: meta.caption + '\\n\\n' + (meta.hashtags || []).join(' '),\n    firstSlide: existingSlides[0],\n  }\n}];"
+      },
+      "id": "prepare-upload",
+      "name": "Prepare Upload Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1560, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Instagram Graph API carousel upload\n// Requires: Facebook Page connected to Instagram Business Account\n// Credentials: INSTAGRAM_ACCOUNT_ID and INSTAGRAM_ACCESS_TOKEN\n\nconst item = $input.first().json;\nconst IG_ID = $vars.INSTAGRAM_ACCOUNT_ID;\nconst TOKEN = $vars.INSTAGRAM_ACCESS_TOKEN;\n\nif (!IG_ID || !TOKEN) {\n  console.log('Instagram credentials not set. Skipping upload.');\n  return [{ json: { ...item, uploadStatus: 'skipped', reason: 'no credentials' } }];\n}\n\n// Step 1: Upload each image as a container\nconst fs = require('fs');\nconst https = require('https');\nconst path = require('path');\n\nconst containerIds = [];\n\nfor (const slidePath of item.slidePaths) {\n  // For local files, you need a public URL.\n  // Use NGROK_URL variable if set, otherwise skip.\n  const ngrokBase = $vars.NGROK_URL;\n  if (!ngrokBase) {\n    return [{ json: { ...item, uploadStatus: 'skipped', reason: 'NGROK_URL not set — set it to expose local images' } }];\n  }\n  \n  const filename = path.basename(slidePath);\n  const imageUrl = `${ngrokBase}/output/${item.postId}/${filename}`;\n  \n  const createRes = await this.helpers.httpRequest({\n    method: 'POST',\n    url: `https://graph.facebook.com/v21.0/${IG_ID}/media`,\n    body: {\n      image_url: imageUrl,\n      is_carousel_item: true,\n      access_token: TOKEN,\n    },\n    bodyContentType: 'form',\n  });\n  containerIds.push(createRes.id);\n}\n\n// Step 2: Create carousel container\nconst carouselRes = await this.helpers.httpRequest({\n  method: 'POST',\n  url: `https://graph.facebook.com/v21.0/${IG_ID}/media`,\n  body: {\n    media_type: 'CAROUSEL',\n    children: containerIds.join(','),\n    caption: item.captionWithHashtags,\n    access_token: TOKEN,\n  },\n  bodyContentType: 'form',\n});\n\n// Step 3: Publish carousel\nconst publishRes = await this.helpers.httpRequest({\n  method: 'POST',\n  url: `https://graph.facebook.com/v21.0/${IG_ID}/media_publish`,\n  body: {\n    creation_id: carouselRes.id,\n    access_token: TOKEN,\n  },\n  bodyContentType: 'form',\n});\n\nreturn [{\n  json: {\n    ...item,\n    uploadStatus: 'published',\n    instagramMediaId: publishRes.id,\n  }\n}];"
+      },
+      "id": "upload-instagram",
+      "name": "Upload to Instagram",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1780, 300]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": "={{ $vars.GOOGLE_SHEET_ID }}",
+        "sheetName": "Topics",
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Topic": "={{ $json.topic }}",
+            "Title": "={{ $json.title }}",
+            "Date": "={{ new Date().toISOString().split('T')[0] }}",
+            "Status": "={{ $json.uploadStatus || 'generated' }}",
+            "InstagramId": "={{ $json.instagramMediaId || '' }}"
+          }
+        },
+        "options": {}
+      },
+      "id": "save-topic",
+      "name": "Save Topic to Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [2000, 300],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "google-sheets-cred",
+          "name": "Google Sheets"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Schedule Trigger": {
+      "main": [[{ "node": "Read Previous Topics", "type": "main", "index": 0 }]]
+    },
+    "Read Previous Topics": {
+      "main": [[{ "node": "Build Master Prompt", "type": "main", "index": 0 }]]
+    },
+    "Build Master Prompt": {
+      "main": [[{ "node": "Gemini Generate Content", "type": "main", "index": 0 }]]
+    },
+    "Gemini Generate Content": {
+      "main": [[{ "node": "Parse JSON & Split Posts", "type": "main", "index": 0 }]]
+    },
+    "Parse JSON & Split Posts": {
+      "main": [[{ "node": "Generate Slide Images", "type": "main", "index": 0 }]]
+    },
+    "Generate Slide Images": {
+      "main": [[{ "node": "Prepare Upload Data", "type": "main", "index": 0 }]]
+    },
+    "Prepare Upload Data": {
+      "main": [[{ "node": "Upload to Instagram", "type": "main", "index": 0 }]]
+    },
+    "Upload to Instagram": {
+      "main": [[{ "node": "Save Topic to Sheet", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 1,
+  "updatedAt": "2026-06-21T00:00:00.000Z",
+  "versionId": "1"
+}

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDF Editor</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231f9d55'/><path d='M9 23l2-7L22 5l5 5-11 11z' fill='%23fff'/></svg>">
+</head>
+<body>
+  <main id="start">
+    <h1>Online PDF Editor</h1>
+    <p>Edit text in its original font, sign, annotate and rearrange pages. Your file never leaves your computer.</p>
+    <label class="upload">Upload PDF file<input type="file" class="pdf-input" accept="application/pdf" hidden></label>
+    <p class="sub">or drop a file here · <button id="sample" class="link-button">try a sample</button></p>
+  </main>
+
+  <div id="app" hidden>
+    <header id="topbar">
+      <strong id="filename"></strong>
+      <nav>
+        <button data-tool="text">𝐓 Text</button>
+        <button data-tool="link">🔗 Links</button>
+        <button data-tool="forms">☑ Forms</button>
+        <button id="image">🖼 Images</button>
+        <button id="sign">✍ Sign</button>
+        <button data-tool="whiteout">▭ Whiteout</button>
+        <details>
+          <summary>🖍 Annotate ▾</summary>
+          <div>
+            <button data-tool="highlight">Highlight</button>
+            <button data-tool="underline">Underline</button>
+            <button data-tool="strike">Strike out</button>
+            <button data-tool="draw">Draw</button>
+          </div>
+        </details>
+        <details>
+          <summary>◯ Shapes ▾</summary>
+          <div>
+            <button data-tool="rect">Rectangle</button>
+            <button data-tool="ellipse">Ellipse</button>
+          </div>
+        </details>
+        <button id="find">🔍 Find &amp; Replace</button>
+        <button id="undo" title="Undo (Ctrl/⌘+Z)">↶ Undo</button>
+        <button id="redo" title="Redo (Shift+Ctrl/⌘+Z)">↷ Redo</button>
+      </nav>
+      <div class="zoom">
+        <button id="zoom-out" class="icon" title="Zoom out">−</button>
+        <span id="zoom-label"></span>
+        <button id="zoom-in" class="icon" title="Zoom in">＋</button>
+        <label class="button">Open<input type="file" class="pdf-input" accept="application/pdf" hidden></label>
+      </div>
+    </header>
+    <p id="hint"></p>
+    <div id="workspace">
+      <ol id="thumbs"></ol>
+      <div id="scroller"><div id="pages"></div></div>
+    </div>
+    <footer><button id="apply">Apply changes ›</button></footer>
+  </div>
+
+  <input type="file" id="image-input" accept="image/*" hidden>
+  <div id="busy" hidden><span></span></div>
+  <div id="toasts"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

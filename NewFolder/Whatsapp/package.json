@@ -1,0 +1,19 @@
+{
+  "name": "whatsapp-automation",
+  "version": "1.0.0",
+  "description": "WhatsApp bulk messaging automation using Puppeteer + Google Sheets",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "extract": "node extract-members.js",
+    "list-groups": "node extract-members.js --list-groups",
+    "community": "node send-community.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "googleapis": "^140.0.1",
+    "puppeteer": "^22.8.2",
+    "qrcode-terminal": "^0.12.0",
+    "whatsapp-web.js": "^1.26.0"
+  }
+}

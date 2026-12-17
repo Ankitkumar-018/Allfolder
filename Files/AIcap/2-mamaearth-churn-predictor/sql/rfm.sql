@@ -1,0 +1,20 @@
+-- Mamaearth Churn Predictor — RFM build
+-- Fill in table/column names to match your loaded data.
+-- :snapshot_date is the "as of" date recency is measured against.
+
+-- WITH per_customer AS (
+--   SELECT
+--     customer_id,
+--     MAX(order_date)                    AS last_order_date,
+--     COUNT(order_id)                    AS frequency,
+--     SUM(order_value)                   AS monetary
+--   FROM transactions
+--   WHERE is_return = 0
+--   GROUP BY customer_id
+-- )
+-- SELECT
+--   customer_id,
+--   CAST(julianday(:snapshot_date) - julianday(last_order_date) AS INTEGER) AS recency_days,
+--   frequency,
+--   monetary
+-- FROM per_customer;

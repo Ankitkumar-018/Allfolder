@@ -1,0 +1,1 @@
+[AIML_Week_1_notes_Click Here](https://drive.google.com/drive/folders/1V2tEgSS5OVBzz_B67oucjp11Es85JqGb?usp=sharing)

@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<title>NOKIA CRICKET</title>
+<style>
+  :root{
+    /* flat monochrome-ish LCD palette, like a Nokia 1200/1208 screen */
+    --lcd-bg:#aebd82;
+    --lcd-ground:#8fa563;
+    --lcd-pitch:#c7ad6e;
+    --lcd-ink:#26301a;
+    --lcd-white:#e7e8d6;
+    --lcd-red:#a5382a;
+
+    --body-light:#cfd1c8;
+    --body-mid:#a9aba1;
+    --body-dark:#6f716a;
+    --key-face:#8f918a;
+    --key-dark:#33342f;
+    --key-text:#e8e9e2;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;}
+  html,body{
+    height:100%;
+    margin:0;
+    background:#0a0a0a;
+    background:radial-gradient(circle at 50% 30%,#2a2a2a,#050505 75%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'Courier New',Courier,monospace;
+    overflow:hidden;
+  }
+
+  .phone{
+    width:min(94vw,360px);
+    padding:14px 16px 16px;
+    background:linear-gradient(160deg,var(--body-light),var(--body-mid) 55%,var(--body-dark));
+    border-radius:22px 22px 30px 30px;
+    box-shadow:
+      0 0 0 2px #000,
+      0 20px 40px rgba(0,0,0,.7),
+      inset 0 2px 2px rgba(255,255,255,.35),
+      inset 0 -6px 10px rgba(0,0,0,.25);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:8px;
+  }
+  .brand{
+    color:#41433d;
+    font-size:11px;
+    letter-spacing:4px;
+    font-weight:bold;
+    margin-top:2px;
+  }
+  .earpiece{
+    width:46px;height:5px;border-radius:3px;
+    background:#3a3b36;
+    box-shadow:inset 0 1px 2px rgba(0,0,0,.6);
+    margin-bottom:2px;
+  }
+
+  .screen-bezel{
+    width:100%;
+    background:#111;
+    border-radius:6px;
+    padding:7px;
+    box-shadow:inset 0 0 0 2px #000, inset 0 2px 6px rgba(0,0,0,.9);
+  }
+
+  .screen{
+    position:relative;
+    width:100%;
+    aspect-ratio: 96 / 80;
+    background:var(--lcd-bg);
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    color:var(--lcd-ink);
+    image-rendering:pixelated;
+  }
+  /* faint fixed LCD pixel-grid texture -- flat, no blur/glow */
+  .screen::after{
+    content:"";
+    position:absolute; inset:0;
+    pointer-events:none;
+    z-index:40;
+    background:repeating-linear-gradient(180deg, rgba(0,0,0,.05) 0px, rgba(0,0,0,.05) 1px, transparent 1px, transparent 3px);
+  }
+
+  /* ---------- SCORE BAND ---------- */
+  .lcd-top{
+    position:relative;
+    z-index:2;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:0;
+    padding:3px 3px 2px;
+    background:var(--lcd-ink);
+    color:var(--lcd-bg);
+    border-bottom:2px solid var(--lcd-ink);
+  }
+  .stat{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:1px;
+  }
+  .stat .lbl{ font-size:6px; }
+  .stat .val{ font-size:9px; }
+
+  /* ---------- PIXEL FONT ---------- */
+  .pixeltext{ display:flex; gap:2px; align-items:flex-end; line-height:0; }
+  .glyph{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    grid-template-rows:repeat(6,1fr);
+    width:0.72em; height:1.08em;
+    gap:0.6px;
+  }
+  .glyph i{ display:block; background:transparent; font-style:normal; }
+  .glyph i.on{ background:currentColor; }
+  .lbl .glyph{ width:0.62em; height:0.9em; }
+
+  /* ---------- FIELD ---------- */
+  .field{
+    position:relative;
+    flex:1;
+    overflow:hidden;
+    background:var(--lcd-bg);
+  }
+  .field .ground{
+    position:absolute; left:0; right:0; bottom:0; top:52%;
+    background:var(--lcd-ground);
+  }
+  .pitch{
+    position:absolute;
+    left:9%; width:78%;
+    top:18%; height:66%;
+    background:var(--lcd-pitch);
+  }
+  .crease{
+    position:absolute;
+    width:78%;
+    height:2px;
+    left:9%;
+    background:var(--lcd-ink);
+  }
+  .crease.bowler-crease{ top:24%; }
+  .crease.bat-crease{ top:78%; }
+
+  .ready-text, .paused-text{
+    position:absolute;
+    top:6%; left:50%;
+    transform:translateX(-50%);
+    z-index:20;
+    color:var(--lcd-ink);
+    visibility:hidden;
+  }
+  .paused-text{
+    top:40%;
+    background:var(--lcd-bg);
+    padding:4px 6px;
+    border:2px solid var(--lcd-ink);
+  }
+
+  /* ---------- BOWLER (blocky, 2-pose sprite swap, no easing) ---------- */
+  .bowler{
+    position:absolute;
+    left:11%; top:26%;
+    width:9%; height:24%;
+    z-index:5;
+  }
+  .bowler > div{ position:absolute; background:var(--lcd-ink); }
+  .bowler .b-head{ top:0; left:28%; width:44%; height:22%; }
+  .bowler .b-body{ top:20%; left:14%; width:72%; height:40%; }
+  .bowler .b-arm{ top:22%; left:64%; width:20%; height:28%; }
+  .bowler .b-leg1{ top:56%; left:12%; width:30%; height:42%; }
+  .bowler .b-leg2{ top:56%; left:56%; width:30%; height:42%; }
+
+  .bowler.pose-b .b-leg1{ transform:translateY(-18%); }
+  .bowler.pose-b .b-leg2{ transform:translateY(18%); }
+  .bowler.pose-b .b-arm{ transform:translate(10%,-14%); }
+
+  .bowler.release .b-arm{ transform:translate(-6%,-40%); }
+
+  /* ---------- WICKET ---------- */
+  .wicket{
+    position:absolute;
+    right:7%; top:30%;
+    width:8%; height:30%;
+    z-index:4;
+  }
+  .stump{ position:absolute; bottom:0; width:14%; height:86%; background:var(--lcd-ink); transform-origin:bottom center; }
+  .stump.s1{ left:6%; }
+  .stump.s2{ left:43%; }
+  .stump.s3{ left:80%; }
+  .bail{ position:absolute; top:0; width:22%; height:7%; background:var(--lcd-ink); }
+  .bail.bl1{ left:2%; }
+  .bail.bl2{ left:47%; }
+  .wicket.gone .stump, .wicket.gone .bail{ visibility:hidden; }
+
+  /* ---------- BATSMAN (blocky, 2-pose bat swing, no easing) ---------- */
+  .batsman{
+    position:absolute;
+    left:66%; top:22%;
+    width:11%; height:34%;
+    z-index:10;
+  }
+  .batsman > div{ position:absolute; background:var(--lcd-ink); }
+  .bat-head{ top:0; left:28%; width:42%; height:16%; }
+  .bat-body{ top:15%; left:14%; width:64%; height:36%; background:var(--lcd-white); }
+  .bat-pad{ top:50%; width:26%; height:44%; background:var(--lcd-white); }
+  .bat-pad.p1{ left:12%; }
+  .bat-pad.p2{ left:50%; }
+  .bat-arm{ top:18%; left:58%; width:14%; height:20%; }
+  .bat-bat{
+    top:30%; left:64%;
+    width:10%; height:50%;
+    transform-origin:top center;
+    transform:rotate(26deg);
+  }
+  .batsman.swing .bat-bat{ transform:rotate(-96deg); }
+
+  /* ---------- BALL ---------- */
+  .ball{
+    position:absolute;
+    width:3.4%;
+    aspect-ratio:1/1;
+    background:var(--lcd-red);
+    z-index:8;
+    visibility:hidden;
+  }
+  .ball.show{ visibility:visible; }
+
+  /* ---------- POPUP ---------- */
+  .popup{
+    position:absolute;
+    top:36%;
+    left:50%;
+    z-index:30;
+    transform:translateX(-50%);
+    white-space:nowrap;
+    color:var(--lcd-ink);
+    visibility:hidden;
+  }
+
+  /* ---------- BOTTOM LCD BAR ---------- */
+  .lcd-bottom{
+    position:relative;
+    z-index:2;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:3px 5px;
+    background:var(--lcd-ink);
+    color:var(--lcd-bg);
+    font-size:8px;
+    letter-spacing:.5px;
+  }
+
+  /* ---------- OVERLAYS ---------- */
+  .overlay{
+    position:absolute; inset:0;
+    z-index:60;
+    background:var(--lcd-bg);
+    color:var(--lcd-ink);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+  }
+  .overlay.hidden{ display:none; }
+  .overlay-inner{ display:flex; flex-direction:column; align-items:center; gap:8px; padding:0 6%; }
+  .overlay-sub{ font-size:8px; letter-spacing:1px; }
+  .final-line{ font-size:8px; letter-spacing:1px; }
+  .badge{ font-size:7px; }
+  .badge.hidden{ visibility:hidden; }
+
+  .retro-btn{
+    margin-top:6px;
+    font-family:inherit;
+    font-weight:bold;
+    letter-spacing:1px;
+    font-size:10px;
+    padding:6px 12px;
+    background:var(--lcd-ink);
+    color:var(--lcd-bg);
+    border:none;
+    cursor:pointer;
+  }
+  .retro-btn:active{ opacity:.8; }
+
+  /* ---------- SOFT KEYS ---------- */
+  .softkeys{
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    padding:0 6px;
+    font-size:9px;
+    font-weight:bold;
+    color:#41433d;
+    letter-spacing:.5px;
+  }
+  .softkeys span{ cursor:pointer; padding:2px 4px; }
+  .softkeys span:active{ opacity:.6; }
+
+  /* ---------- D-PAD ---------- */
+  .navpad{
+    position:relative;
+    width:74px; height:74px;
+    border-radius:50%;
+    background:linear-gradient(160deg,#c3c5bc,#8b8d85);
+    box-shadow:0 3px 4px rgba(0,0,0,.4), inset 0 1px 1px rgba(255,255,255,.4);
+    display:flex; align-items:center; justify-content:center;
+    margin:2px 0 4px;
+  }
+  .navpad .ok{
+    width:32px; height:32px;
+    border-radius:50%;
+    background:linear-gradient(160deg,#4b4d47,#232420);
+    box-shadow:0 2px 3px rgba(0,0,0,.5), inset 0 1px 1px rgba(255,255,255,.15);
+    color:var(--key-text);
+    font-size:8px;
+    font-weight:bold;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+  }
+  .navpad .ok:active{ transform:translateY(1px); }
+  .navpad .arrow{
+    position:absolute;
+    width:0; height:0;
+    border:5px solid transparent;
+    opacity:.55;
+  }
+  .navpad .arrow.up{ top:6px; left:50%; margin-left:-5px; border-bottom-color:#41433d; }
+  .navpad .arrow.down{ bottom:6px; left:50%; margin-left:-5px; border-top-color:#41433d; }
+  .navpad .arrow.left{ left:6px; top:50%; margin-top:-5px; border-right-color:#41433d; }
+  .navpad .arrow.right{ right:6px; top:50%; margin-top:-5px; border-left-color:#41433d; }
+
+  /* ---------- NUMERIC KEYPAD (decorative) ---------- */
+  .keypad{
+    width:100%;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:6px;
+  }
+  .key{
+    background:linear-gradient(160deg,var(--key-face),#5c5e58);
+    border-radius:8px;
+    box-shadow:0 2px 0 rgba(0,0,0,.35), inset 0 1px 1px rgba(255,255,255,.25);
+    color:var(--key-text);
+    text-align:center;
+    padding:6px 0 4px;
+    line-height:1.1;
+  }
+  .key .num{ font-size:12px; font-weight:bold; display:block; }
+  .key .sub{ font-size:5.5px; letter-spacing:1px; opacity:.8; display:block; }
+
+  @media (max-height: 680px){
+    .phone{ transform:scale(.82); }
+  }
+</style>
+</head>
+<body>
+
+<div class="phone">
+  <div class="brand">NOKIA</div>
+  <div class="earpiece"></div>
+
+  <div class="screen-bezel">
+    <div class="screen" id="screen">
+
+      <div class="lcd-top">
+        <div class="stat"><span class="lbl" id="lblRuns"></span><span class="val" id="statRuns"></span></div>
+        <div class="stat"><span class="lbl" id="lblWkts"></span><span class="val" id="statWkts"></span></div>
+        <div class="stat"><span class="lbl" id="lblOvers"></span><span class="val" id="statOvers"></span></div>
+        <div class="stat"><span class="lbl" id="lblSR"></span><span class="val" id="statSR"></span></div>
+      </div>
+
+      <div class="field" id="field">
+        <div class="ground"></div>
+        <div class="pitch"></div>
+        <div class="crease bowler-crease"></div>
+        <div class="crease bat-crease"></div>
+
+        <div class="bowler" id="bowler">
+          <div class="b-head"></div>
+          <div class="b-body"></div>
+          <div class="b-arm"></div>
+          <div class="b-leg1"></div>
+          <div class="b-leg2"></div>
+        </div>
+
+        <div class="wicket" id="wicket">
+          <div class="stump s1"></div>
+          <div class="stump s2"></div>
+          <div class="stump s3"></div>
+          <div class="bail bl1"></div>
+          <div class="bail bl2"></div>
+        </div>
+
+        <div class="batsman" id="batsman">
+          <div class="bat-head"></div>
+          <div class="bat-body"></div>
+          <div class="bat-pad p1"></div>
+          <div class="bat-pad p2"></div>
+          <div class="bat-arm"></div>
+          <div class="bat-bat" id="batBat"></div>
+        </div>
+
+        <div class="ball" id="ball"></div>
+        <div class="ready-text" id="readyText"></div>
+        <div class="popup" id="popup"></div>
+        <div class="paused-text" id="pausedText"></div>
+
+        <div class="overlay" id="startOverlay">
+          <div class="overlay-inner">
+            <div class="pixeltext" id="titleText" style="font-size:16px;"></div>
+            <div class="overlay-sub">1 WICKET  12 BALLS</div>
+            <button class="retro-btn" id="startBtn">START MATCH</button>
+          </div>
+        </div>
+
+        <div class="overlay hidden" id="gameOverOverlay">
+          <div class="overlay-inner">
+            <div class="pixeltext" id="overTitle" style="font-size:13px;"></div>
+            <div class="pixeltext" id="finalScoreLine" style="font-size:14px;"></div>
+            <div class="final-line" id="finalBallsLine"></div>
+            <div class="final-line" id="finalSRLine"></div>
+            <div class="badge hidden" id="highScoreBadge">NEW HIGH SCORE!</div>
+            <button class="retro-btn" id="restartBtnOverlay">RESTART MATCH</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="lcd-bottom">
+        <div class="hint">SPACE / OK = HIT</div>
+        <div class="best">HI:<span id="highScoreVal">0</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="softkeys">
+    <span id="softPause">PAUSE</span>
+    <span id="softRestart">RESTART</span>
+  </div>
+
+  <div class="navpad">
+    <div class="arrow up"></div>
+    <div class="arrow down"></div>
+    <div class="arrow left"></div>
+    <div class="arrow right"></div>
+    <div class="ok" id="okBtn">HIT</div>
+  </div>
+
+  <div class="keypad">
+    <div class="key"><span class="num">1</span><span class="sub">&nbsp;</span></div>
+    <div class="key"><span class="num">2</span><span class="sub">ABC</span></div>
+    <div class="key"><span class="num">3</span><span class="sub">DEF</span></div>
+    <div class="key"><span class="num">4</span><span class="sub">GHI</span></div>
+    <div class="key"><span class="num">5</span><span class="sub">JKL</span></div>
+    <div class="key"><span class="num">6</span><span class="sub">MNO</span></div>
+    <div class="key"><span class="num">7</span><span class="sub">PQRS</span></div>
+    <div class="key"><span class="num">8</span><span class="sub">TUV</span></div>
+    <div class="key"><span class="num">9</span><span class="sub">WXYZ</span></div>
+    <div class="key"><span class="num">*</span><span class="sub">&nbsp;</span></div>
+    <div class="key"><span class="num">0</span><span class="sub">+</span></div>
+    <div class="key"><span class="num">#</span><span class="sub">&nbsp;</span></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // ================= PIXEL FONT (4x6 dot matrix) =================
+  var FONT = {
+    '0':["0110","1001","1001","1001","1001","0110"],
+    '1':["0010","0110","0010","0010","0010","0111"],
+    '2':["0110","1001","0001","0010","0100","1111"],
+    '3':["1110","0001","0110","0001","1001","0110"],
+    '4':["0011","0101","1001","1111","0001","0001"],
+    '5':["1111","1000","1110","0001","1001","0110"],
+    '6':["0110","1000","1110","1001","1001","0110"],
+    '7':["1111","0001","0010","0100","0100","0100"],
+    '8':["0110","1001","0110","1001","1001","0110"],
+    '9':["0110","1001","1001","0111","0001","0110"],
+    'A':["0110","1001","1001","1111","1001","1001"],
+    'B':["1110","1001","1110","1001","1001","1110"],
+    'C':["0110","1001","1000","1000","1001","0110"],
+    'D':["1110","1001","1001","1001","1001","1110"],
+    'E':["1111","1000","1110","1000","1000","1111"],
+    'F':["1111","1000","1110","1000","1000","1000"],
+    'G':["0110","1000","1011","1001","1001","0110"],
+    'H':["1001","1001","1111","1001","1001","1001"],
+    'I':["1110","0100","0100","0100","0100","1110"],
+    'K':["1001","1010","1100","1010","1001","1001"],
+    'L':["1000","1000","1000","1000","1000","1111"],
+    'M':["1001","1111","1001","1001","1001","1001"],
+    'N':["1001","1101","1011","1001","1001","1001"],
+    'O':["0110","1001","1001","1001","1001","0110"],
+    'P':["1110","1001","1110","1000","1000","1000"],
+    'R':["1110","1001","1110","1010","1001","1001"],
+    'S':["0111","1000","0110","0001","0001","1110"],
+    'T':["1111","0100","0100","0100","0100","0100"],
+    'U':["1001","1001","1001","1001","1001","0110"],
+    'V':["1001","1001","1001","1001","0110","0110"],
+    'W':["1001","1001","1001","1111","1111","1001"],
+    'X':["1001","1001","0110","0110","1001","1001"],
+    'Y':["1001","1001","0110","0100","0100","0100"],
+    ' ':["0000","0000","0000","0000","0000","0000"],
+    '!':["0100","0100","0100","0100","0000","0100"],
+    '.':["0000","0000","0000","0000","0000","0100"],
+    '/':["0001","0001","0010","0100","1000","1000"],
+    ':':["0000","0100","0000","0000","0100","0000"],
+    '-':["0000","0000","1111","0000","0000","0000"]
+  };
+
+  function glyphNode(ch){
+    var rows = FONT[ch] || FONT[' '];
+    var g = document.createElement('div');
+    g.className = 'glyph';
+    for (var r = 0; r < 6; r++){
+      for (var c = 0; c < 4; c++){
+        var px = document.createElement('i');
+        if (rows[r][c] === '1') px.className = 'on';
+        g.appendChild(px);
+      }
+    }
+    return g;
+  }
+
+  function setPixelText(container, str){
+    container.innerHTML = '';
+    container.classList.add('pixeltext');
+    str = String(str).toUpperCase();
+    for (var i = 0; i < str.length; i++){
+      container.appendChild(glyphNode(str[i]));
+    }
+  }
+
+  // ================= DOM =================
+  var field = document.getElementById('field');
+  var ballEl = document.getElementById('ball');
+  var bowlerEl = document.getElementById('bowler');
+  var batsmanEl = document.getElementById('batsman');
+  var wicketEl = document.getElementById('wicket');
+  var popupEl = document.getElementById('popup');
+  var readyTextEl = document.getElementById('readyText');
+  var pausedTextEl = document.getElementById('pausedText');
+
+  var statRuns = document.getElementById('statRuns');
+  var statWkts = document.getElementById('statWkts');
+  var statOvers = document.getElementById('statOvers');
+  var statSR = document.getElementById('statSR');
+  var highScoreVal = document.getElementById('highScoreVal');
+
+  var startOverlay = document.getElementById('startOverlay');
+  var gameOverOverlay = document.getElementById('gameOverOverlay');
+  var finalScoreLine = document.getElementById('finalScoreLine');
+  var finalBallsLine = document.getElementById('finalBallsLine');
+  var finalSRLine = document.getElementById('finalSRLine');
+  var highScoreBadge = document.getElementById('highScoreBadge');
+
+  var startBtn = document.getElementById('startBtn');
+  var restartBtnOverlay = document.getElementById('restartBtnOverlay');
+  var softPause = document.getElementById('softPause');
+  var softRestart = document.getElementById('softRestart');
+  var okBtn = document.getElementById('okBtn');
+
+  // static pixel-font labels (set once)
+  setPixelText(document.getElementById('lblRuns'), 'RUNS');
+  setPixelText(document.getElementById('lblWkts'), 'WKT');
+  setPixelText(document.getElementById('lblOvers'), 'OVR');
+  setPixelText(document.getElementById('lblSR'), 'S/R');
+  setPixelText(readyTextEl, 'READY');
+  setPixelText(pausedTextEl, 'PAUSED');
+  setPixelText(document.getElementById('titleText'), 'CRICKET');
+  setPixelText(document.getElementById('overTitle'), 'GAME OVER');
+
+  // ================= CONSTANTS =================
+  var TOTAL_BALLS = 12;
+  var RESOLVE_MS = 1200;
+  var MOVE_TICK_MS = 65;   // throttled visual updates -> chunky low-fps motion
+  var POSE_TICK_MS = 150;  // sprite pose-swap rate
+  var HS_KEY = 'nokiaCricketHighScore';
+
+  var COORD = {
+    xBowler: 13, xBatsman: 74, xWicket: 86,
+    yRelease: 30, yPitch: 78, yContact: 56, yTop: 6
+  };
+
+  // ================= STATE =================
+  var state = null;
+  function freshState(){
+    return {
+      matchState: 'idle',
+      phase: 'idle',
+      phaseStart: 0,
+      phaseDuration: 0,
+      paused: false,
+      pauseBegin: 0,
+      runs: 0,
+      balls: 0,
+      wickets: 0,
+      wicketOut: false,
+      flightDuration: 0,
+      idealProgress: 0.85,
+      bounceX: 50,
+      resolvedThisBall: true,
+      lastBallX: COORD.xBowler,
+      lastBallY: COORD.yRelease,
+      lastMoveTick: 0,
+      lastPoseTick: 0,
+      posePhase: false
+    };
+  }
+  state = freshState();
+
+  // ================= AUDIO =================
+  var audioCtx = null;
+  function ensureAudio(){
+    if (!audioCtx){
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx) audioCtx = new Ctx();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+  }
+  function beep(o){
+    if (!audioCtx) return;
+    var freq=o.freq||440, dur=o.duration||0.15, type=o.type||'square';
+    var vol=o.vol!==undefined?o.vol:0.2, slideTo=o.slideTo||null, delay=o.delay||0;
+    var t0=audioCtx.currentTime+delay;
+    var osc=audioCtx.createOscillator(), gain=audioCtx.createGain();
+    osc.type=type;
+    osc.frequency.setValueAtTime(freq,t0);
+    if (slideTo) osc.frequency.exponentialRampToValueAtTime(Math.max(slideTo,20), t0+dur);
+    gain.gain.setValueAtTime(0.0001,t0);
+    gain.gain.exponentialRampToValueAtTime(vol,t0+0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
+    osc.connect(gain).connect(audioCtx.destination);
+    osc.start(t0); osc.stop(t0+dur+0.03);
+  }
+  function sndTick(){ beep({freq:900,duration:0.05,type:'square',vol:0.12}); }
+  function sndDot(){ beep({freq:220,duration:0.07,type:'square',vol:0.14}); }
+  function sndHit(){ beep({freq:700,duration:0.09,type:'square',vol:0.22}); }
+  function sndRun(tier){
+    sndHit();
+    if (tier==='ONE'){ beep({freq:520,duration:0.1,type:'square',vol:0.18,delay:0.05}); }
+    else if (tier==='TWO'){ beep({freq:560,duration:0.09,type:'square',vol:0.2,delay:0.05}); beep({freq:660,duration:0.1,type:'square',vol:0.2,delay:0.12}); }
+    else if (tier==='FOUR'){ beep({freq:600,duration:0.09,type:'triangle',vol:0.22,delay:0.05}); beep({freq:760,duration:0.09,type:'triangle',vol:0.22,delay:0.13}); beep({freq:920,duration:0.12,type:'triangle',vol:0.22,delay:0.21}); }
+    else if (tier==='SIX'){ beep({freq:660,duration:0.09,type:'triangle',vol:0.24,delay:0.05}); beep({freq:830,duration:0.09,type:'triangle',vol:0.24,delay:0.13}); beep({freq:990,duration:0.09,type:'triangle',vol:0.24,delay:0.21}); beep({freq:1250,duration:0.16,type:'triangle',vol:0.26,delay:0.29}); }
+  }
+  function sndOut(){
+    beep({freq:220,duration:0.4,type:'sawtooth',vol:0.28,slideTo:50});
+    beep({freq:140,duration:0.5,type:'sawtooth',vol:0.22,delay:0.12,slideTo:40});
+  }
+  function sndGameOver(){
+    beep({freq:520,duration:0.14,type:'square',vol:0.2,delay:0});
+    beep({freq:440,duration:0.14,type:'square',vol:0.2,delay:0.16});
+    beep({freq:660,duration:0.14,type:'square',vol:0.2,delay:0.32});
+    beep({freq:880,duration:0.28,type:'square',vol:0.22,delay:0.48});
+  }
+
+  // ================= HELPERS =================
+  function lerp(a,b,t){ return a+(b-a)*t; }
+  function clamp(v,a,b){ return Math.min(b,Math.max(a,v)); }
+  function overIndexFor(balls){ return Math.floor(balls/6); }
+  function formatOvers(balls){ return Math.floor(balls/6)+'.'+(balls%6); }
+
+  function updateScoreboard(){
+    setPixelText(statRuns, String(state.runs));
+    setPixelText(statWkts, state.wickets+'/1');
+    setPixelText(statOvers, formatOvers(state.balls));
+    var sr = state.balls>0 ? (state.runs/state.balls*100) : 0;
+    setPixelText(statSR, sr.toFixed(1));
+  }
+
+  function loadHighScore(){
+    var v=0;
+    try{ v=parseInt(localStorage.getItem(HS_KEY),10)||0; }catch(e){ v=0; }
+    highScoreVal.textContent=v;
+    return v;
+  }
+  function saveHighScoreIfBetter(runs){
+    var current=loadHighScore();
+    if (runs>current){
+      try{ localStorage.setItem(HS_KEY,String(runs)); }catch(e){}
+      highScoreVal.textContent=runs;
+      return true;
+    }
+    return false;
+  }
+
+  // ================= BALL POSITION =================
+  function ballPosAt(progress, bounceX){
+    var p=clamp(progress,0,1.3), x, y;
+    if (p<=0.5){
+      var t=p/0.5;
+      x=lerp(COORD.xBowler,bounceX,t);
+      y=lerp(COORD.yRelease,COORD.yPitch,t);
+    } else if (p<=1){
+      var t2=(p-0.5)/0.5;
+      x=lerp(bounceX,COORD.xBatsman,t2);
+      y=lerp(COORD.yPitch,COORD.yContact,t2)-14*Math.sin(Math.PI*t2);
+    } else {
+      var t3=(p-1)/0.3;
+      x=lerp(COORD.xBatsman,COORD.xWicket,t3);
+      y=lerp(COORD.yContact,COORD.yContact+6,t3);
+    }
+    return {x:x,y:y};
+  }
+  function applyBallPosition(progress){
+    var pos=ballPosAt(progress,state.bounceX);
+    state.lastBallX=pos.x; state.lastBallY=pos.y;
+    ballEl.style.left=pos.x+'%';
+    ballEl.style.top=pos.y+'%';
+  }
+
+  // ================= POPUP (blocky flash, no easing) =================
+  var popupTimer=null, popupBlinkCount=0;
+  function showPopup(text){
+    clearInterval(popupTimer);
+    setPixelText(popupEl, text);
+    popupEl.style.fontSize = (text.length>7?'11px':'15px');
+    popupEl.style.visibility='visible';
+    popupBlinkCount=0;
+    popupTimer=setInterval(function(){
+      popupEl.style.visibility = (popupEl.style.visibility==='visible') ? 'hidden' : 'visible';
+      popupBlinkCount++;
+      if (popupBlinkCount>=4){
+        clearInterval(popupTimer);
+        popupEl.style.visibility='visible';
+        setTimeout(function(){ popupEl.style.visibility='hidden'; }, 480);
+      }
+    }, 110);
+  }
+
+  // ================= STEPPED FLIGHT-AWAY ANIMATION =================
+  function stepAnimate(fromX,fromY,toX,toY,steps,stepMs,onDone){
+    var i=0;
+    function step(){
+      i++;
+      var t=i/steps;
+      ballEl.style.left = lerp(fromX,toX,t)+'%';
+      ballEl.style.top = lerp(fromY,toY,t)+'%';
+      if (i>=steps){
+        ballEl.classList.remove('show');
+        if (onDone) onDone();
+        return;
+      }
+      setTimeout(step, stepMs);
+    }
+    setTimeout(step, stepMs);
+  }
+
+  function triggerBatSwing(){
+    batsmanEl.classList.add('swing');
+    setTimeout(function(){ batsmanEl.classList.remove('swing'); }, 180);
+  }
+
+  // ================= OUTCOME =================
+  var TIER_LABEL={SIX:'SIX!!',FOUR:'FOUR!',TWO:'TWO!',ONE:'ONE!',MISS:'DOT BALL',OUT:'OUT!'};
+  var TIER_RUNS={SIX:6,FOUR:4,TWO:2,ONE:1,MISS:0,OUT:0};
+
+  function classifyTier(absDiff){
+    if (absDiff<0.028) return 'SIX';
+    if (absDiff<0.065) return 'FOUR';
+    if (absDiff<0.115) return 'TWO';
+    if (absDiff<0.19) return 'ONE';
+    return 'MISS';
+  }
+
+  function resolveBall(pressProgress, wasManualPress){
+    if (state.resolvedThisBall) return;
+    state.resolvedThisBall = true;
+
+    var diff = pressProgress - state.idealProgress;
+    var absDiff = Math.abs(diff);
+    var tier = classifyTier(absDiff);
+    var overIdx = overIndexFor(state.balls);
+
+    if (tier==='MISS'){
+      var outChance = 0.28 + overIdx*0.10;
+      if (!wasManualPress) outChance += 0.12;
+      if (Math.random() < outChance) tier='OUT';
+    }
+
+    state.balls += 1;
+    if (tier!=='OUT'){ state.runs += TIER_RUNS[tier]; }
+    else { state.wickets = 1; state.wicketOut = true; }
+
+    updateScoreboard();
+    animateOutcome(tier);
+    showPopup(TIER_LABEL[tier]);
+
+    if (tier==='OUT') sndOut();
+    else if (tier==='MISS') sndDot();
+    else sndRun(tier);
+  }
+
+  function animateOutcome(tier){
+    var sx=state.lastBallX, sy=state.lastBallY;
+    var dir = Math.random()<0.5 ? -1 : 1;
+
+    if (tier==='SIX'){ stepAnimate(sx,sy, clamp(sx+dir*44,2,98), COORD.yTop, 5, 90); }
+    else if (tier==='FOUR'){ stepAnimate(sx,sy, clamp(sx+dir*52,2,98), COORD.yPitch, 5, 80); }
+    else if (tier==='TWO'){ stepAnimate(sx,sy, clamp(sx+dir*20,10,90), COORD.yPitch-6, 4, 70); }
+    else if (tier==='ONE'){ stepAnimate(sx,sy, clamp(sx+dir*9,10,90), COORD.yContact+4, 3, 70); }
+    else if (tier==='MISS'){ stepAnimate(sx,sy, COORD.xWicket-4, COORD.yContact+10, 4, 70); }
+    else if (tier==='OUT'){
+      stepAnimate(sx,sy, COORD.xWicket, COORD.yContact, 2, 70, function(){
+        // stepped stump fall -- discrete snaps, no CSS easing
+        var stumps = wicketEl.querySelectorAll('.stump');
+        var bails = wicketEl.querySelectorAll('.bail');
+        var angles=[25,55,85];
+        var i=0;
+        var fallTimer=setInterval(function(){
+          stumps.forEach(function(s){ s.style.transform='rotate('+angles[i]+'deg)'; });
+          i++;
+          if (i>=angles.length){
+            clearInterval(fallTimer);
+            bails.forEach(function(b){ b.style.visibility='hidden'; });
+          }
+        }, 90);
+      });
+    }
+  }
+
+  // ================= LIFECYCLE =================
+  function startBall(){
+    state.phase='runup';
+    state.phaseStart=performance.now();
+    state.phaseDuration=550+Math.random()*250;
+    state.resolvedThisBall=false;
+    state.lastPoseTick=0;
+
+    var overIdx=overIndexFor(state.balls);
+    state.flightDuration=clamp(1550-overIdx*280+(Math.random()*220-110),620,2000);
+    state.idealProgress=0.80+Math.random()*0.13;
+    state.bounceX=44+Math.random()*10;
+
+    wicketEl.classList.remove('gone');
+    wicketEl.querySelectorAll('.stump').forEach(function(s){ s.style.transform=''; });
+    wicketEl.querySelectorAll('.bail').forEach(function(b){ b.style.visibility=''; });
+
+    ballEl.classList.remove('show');
+    bowlerEl.classList.remove('release');
+    bowlerEl.classList.remove('pose-b');
+    batsmanEl.classList.remove('swing');
+
+    readyTextEl.style.visibility='visible';
+    setTimeout(function(){ readyTextEl.style.visibility='hidden'; }, 500);
+  }
+
+  function beginFlight(){
+    state.phase='flight';
+    state.phaseStart=performance.now();
+    state.phaseDuration=state.flightDuration;
+    bowlerEl.classList.remove('pose-b');
+    bowlerEl.classList.add('release');
+    setTimeout(function(){ bowlerEl.classList.remove('release'); }, 150);
+    ballEl.classList.add('show');
+    applyBallPosition(0);
+    state.lastMoveTick=performance.now();
+  }
+
+  function beginResolvedPhase(){
+    state.phase='resolved';
+    state.phaseStart=performance.now();
+    state.phaseDuration=RESOLVE_MS;
+  }
+
+  function tick(now){
+    if (state.matchState!=='playing' || state.paused){
+      requestAnimationFrame(tick);
+      return;
+    }
+    var elapsed = now - state.phaseStart;
+
+    if (state.phase==='runup'){
+      if (now - state.lastPoseTick >= POSE_TICK_MS){
+        state.lastPoseTick = now;
+        state.posePhase = !state.posePhase;
+        bowlerEl.classList.toggle('pose-b', state.posePhase);
+      }
+      if (elapsed >= state.phaseDuration) beginFlight();
+    } else if (state.phase==='flight'){
+      var progress = elapsed / state.phaseDuration;
+      if (!state.resolvedThisBall && now - state.lastMoveTick >= MOVE_TICK_MS){
+        state.lastMoveTick = now;
+        applyBallPosition(Math.min(progress,1.3));
+      }
+      if (progress >= 1.25 && !state.resolvedThisBall){
+        resolveBall(1.3, false);
+        beginResolvedPhase();
+      } else if (state.resolvedThisBall && state.phase==='flight'){
+        beginResolvedPhase();
+      }
+    } else if (state.phase==='resolved'){
+      if (elapsed >= state.phaseDuration){
+        if (state.balls >= TOTAL_BALLS || state.wicketOut) endMatch();
+        else startBall();
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+
+  // ================= INPUT =================
+  function handleHit(){
+    ensureAudio();
+    if (state.matchState!=='playing' || state.paused) return;
+    if (state.phase!=='flight' || state.resolvedThisBall) return;
+    var now=performance.now();
+    var progress=(now-state.phaseStart)/state.phaseDuration;
+    triggerBatSwing();
+    sndTick();
+    resolveBall(progress, true);
+  }
+
+  document.addEventListener('keydown', function(e){
+    if (e.code==='Space' || e.key===' '){
+      e.preventDefault();
+      if (state.matchState==='idle') startMatch();
+      else if (state.matchState==='gameover') restartMatch();
+      else handleHit();
+    } else if (e.code==='KeyP'){
+      togglePause();
+    }
+  });
+  field.addEventListener('pointerdown', function(){ handleHit(); });
+  okBtn.addEventListener('pointerdown', function(e){ e.preventDefault(); handleHit(); });
+
+  // ================= MATCH CONTROL =================
+  function startMatch(){
+    state = freshState();
+    state.matchState='playing';
+    state.phase='idle';
+    startOverlay.classList.add('hidden');
+    gameOverOverlay.classList.add('hidden');
+    wicketEl.classList.remove('gone');
+    ballEl.classList.remove('show');
+    updateScoreboard();
+    startBall();
+  }
+  function restartMatch(){ startMatch(); }
+
+  function endMatch(){
+    state.matchState='gameover';
+    bowlerEl.classList.remove('pose-b','release');
+    var sr = state.balls>0 ? (state.runs/state.balls*100) : 0;
+
+    setPixelText(finalScoreLine, state.runs+'/'+state.wickets);
+    finalBallsLine.textContent = state.balls+' BALLS ('+formatOvers(state.balls)+' OV)';
+    finalSRLine.textContent = 'S/R '+sr.toFixed(1);
+
+    var beat = saveHighScoreIfBetter(state.runs);
+    highScoreBadge.classList.toggle('hidden', !beat);
+
+    gameOverOverlay.classList.remove('hidden');
+    sndGameOver();
+  }
+
+  function togglePause(){
+    if (state.matchState!=='playing') return;
+    state.paused = !state.paused;
+    if (state.paused){
+      state.pauseBegin = performance.now();
+      pausedTextEl.style.visibility='visible';
+      softPause.textContent='RESUME';
+    } else {
+      var delta = performance.now() - state.pauseBegin;
+      state.phaseStart += delta;
+      state.lastMoveTick += delta;
+      state.lastPoseTick += delta;
+      pausedTextEl.style.visibility='hidden';
+      softPause.textContent='PAUSE';
+    }
+  }
+
+  document.addEventListener('visibilitychange', function(){
+    if (document.hidden && state.matchState==='playing' && !state.paused) togglePause();
+  });
+
+  startBtn.addEventListener('click', function(){ ensureAudio(); startMatch(); });
+  restartBtnOverlay.addEventListener('click', function(){ ensureAudio(); restartMatch(); });
+  softRestart.addEventListener('click', function(){ ensureAudio(); if (state.matchState!=='idle') restartMatch(); });
+  softPause.addEventListener('click', function(){ ensureAudio(); togglePause(); });
+
+  // ================= INIT =================
+  loadHighScore();
+  updateScoreboard();
+  requestAnimationFrame(tick);
+
+})();
+</script>
+</body>
+</html>

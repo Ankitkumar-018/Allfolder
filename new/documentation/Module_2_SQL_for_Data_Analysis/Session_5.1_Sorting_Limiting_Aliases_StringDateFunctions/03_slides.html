@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Session 5.1 — Sorting, Limiting, Aliases &amp; Functions</title>
+<style>
+  :root{
+    --bg:#0a0f1e; --bg2:#0d1424; --surface:#121a2e; --surface2:#161f36;
+    --border:#22304a; --text:#eef2fa; --muted:#93a1bd;
+    --accent:#6366f1; --accent-soft:#818cf8; --accent2:#22d3ee;
+    --good:#34d399; --warn:#fbbf24; --kw:#7dd3fc;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;height:100%;background:
+      radial-gradient(circle at 10% 8%, #17213b 0%, transparent 45%),
+      radial-gradient(circle at 92% 88%, #131c34 0%, transparent 40%),
+      var(--bg);
+    color:var(--text);font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    overflow:hidden;}
+  .deck{position:relative;width:100vw;height:100vh;}
+  .slide{position:absolute;inset:0;display:none;flex-direction:column;padding:3.6vw 6.5vw 5.2vw;}
+  .slide.active{display:flex;}
+  .breadcrumb{display:flex;align-items:center;gap:.5em;color:var(--muted);
+    font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;margin-bottom:1.6rem;}
+  .breadcrumb .sep{opacity:.5;}
+  .breadcrumb .current{color:var(--accent-soft);}
+  .slide-body{flex:1;display:flex;flex-direction:column;justify-content:center;}
+  .kicker{display:inline-block;color:var(--accent2);text-transform:uppercase;
+    letter-spacing:.12em;font-size:.95rem;font-weight:700;margin-bottom:.6rem;}
+  h1{font-size:3.1rem;margin:.05em 0;line-height:1.08;font-weight:800;letter-spacing:-.01em;}
+  h2{font-size:2.1rem;margin:0 0 .7em;color:var(--text);font-weight:750;letter-spacing:-.01em;}
+  p,li{font-size:1.26rem;line-height:1.5;color:var(--text);}
+  .muted{color:var(--muted);font-size:1.08rem;}
+  ul{margin:0;padding-left:1.2em;}
+  li{margin-bottom:.5em;}
+  li::marker{color:var(--accent-soft);}
+  code{font-family:"SF Mono",Consolas,Menlo,monospace;background:var(--surface2);
+    padding:.1em .4em;border-radius:5px;font-size:.9em;color:var(--accent2);}
+  .def-card{background:linear-gradient(135deg,var(--surface),var(--surface2));
+    border:1px solid var(--border);border-left:4px solid var(--accent);
+    border-radius:12px;padding:1rem 1.4rem;margin:.7rem 0;}
+  .def-label{color:var(--accent-soft);text-transform:uppercase;font-size:.8rem;
+    font-weight:800;letter-spacing:.1em;margin-bottom:.35rem;}
+  .def-card p{margin:0;font-size:1.16rem;}
+  .code-wrap{position:relative;background:var(--bg2);border:1px solid var(--border);
+    border-radius:14px;overflow:hidden;box-shadow:0 8px 30px -12px rgba(0,0,0,.6);}
+  .code-tag{position:absolute;top:.7rem;right:.9rem;font-size:.72rem;text-transform:uppercase;
+    letter-spacing:.08em;color:var(--muted);background:var(--surface2);border:1px solid var(--border);
+    border-radius:999px;padding:.2em .7em;font-weight:700;}
+  pre{margin:0;padding:1.1rem 1.4rem;font-size:1.05rem;overflow-x:auto;line-height:1.48;}
+  pre code{background:none;padding:0;color:var(--text);font-size:1em;}
+  .kw{color:var(--kw);font-weight:700;}
+  table{border-collapse:collapse;font-size:1.08rem;margin-top:.6rem;width:100%;}
+  th,td{border:1px solid var(--border);padding:.5em .9em;text-align:left;}
+  th{color:var(--accent-soft);background:var(--surface);font-weight:700;}
+  tr:nth-child(even) td{background:rgba(255,255,255,.02);}
+  .two-col{display:grid;grid-template-columns:1fr 1.15fr;gap:2.2rem;align-items:center;}
+  .footer{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-between;
+    align-items:center;padding:1rem 6.5vw;color:var(--muted);font-size:.85rem;
+    border-top:1px solid var(--border);background:linear-gradient(0deg, rgba(10,15,30,.9), transparent);}
+  .footer .badge{display:flex;align-items:center;gap:.6em;}
+  .footer .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);}
+  .progress-track{position:absolute;top:0;left:0;right:0;height:4px;background:var(--border);}
+  .progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s ease;}
+  .nav-btn{position:fixed;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;
+    background:var(--surface);border:1px solid var(--border);color:var(--muted);display:flex;
+    align-items:center;justify-content:center;font-size:1.3rem;cursor:pointer;opacity:.55;
+    transition:opacity .2s,color .2s;user-select:none;}
+  .nav-btn:hover{opacity:1;color:var(--accent-soft);}
+  #prevBtn{left:1.2rem;} #nextBtn{right:1.2rem;}
+  .center{justify-content:center;text-align:center;align-items:center;}
+  .center .slide-body{align-items:center;}
+  .badge-num{display:inline-flex;align-items:center;justify-content:center;width:2.4em;height:2.4em;
+    border-radius:50%;background:var(--surface);border:1px solid var(--border);color:var(--accent-soft);
+    font-weight:800;font-size:1.1rem;margin-bottom:1rem;}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+  <section class="slide active center">
+    <div class="slide-body">
+      <div class="badge-num">5.1</div>
+      <h1>Sorting, Limiting &amp; Aliases</h1>
+      <h2 style="color:var(--accent-soft);font-weight:600;margin-top:.2em;">String and Date Functions</h2>
+      <p class="muted">Module 2 · SQL for Data Analysis &nbsp;·&nbsp; 120 minutes</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="breadcrumb"><span>Module 2</span><span class="sep">›</span><span class="current">Learning Objectives</span></div>
+    <div class="slide-body">
+      <div class="kicker">Today's Learning Objectives</div>
+      <h2>By the end of this session you will be able to</h2>
+      <ul>
+        <li>Sort results with <code>ORDER BY</code> and limit rows returned</li>
+        <li>Rename columns and tables with aliases for readable output</li>
+        <li>Apply common string and date functions to transform values</li>
+        <li>Answer a time-based question such as orders in the last month</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="breadcrumb"><span>Module 2</span><span class="sep">›</span><span class="current">Core Concept</span></div>
+    <div class="slide-body">
+      <h2>ORDER BY — Sorting Results</h2>
+      <div class="code-wrap"><span class="code-tag">SQL</span><pre><code><span class="kw">SELECT</span> product_name, price
+<span class="kw">FROM</span> orders
+<span class="kw">ORDER BY</span> price <span class="kw">DESC</span>;</code></pre></div>
+      <p class="muted">Default is <b>ascending</b> (smallest → largest). <code>DESC</code> reverses it.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="breadcrumb"><span>Module 2</span><span class="sep">›</span><span class="current">Core Concept</span></div>
+    <div class="slide-body">
+      <h2>Sorting by Multiple Columns</h2>
+      <div class="code-wrap"><span class="code-tag">SQL</span><pre><code><span class="kw">SELECT</span> category, product_name, price
+<span class="kw">FROM</span> orders
+<span class="kw">ORDER BY</span> category <span class="kw">ASC</span>, price <span class="kw">DESC</span>;</code></pre></div>
+      <p class="muted">Sort by category first — the second column only breaks ties <i>within</i> each category.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="breadcrumb"><span>Module 2</span><span class="sep">›</span><span class="current">Core Concept</span></div>
+    <div class="slide-body">
+      <h2>LIMIT — Restricting Row Count</h2>
+      <div class="def-card">
+        <div class="def-label">Definition</div>
+        <p><code>LIMIT</code> restricts how many rows a query returns.</p>
+      </div>
+      <div class="code-wrap"><span class="code-tag">SQL</span><pre><code><span class="kw">SELECT</span> customer_name, price
+<span class="kw">FROM</span> orders
+<span class="kw">ORDER BY</span> price <span class="kw">DESC</span>
+<span class="kw">LIMIT</span> 5;</code></pre></div>
+      <p class="muted">Sort-then-limit = the standard "top N" pattern in analytics.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="breadcrumb"><span>Module 2</span><span class="sep">›</span><span class="current">Core Concept</span></div>
+    <div class="slide-body">
+      <h2>Aliases — Renaming for Readability</h2>
+      <div class="two-col">
+        <div class="def-card">
+          <div class="def-label">Definition</div>
+          <p>A temporary, more readable name via <code>AS</code> — lasts only for that query.</p>
+        </div>
+        <div class="code-wrap"><span class="code-tag">SQL</span><pre><code><span class="kw">SELECT</span> customer_name <span class="kw">AS</span> customer,
+       price * quantity <span class="kw">AS</span> total_spent
+<span class="kw">FROM</span> orders
+<span class="kw">ORDER BY</span> total_spent <span class="kw">DESC</span>;</code></pre></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="breadcrumb"><span>Module 2</span><span class="sep">›</span><span class="current">Core Concept</span></div>
+    <div class="slide-body">
+      <h2>String Functions</h2>
+      <div class="code-wrap"><span class="code-tag">SQL</span><pre><code><span class="kw">SELECT</span> <span class="kw">UPPER</span>(customer_name) <span class="kw">FROM</span> orders;
+<span class="kw">SELECT</span> <span class="kw">LENGTH</span>(product_name) <span class="kw">FROM</span> orders;
+<span class="kw">SELECT</span> <span class="kw">SUBSTR</span>(product_name, 1, 5) <span class="kw">FROM</span> orders;
+<span class="kw">SELECT</span> customer_name || ' from ' || city <span class="kw">FROM</span> orders;</code></pre></div>
+      <p class="muted">The SQL equivalent of Module 1's string methods.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="breadcrumb"><span>Module 2</span><span class="sep">›</span><span class="current">Core Concept</span></div>
+    <div class="slide-body">
+      <h2>Date Functions</h2>
+      <div class="code-wrap"><span class="code-tag">SQL</span><pre><code><span class="kw">SELECT</span> <span class="kw">STRFTIME</span>('%Y', order_date) <span class="kw">FROM</span> orders;
+<span class="kw">SELECT</span> <span class="kw">STRFTIME</span>('%m', order_date) <span class="kw">FROM</span> orders;
+
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> orders
+<span class="kw">WHERE</span> order_date >= <span class="kw">DATE</span>('2024-03-01', '-1 month');</code></pre></div>
+      <p class="muted"><code>STRFTIME</code> extracts date parts; <code>DATE()</code> with a modifier computes a relative date.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="breadcrumb"><span>Module 2</span><span class="sep">›</span><span class="current">Applying It</span></div>
+    <div class="slide-body">
+      <h2>5 Most Recent Orders, Cleaned Up</h2>
+      <div class="code-wrap"><span class="code-tag">SQL</span><pre><code><span class="kw">SELECT</span> <span class="kw">UPPER</span>(customer_name) <span class="kw">AS</span> customer,
+       product_name, order_date,
+       price * quantity <span class="kw">AS</span> total_spent
+<span class="kw">FROM</span> orders
+<span class="kw">ORDER BY</span> order_date <span class="kw">DESC</span>
+<span class="kw">LIMIT</span> 5;</code></pre></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="breadcrumb"><span>Module 2</span><span class="sep">›</span><span class="current">In-Class Practice</span></div>
+    <div class="slide-body">
+      <h2>Top 3 Orders in February</h2>
+      <div class="code-wrap"><span class="code-tag">SQL</span><pre><code><span class="kw">SELECT</span> customer_name || ' (' || city || ')' <span class="kw">AS</span> summary,
+       product_name, price * quantity <span class="kw">AS</span> total_spent
+<span class="kw">FROM</span> orders
+<span class="kw">WHERE</span> order_date <span class="kw">BETWEEN</span> '2024-02-01' <span class="kw">AND</span> '2024-02-29'
+<span class="kw">ORDER BY</span> total_spent <span class="kw">DESC</span>
+<span class="kw">LIMIT</span> 3;</code></pre></div>
+    </div>
+  </section>
+
+  <section class="slide center">
+    <div class="slide-body">
+      <div class="kicker">Wrap-Up</div>
+      <h1 style="font-size:2.6rem;">Great work!</h1>
+      <p style="max-width:36em;">Next: summarizing whole groups of rows at once with aggregations and <code>GROUP BY</code>.</p>
+    </div>
+  </section>
+
+  <div class="footer">
+    <div class="badge"><span class="dot"></span> Module 2 · Session 5.1 — Sorting, Limiting, Aliases &amp; Functions</div>
+    <span id="counter">1 / 10</span>
+  </div>
+</div>
+<div class="nav-btn" id="prevBtn">‹</div>
+<div class="nav-btn" id="nextBtn">›</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const counter = document.getElementById('counter');
+  const progressFill = document.getElementById('progressFill');
+  let i = 0;
+  function show(n){
+    slides[i].classList.remove('active');
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides[i].classList.add('active');
+    counter.textContent = (i+1) + ' / ' + slides.length;
+    progressFill.style.width = ((i+1)/slides.length*100) + '%';
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') show(i+1);
+    else if (e.key === 'ArrowLeft') show(i-1);
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(slides.length-1);
+    else if (e.key.toLowerCase() === 'f') document.documentElement.requestFullscreen?.();
+  });
+  document.getElementById('prevBtn').addEventListener('click', (e) => { e.stopPropagation(); show(i-1); });
+  document.getElementById('nextBtn').addEventListener('click', (e) => { e.stopPropagation(); show(i+1); });
+  document.getElementById('deck').addEventListener('click', (e) => {
+    if (e.target.closest('.nav-btn')) return;
+    const rect = document.getElementById('deck').getBoundingClientRect();
+    if (e.clientX - rect.left > rect.width / 2) show(i+1); else show(i-1);
+  });
+  show(0);
+</script>
+</body>
+</html>

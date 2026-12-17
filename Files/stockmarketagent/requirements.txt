@@ -1,0 +1,9 @@
+yfinance>=0.2.40
+pandas>=2.2
+numpy>=1.26
+feedparser>=6.0
+requests>=2.31
+vaderSentiment>=3.3
+google-genai>=0.3
+python-dotenv>=1.0
+rich>=13.7

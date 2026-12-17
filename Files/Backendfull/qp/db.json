@@ -1,0 +1,7 @@
+{
+    "movies": [
+        { "name": "Batman", "director": "Christopher Nolan", "genre": "action" },
+        { "name": "Avatar", "director": "James Cameron", "genre": "scifi" },
+        { "name": "Titanic", "director": "James Cameron", "genre": "romance" }
+    ]
+}

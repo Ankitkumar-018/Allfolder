@@ -1,0 +1,41 @@
+# Node
+node_modules/
+.next/
+out/
+frontend/.env*.local
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+*.db
+
+# Env
+.env
+.env.local
+*.env
+
+# Credentials (never commit these)
+**/service-account*.json
+**/google-credentials*.json
+
+# OS
+.DS_Store
+
+# Build
+dist/
+build/
+
+# Docker
+postgres-data/
+redis-data/
+
+# Editors
+.vscode/
+.idea/
+
+# Claude Code session state
+.claude/

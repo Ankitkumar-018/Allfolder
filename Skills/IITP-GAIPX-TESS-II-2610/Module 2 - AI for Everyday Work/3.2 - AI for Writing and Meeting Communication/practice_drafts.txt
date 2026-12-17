@@ -1,0 +1,7 @@
+DRAFT A - Rambling draft (for the email exercise)
+
+hi Meena, so I wanted to write to you about the labels thing, you probably heard something already. Basically the printer got the labels wrong on the first batch, we've got about 5,000 boxes where the weight line says 250 g instead of 500 g, and I only found out on Friday when the samples came in. I've spoken to the printer and they were quite apologetic and said they can do a reprint, it would cost Rs 40,000 extra because it's a rush job and our original quote didn't cover errors on our side (the file we sent had the old weight in it, to be fair). The other option is putting stickers over the wrong line, that would be about Rs 12,000 but honestly it will look cheap and I don't think we should sell a premium product like that. Anyway, they need an answer by Thursday at noon on 5 November or they can't fit us in before the 16th, and then the launch moves again. Let me know what you think, happy to talk it through, I know budget is tight this quarter.
+
+DRAFT B - Technical finding (for the rewrite exercise)
+
+The A/B test on the checkout page ran for 14 days with 2,000 sessions per arm. Variant A (control) converted at 3.4% (68 of 2,000) and Variant B at 3.9% (78 of 2,000), an absolute difference of 0.5 percentage points. A two-proportion z-test gives p = 0.40, and the 95% confidence interval for the difference runs from -0.7 to +1.7 percentage points. We therefore fail to reject the null hypothesis; the observed uplift is not statistically distinguishable from sampling noise at this sample size.

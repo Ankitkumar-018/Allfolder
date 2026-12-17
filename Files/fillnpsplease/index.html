@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Himshikhar &middot; Scribble Day &amp; Dinner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Mukta:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="scene">
+    <div class="lights" aria-hidden="true">
+      <svg viewBox="0 0 1000 90" preserveAspectRatio="none">
+        <path d="M0,10 Q125,60 250,10 T500,10 T750,10 T1000,10" fill="none" stroke="var(--gold)" stroke-width="1.5" opacity="0.5" />
+        <g>
+          <!-- bulbs positioned along the wavy wire -->
+          <circle class="bulb" cx="20" cy="12" r="6" fill="var(--accent)" />
+          <circle class="bulb" cx="105" cy="34" r="6" fill="var(--pine)" />
+          <circle class="bulb" cx="190" cy="46" r="6" fill="var(--gold)" />
+          <circle class="bulb" cx="275" cy="34" r="6" fill="var(--accent-deep)" />
+          <circle class="bulb" cx="360" cy="12" r="6" fill="var(--accent)" />
+          <circle class="bulb" cx="445" cy="34" r="6" fill="var(--pine)" />
+          <circle class="bulb" cx="530" cy="46" r="6" fill="var(--gold)" />
+          <circle class="bulb" cx="615" cy="34" r="6" fill="var(--accent-deep)" />
+          <circle class="bulb" cx="700" cy="12" r="6" fill="var(--accent)" />
+          <circle class="bulb" cx="785" cy="34" r="6" fill="var(--pine)" />
+          <circle class="bulb" cx="870" cy="46" r="6" fill="var(--gold)" />
+          <circle class="bulb" cx="955" cy="34" r="6" fill="var(--accent-deep)" />
+        </g>
+      </svg>
+    </div>
+
+    <div class="petals" aria-hidden="true" id="petals"></div>
+
+    <svg class="mountains" viewBox="0 0 1000 220" preserveAspectRatio="none">
+      <path d="M0,220 L0,140 L160,60 L280,120 L420,30 L560,110 L700,50 L860,130 L1000,80 L1000,220 Z" fill="var(--mountain-far)" />
+      <path d="M0,220 L0,180 L120,130 L260,190 L380,120 L520,185 L660,140 L820,195 L1000,150 L1000,220 Z" fill="var(--mountain-near)" />
+    </svg>
+
+    <main class="card" id="card">
+      <section class="screen" data-screen="gate" id="screen-gate">
+        <p class="eyebrow">Himshikhar &middot; IIT Mandi</p>
+        <h1 class="headline">Ek second ruko...</h1>
+        <p class="nudge">
+          Humein pata chala hai ki tumne <strong>Nps &amp; </strong> ka feedback form
+          abhi tak nahi bhara. Dinner , ranotav ,ki saari photos ekdum ready hain &mdash; bas beech mein ek
+          chhota sa form hai.
+        </p>
+        <button type="button" class="btn btn-primary" id="btn-fill">NPS Form Bharo</button>
+        <button type="button" class="btn btn-ghost" id="btn-already">Maine already bhar diya hai &rarr;</button>
+      </section>
+
+      <section class="screen" data-screen="form" id="screen-form" hidden>
+        <p class="eyebrow">Bas 30 second ka kaam</p>
+        <h2 class="headline headline-sm">Aaj ka event kaisa laga?</h2>
+        <p class="nudge subtle">0 = bilkul nahi recommend karunga, 10 = zaroor karunga</p>
+        <div class="scale" id="scale"></div>
+        <div>
+          <label class="field-label" for="comment">Kuch kehna chaho to (optional)</label><br />
+          <textarea id="comment" placeholder="e.g. dinner ka paneer zabardast tha!"></textarea>
+        </div>
+        <button type="button" class="btn btn-primary" id="btn-submit" disabled>Submit Karo</button>
+        <p class="privacy">Tumhara jawab seedha organizers tak jata hai, kahin aur share nahi hota.</p>
+      </section>
+
+      <section class="screen" data-screen="success" id="screen-success" hidden>
+        <p class="eyebrow">Shukriya &#128591;</p>
+        <h2 class="headline headline-sm">Ab photos tumhare intezaar mein hain</h2>
+        <p class="nudge">Scribble Day &amp; Dinner ki saari yaadein, ek click door.</p>
+        <a class="btn btn-primary" id="btn-drive" href="#" target="_blank" rel="noopener">Photos Dekho</a>
+      </section>
+    </main>
+  </div>
+
+  <iframe name="hidden_target" id="hidden_target" hidden title="submission target"></iframe>
+  <form id="nps-form" method="POST" target="hidden_target" hidden>
+    <input type="hidden" name="score" id="input-score" />
+    <input type="hidden" name="comment" id="input-comment" />
+  </form>
+
+  <script src="app.js"></script>
+</body>
+</html>

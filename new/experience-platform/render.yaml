@@ -1,0 +1,26 @@
+# Render Blueprint for the FastAPI backend.
+# Deploy: render.com -> New -> Blueprint -> point at this repo -> Render reads this file.
+# Free web services sleep after 15 min idle and cold-start on the next request (~30-60s) --
+# fine for a low-traffic internal dashboard.
+#
+# Postgres and Redis are NOT defined here on purpose: use Neon (free Postgres) and
+# Upstash (free Redis) instead of Render's own paid Postgres/Redis add-ons, and paste
+# their connection strings into DATABASE_URL / REDIS_URL below. See docs/deployment.md.
+services:
+  - type: web
+    name: experience-platform-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: "pip install -r requirements.txt && alembic upgrade head"
+    startCommand: "uvicorn app.main:app --host 0.0.0.0 --port $PORT"
+    healthCheckPath: /
+    envVars:
+      - key: DATABASE_URL
+        sync: false # paste your Neon connection string (postgresql://...?sslmode=require) in the Render dashboard
+      - key: REDIS_URL
+        sync: false # paste your Upstash connection string (rediss://...) in the Render dashboard
+      - key: NEXTAUTH_SECRET
+        sync: false # must match the frontend's NEXTAUTH_SECRET exactly
+      - key: CORS_ORIGINS
+        value: "https://your-app.vercel.app" # replace with your actual Vercel URL after first deploy

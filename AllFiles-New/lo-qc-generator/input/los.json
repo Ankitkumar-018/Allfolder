@@ -1,0 +1,93 @@
+[
+    {
+      "course": "Prompt Engerring",
+      "module": "51",
+      "topic": "Prompt Fundamentals",
+      "loCode": "51.1.1",
+      "title": "Define Prompt Engineering and explain its importance in Generative AI systems"
+    },
+    {
+      "course": "Prompt Engerring",
+      "module": "51",
+      "topic": "Prompt Fundamentals",
+      "loCode": "51.1.2",
+      "title": "Describe the basic structure of an effective prompt (instruction, context, constraints, output format)"
+    },
+    {
+      "course": "Prompt Engerring",
+      "module": "51",
+      "topic": "Prompt Fundamentals",
+      "loCode": "51.1.3",
+      "title": "Analyze how prompt wording influences model probability distributions"
+    },
+    {
+      "course": "Prompt Engerring",
+      "module": "51",
+      "topic": "Prompt Fundamentals",
+      "loCode": "51.1.4",
+      "title": "Illustrate how clarity and specificity reduce ambiguity in model responses"
+    },
+    {
+      "course": "Prompt Engerring",
+      "module": "51",
+      "topic": "Prompt Fundamentals",
+      "loCode": "51.1.5",
+      "title": "Explain Claude/GPT role structure (system, user, assistant) and behavioral conditioning"
+    },
+    {
+      "course": "Prompt Engerring",
+      "module": "51",
+      "topic": "Prompt Fundamentals",
+      "loCode": "51.1.6",
+      "title": "Identify common prompt failure modes (vagueness, overloading, missing constraints)"
+    },
+    {
+      "course": "Prompt Engerring",
+      "module": "51",
+      "topic": "Prompt Fundamentals",
+      "loCode": "51.1.7",
+      "title": "Apply the '80/20 rule' techniques to quickly improve weak prompts"
+    },
+    {
+      "course": "Prompt Engerring",
+      "module": "51",
+      "topic": "Prompt Fundamentals",
+      "loCode": "51.1.8",
+      "title": "Evaluate strengths and weaknesses of LLMs in instruction-following tasks"
+    },
+    {
+      "course": "Prompt Engerring",
+      "module": "51",
+      "topic": "Prompt Fundamentals",
+      "loCode": "51.1.9",
+      "title": "Compare poorly structured prompts vs well-structured prompts using practical examples"
+    },
+    {
+      "course": "Prompt Engerring",
+      "module": "51",
+      "topic": "Prompt Fundamentals",
+      "loCode": "51.1.10",
+      "title": "Construct high-quality prompts from scratch for basic business use cases"
+    },
+    {
+      "course": "Prompt Engerring",
+      "module": "51",
+      "topic": "Prompt Fundamentals",
+      "loCode": "51.1.11",
+      "title": "Explain how sampling parameters (temperature, top-p, top-k) interact with prompt design and output quality"
+    },
+    {
+      "course": "Prompt Engerring",
+      "module": "51",
+      "topic": "Prompt Fundamentals",
+      "loCode": "51.1.12",
+      "title": "Describe how tokenization, attention mechanisms, and positional effects (e.g., 'lost in the middle') influence prompt processing"
+    },
+    {
+      "course": "Prompt Engerring",
+      "module": "51",
+      "topic": "Prompt Fundamentals",
+      "loCode": "51.1.13",
+      "title": "Evaluate prompt length vs performance trade-offs for different use cases"
+    }
+  ]

@@ -1,0 +1,48 @@
+name: ETL
+
+permissions:
+  contents: write
+
+on:
+  schedule:
+    # 05:30 UTC = 11:00 IST — matches the 10:30-11:00 AM sync window in
+    # docs/system-design.md section 12. Adjust if your org's sheet-sync
+    # window or timezone differs.
+    - cron: "30 5 * * *"
+  workflow_dispatch: {}
+
+jobs:
+  run-etl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r etl/requirements.txt
+
+      - name: Write Google service account credentials
+        # Requires a repo secret GOOGLE_SERVICE_ACCOUNT_JSON containing the
+        # full service-account JSON key. See docs/deployment.md for how to
+        # create and share it with Sheet B.
+        run: echo "$GOOGLE_SERVICE_ACCOUNT_JSON" > /tmp/gcp-credentials.json
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+
+      - name: Run ETL
+        run: python etl/main.py --source google_sheets
+        env:
+          GOOGLE_SHEETS_CREDENTIALS_PATH: /tmp/gcp-credentials.json
+          SHEET_B_ID: ${{ secrets.SHEET_B_ID }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+
+      - name: Commit updated GitHub JSON data layer
+        run: |
+          git config user.name "experience-platform-bot"
+          git config user.email "actions@github.com"
+          git add data/
+          git diff --cached --quiet || git commit -m "chore: update ETL data snapshot [skip ci]"
+          git push

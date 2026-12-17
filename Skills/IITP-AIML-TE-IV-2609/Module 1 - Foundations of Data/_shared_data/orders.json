@@ -1,0 +1,64 @@
+[
+  {
+    "order_id": 1001,
+    "customer": {
+      "id": "C01",
+      "name": "Asha"
+    },
+    "restaurant": {
+      "id": "R1",
+      "name": "Biryani House"
+    },
+    "items": [
+      {
+        "dish": "Chicken Biryani",
+        "price": 320,
+        "qty": 2
+      }
+    ],
+    "total": 640
+  },
+  {
+    "order_id": 1002,
+    "customer": {
+      "id": "C05",
+      "name": "Sana"
+    },
+    "restaurant": {
+      "id": "R2",
+      "name": "Pizza Point"
+    },
+    "items": [
+      {
+        "dish": "Margherita",
+        "price": 420,
+        "qty": 1
+      }
+    ],
+    "total": 420
+  },
+  {
+    "order_id": 1003,
+    "customer": {
+      "id": "C03",
+      "name": "Meera"
+    },
+    "restaurant": {
+      "id": "R3",
+      "name": "Dosa Corner"
+    },
+    "items": [
+      {
+        "dish": "Masala Dosa",
+        "price": 90,
+        "qty": 2
+      },
+      {
+        "dish": "Filter Coffee",
+        "price": 60,
+        "qty": 3
+      }
+    ],
+    "total": 360
+  }
+]

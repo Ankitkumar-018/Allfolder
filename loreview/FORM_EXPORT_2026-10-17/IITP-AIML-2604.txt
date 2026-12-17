@@ -1,0 +1,705 @@
+Group Type *
+Programming & Tooling
+
+Topic *
+Command Line & Environments
+
+Learning Objectives *
+Configure VS Code to run a project file with the project's interpreter selected (CLI-029)
+Configure a virtual environment for a project and activate it (CLI-018)
+Apply pip to install a package into the active virtual environment (CLI-019)
+Design a project folder structure separating data, source, notebooks and secrets (CLI-036)
+
+---
+
+Group Type *
+Programming & Tooling
+
+Topic *
+Python Fundamentals
+
+Learning Objectives *
+Write a script that stores values in named variables following Python naming conventions (PY-001)
+Convert a value between string, integer and float types (PY-003)
+Implement branching logic for a stated business rule using if/elif/else (PY-011)
+Write a for loop that iterates over a sequence (PY-013)
+Apply break and continue to exit or skip iterations in a loop (PY-016)
+Write a function that takes arguments and returns a computed value (PY-019)
+Write a docstring stating a function's purpose, parameters and return value (PY-030)
+
+---
+
+Group Type *
+Programming & Tooling
+
+Topic *
+Python Data Structures
+
+Learning Objectives *
+Write a list and access its elements using positive and negative indexing (PYDS-002)
+Apply append and extend to add items to the end of a list (PYDS-004)
+Apply key assignment and update to add or change dictionary entries (PYDS-022)
+Select a container type for a stated requirement, justifying by lookup, ordering and uniqueness needs (PYDS-033)
+Write a list comprehension that transforms every item in a sequence (PYDS-034)
+
+---
+
+Group Type *
+Programming & Tooling
+
+Topic *
+File I/O & Serialisation
+
+Learning Objectives *
+Parse a CSV file into rows using the csv module's reader (PYFILE-012)
+Parse a JSON file from disk into Python dictionaries and lists (PYFILE-016)
+
+---
+
+Group Type *
+Programming & Tooling
+
+Topic *
+Git & Version Control
+
+Learning Objectives *
+Explain what a version-control system gives a team that dated folder copies do not (GIT-001)
+Apply git add to stage only the files that belong in the next commit (GIT-005)
+Build a feature branch from main and commit work on it without touching main (GIT-016)
+Apply a merge to bring a completed feature branch back into main (GIT-017)
+Configure a remote and push a local branch to GitHub for the first time (GIT-024)
+Write a pull request describing the change, the reason for it and how to test it (GIT-030)
+Configure a .gitignore that excludes secrets, environments and generated files (GIT-014)
+
+---
+
+Group Type *
+Programming & Tooling
+
+Topic *
+Python OOP & Modules
+
+Learning Objectives *
+Write a class with an __init__ that stores instance attributes (PYOOP-004)
+Write a subclass that inherits attributes and methods from a base class (PYOOP-014)
+Implement a method override that replaces the parent's behaviour in a subclass (PYOOP-015)
+Write a module of reusable functions and import it into another script (PYOOP-028)
+
+---
+
+Group Type *
+Data Handling
+
+Topic *
+NumPy
+
+Learning Objectives *
+Construct a NumPy array from a Python list or nested list (NP-001)
+Identify an array's shape, number of dimensions, size and dtype (NP-003)
+Filter array elements using a boolean mask (NP-013)
+Apply broadcasting to combine arrays of different but compatible shapes (NP-019)
+Aggregate a two-dimensional array along a chosen axis (NP-021)
+Retrieve the positions of the largest or ordered values using argmax and argsort (NP-029)
+Explain why a vectorised array expression runs faster than an equivalent element loop (NP-005)
+
+---
+
+Group Type *
+Data Handling
+
+Topic *
+Pandas
+
+Learning Objectives *
+Construct a DataFrame from a dictionary of columns or a list of record dictionaries (PD-003)
+Retrieve rows and columns by label using .loc (PD-011)
+Filter rows of a DataFrame using a boolean mask on one column (PD-008)
+Explain the split-apply-combine model behind a groupby operation (PD-027)
+Join two DataFrames on a shared key using merge (PD-036)
+
+---
+
+Group Type *
+Data Handling
+
+Topic *
+Data Cleaning & Wrangling
+
+Learning Objectives *
+Remove rows or columns with missing values, reporting the row loss caused (ETL-007)
+Impute missing numeric values using the column mean or median (ETL-008)
+Compute outlier boundaries for a numeric column using the interquartile-range rule (ETL-020)
+Remove exact duplicate rows from a dataset (ETL-017)
+Construct assertion checks that fail a cleaning script when a data rule is broken (ETL-030)
+
+---
+
+Group Type *
+Analysis & Visualisation
+
+Topic *
+Exploratory Data Analysis
+
+Learning Objectives *
+Interpret a histogram to describe a variable's distribution shape and modality (EDA-008)
+Interpret a boxplot to locate extreme values in a variable (EDA-009)
+Interpret a scatterplot to state the direction, form and strength of a relationship (EDA-011)
+Interpret a correlation matrix to shortlist candidate drivers of a target variable (EDA-012)
+
+---
+
+Group Type *
+Maths & Statistics
+
+Topic *
+Descriptive Statistics & Probability
+
+Learning Objectives *
+Compute a z-score expressing how far a value sits from the mean (STAT-008)
+Describe the shape of a distribution as symmetric, right-skewed or left-skewed (STAT-009)
+Compute a conditional probability from a two-way table (STAT-025)
+Apply Bayes' theorem to update a probability given a test result (STAT-026)
+Classify a stated scenario as binomial, Poisson or normal (STAT-032)
+Compute the expected value and variance of a discrete random variable (STAT-030)
+Describe maximum likelihood estimation as choosing the parameters that make the observed data most probable (STAT-049)
+Compute the mean, median and mode of a numeric dataset (STAT-002)
+Compute the range, variance and standard deviation of a dataset (STAT-004)
+Explain why a correlation between two variables does not establish causation (STAT-013)
+
+---
+
+Group Type *
+Machine Learning
+
+Topic *
+Feature Engineering
+
+Learning Objectives *
+Encode a nominal categorical column using one-hot encoding (FEAT-002)
+Encode an ordinal categorical column preserving its rank order (FEAT-003)
+Apply standardisation to numeric features (FEAT-010)
+Apply min-max scaling to bound a feature to a fixed range (FEAT-011)
+Construct a binned feature from a continuous variable using stated cut points (FEAT-020)
+Construct an interaction or polynomial feature from two numeric columns (FEAT-019)
+Construct lag and rolling-window features from a time-indexed column (FEAT-023)
+
+---
+
+Group Type *
+Maths & Statistics
+
+Topic *
+Maths for ML — Linear Algebra & Calculus
+
+Learning Objectives *
+Describe a row of a dataset as a vector in n-dimensional feature space (MATHML-004)
+Compute the product of two matrices, including the matrix-vector case (MATHML-015)
+Compute the inverse of a 2x2 matrix (MATHML-048)
+Explain linear independence, span and basis for a given set of vectors (MATHML-014)
+Compute the dot product of two vectors (MATHML-008)
+Explain how eigenvectors of a covariance matrix give the directions of greatest variance (MATHML-023)
+Interpret a derivative as the slope of the tangent at a point (MATHML-026)
+Compute the partial derivatives of a two-variable function (MATHML-032)
+Apply the chain rule to differentiate a composite function (MATHML-029)
+Compute one gradient descent parameter update by hand (MATHML-040)
+Explain why a non-convex loss surface can trap gradient descent in a local minimum (MATHML-037)
+Compute the Euclidean distance between two points in n dimensions (MATHML-011)
+
+---
+
+Group Type *
+Maths & Statistics
+
+Topic *
+Inferential Statistics & Hypothesis Testing
+
+Learning Objectives *
+Describe the central limit theorem and the conditions under which it holds (INFER-009)
+Compute a confidence interval for a population mean (INFER-011)
+Interpret a confidence interval in terms of repeated sampling (INFER-013)
+Construct null and alternative hypotheses for a stated business question (INFER-017)
+Compare Type I and Type II errors by their cost in a stated decision (INFER-020)
+Apply a one-sample t-test to compare a sample mean against a target value (INFER-026)
+Interpret a p-value as a probability computed under the null hypothesis (INFER-022)
+Explain what the significance level fixes before a test is run (INFER-019)
+Recommend shipping or holding a variant, justifying by effect size and confidence interval (INFER-040)
+
+---
+
+Group Type *
+Deep Learning
+
+Topic *
+Training, Regularisation & Tuning
+
+Learning Objectives *
+Compare cross-entropy and mean squared error by how each penalises a confident wrong prediction (DLTRAIN-005)
+Compare SGD with momentum, RMSprop and Adam by what each adapts during training (DLTRAIN-009)
+Explain weight decay as an L2 penalty applied to network weights (DLTRAIN-025)
+Explain gradient clipping as bounding the gradient norm before the weight update (DLTRAIN-019)
+Apply mixed-precision training and report the memory and step-time change (DLTRAIN-034)
+Apply magnitude pruning to a trained network and report the resulting size and accuracy change (DLTRAIN-035)
+Describe knowledge distillation as training a small student model on a large teacher model's outputs (DLTRAIN-036)
+Select a loss function for a stated task, justifying the choice by the output type (DLTRAIN-003)
+Configure a learning-rate schedule for a stated training run (DLTRAIN-012)
+Configure early stopping with a monitored metric and a patience value (DLTRAIN-027)
+Explain dropout as randomly zeroing activations during training (DLTRAIN-020)
+Apply dropout to a hidden layer at a stated rate (DLTRAIN-021)
+Explain batch normalisation as standardising layer inputs across a mini-batch (DLTRAIN-023)
+Apply batch normalisation to a hidden layer (DLTRAIN-024)
+
+---
+
+Group Type *
+Machine Learning
+
+Topic *
+ML Foundations & Workflow
+
+Learning Objectives *
+Apply the fit, predict and transform interface of a scikit-learn estimator (MLFOUND-010)
+Split a dataset into training and test sets with a fixed random seed (MLFOUND-011)
+Apply k-fold cross-validation to obtain a stable estimate of model performance (MLFOUND-015)
+Build a scikit-learn Pipeline chaining preprocessing steps to an estimator (MLFOUND-028)
+Explain the bias-variance trade-off in terms of model complexity (MLFOUND-024)
+Apply stratified splitting to preserve class proportions in each fold (MLFOUND-017)
+
+---
+
+Group Type *
+Machine Learning
+
+Topic *
+Regression
+
+Learning Objectives *
+Train a simple linear regression model on one numeric feature (REG-002)
+Compute the residuals of a fitted regression model (REG-008)
+Compare Ridge and Lasso by their effect on coefficient magnitudes (REG-017)
+
+---
+
+Group Type *
+Machine Learning
+
+Topic *
+Classification
+
+Learning Objectives *
+Explain the role of the sigmoid function in mapping a linear score to a probability (CLF-004)
+Explain how a decision boundary separates classes in feature space (CLF-008)
+Train a logistic regression model for a binary target (CLF-005)
+Describe how kNN assigns a label from the classes of its nearest neighbours (CLF-010)
+Train a kNN classifier with a stated value of k (CLF-011)
+Explain how the value of k changes the smoothness of the decision boundary (CLF-012)
+Explain how the curse of dimensionality degrades distance-based classification (CLF-015)
+Describe how a support vector machine finds a maximum-margin separating boundary (CLF-017)
+Train a linear support vector machine classifier (CLF-018)
+Explain how the C parameter trades margin width against training misclassifications (CLF-019)
+Train an SVM with an RBF kernel on data that is not linearly separable (CLF-020)
+Describe what the kernel trick achieves without computing the higher-dimensional mapping (CLF-021)
+Describe how a multiclass problem is decomposed into one-vs-rest binary problems (CLF-031)
+Describe how naive Bayes uses Bayes' theorem to assign a class (CLF-023)
+Compare Gaussian and Multinomial naive Bayes by the feature type each suits (CLF-026)
+Explain the conditional-independence assumption naive Bayes makes about features (CLF-024)
+Train a naive Bayes classifier on a text classification task (CLF-025)
+
+---
+
+Group Type *
+Machine Learning
+
+Topic *
+Model Evaluation & Metrics
+
+Learning Objectives *
+Construct a confusion matrix from predicted and actual labels (MLEVAL-007)
+Compute precision, recall and F1 from a confusion matrix (MLEVAL-009)
+Compute an ROC curve and its AUC from predicted probabilities (MLEVAL-016)
+Explain what AUC measures in terms of ranking a positive above a negative (MLEVAL-017)
+Extract ranked feature importances from a fitted tree ensemble (MLEVAL-033)
+Compare two trained models on the same held-out set using one agreed metric (MLEVAL-030)
+Tune a model's hyperparameters using cross-validated grid search (MLEVAL-026)
+Select between grid search and randomized search, justifying by the size of the search space (MLEVAL-027)
+Tune hyperparameters with an automated optimisation library over a defined search space of ranges and distributions (MLEVAL-043)
+Interpret a hyperparameter search result table to identify the winning setting and its margin (MLEVAL-028)
+Explain why MAPE becomes unstable when actual values approach zero (MLEVAL-005)
+Recommend a model for deployment against a stated latency budget, justifying the accuracy given up (MLEVAL-031)
+Analyze misclassified examples by segment to locate where a model fails (MLEVAL-038)
+
+---
+
+Group Type *
+Cross-cutting
+
+Topic *
+Responsible AI
+
+Learning Objectives *
+Analyze model performance disaggregated by subgroup to locate a performance gap (ETHICS-008)
+Compute a fairness metric comparing model outcomes across two groups (ETHICS-005)
+Compare demographic parity with equal opportunity as definitions of fairness (ETHICS-006)
+Evaluate a proposed deployment against a stated responsible-AI checklist (ETHICS-031)
+Test an LLM prompt for stereotyped output across substituted demographic terms (ETHICS-011)
+
+---
+
+Group Type *
+Machine Learning
+
+Topic *
+Trees & Ensemble Methods
+
+Learning Objectives *
+Explain how a decision tree partitions the feature space through recursive binary splits (ENSEMBLE-001)
+Compute Gini impurity and information gain for a candidate split (ENSEMBLE-002)
+Train a decision tree classifier on a labelled tabular dataset (ENSEMBLE-004)
+Configure depth and leaf-size constraints to limit the complexity of a decision tree (ENSEMBLE-009)
+Describe cost-complexity pruning as trimming branches that do not pay for their complexity (ENSEMBLE-010)
+Interpret a plotted decision tree as a set of if-then rules (ENSEMBLE-007)
+Explain how bootstrap aggregation reduces the variance of a high-variance learner (ENSEMBLE-014)
+Describe how a random forest decorrelates its trees by sampling features at each split (ENSEMBLE-015)
+Train a random forest classifier on a tabular dataset (ENSEMBLE-016)
+Interpret an out-of-bag score as an internal validation estimate (ENSEMBLE-018)
+Configure tree count, feature sampling and depth in a random forest (ENSEMBLE-017)
+Describe boosting as fitting each new learner to the errors left by the previous stage (ENSEMBLE-022)
+Explain the role of the learning rate in shrinking each boosting stage's contribution (ENSEMBLE-025)
+Train an XGBoost model with early stopping on a validation set (ENSEMBLE-027)
+Configure row sampling, column sampling and regularisation in a boosted ensemble (ENSEMBLE-028)
+Compare XGBoost and LightGBM on tree growth and split-finding strategy (ENSEMBLE-029)
+Configure native categorical feature support in a gradient boosting library (ENSEMBLE-030)
+
+---
+
+Group Type *
+Machine Learning
+
+Topic *
+Clustering & Dimensionality Reduction
+
+Learning Objectives *
+Explain how k-means alternates between assigning points to centroids and recomputing centroids (UNSUP-001)
+Cluster a scaled numeric dataset into k groups using k-means (UNSUP-003)
+Select k where the marginal drop in inertia falls below a stated fraction of the previous drop (UNSUP-004)
+Interpret a silhouette score as a measure of cluster cohesion and separation (UNSUP-005)
+Build a named customer segmentation from behavioural features (UNSUP-024)
+Cluster a dataset using agglomerative clustering with a stated linkage (UNSUP-015)
+Compare single, complete and average linkage on the cluster shapes each produces (UNSUP-016)
+Interpret a dendrogram to choose a cut height and the resulting cluster count (UNSUP-014)
+Cluster a dataset using DBSCAN with chosen eps and min_samples (UNSUP-019)
+Select a clustering algorithm, justifying by cluster shape, dataset size and whether k is known (UNSUP-021)
+Explain why a clustering has no accuracy score and must be judged on separation and usefulness (UNSUP-023)
+Apply PCA to reduce a feature set to a stated number of components (UNSUP-026)
+Select the number of principal components, justifying by cumulative explained variance (UNSUP-027)
+Visualize clusters in two dimensions using t-SNE with a stated perplexity (UNSUP-034)
+Compare PCA and t-SNE on linearity and on whether global structure is preserved (UNSUP-033)
+Classify an anomaly as a point, contextual or collective anomaly (UNSUP-047)
+Apply an isolation forest to flag anomalous records in a dataset (UNSUP-037)
+Select between an isolation forest and a one-class SVM, justifying by whether clean normal-only training data exists (UNSUP-048)
+Evaluate an anomaly detector without labels by the share of confirmed anomalies in a reviewed sample of its flags (UNSUP-045)
+
+---
+
+Group Type *
+Machine Learning
+
+Topic *
+Time Series
+
+Learning Objectives *
+Describe a time series as trend, seasonality, cycle and noise components (TS-001)
+Split a time series into train and test sets preserving time order (TS-027)
+Compute the ACF and PACF of a series (TS-014)
+Explain what the AR, I and MA terms contribute in an ARIMA model (TS-017)
+
+---
+
+Group Type *
+Generative & Applied AI
+
+Topic *
+LLM Inference & Serving Internals
+
+Learning Objectives *
+Compare FP16, BF16, FP8, INT8 and INT4 by memory footprint and quality risk (LLMINF-020)
+
+---
+
+Group Type *
+Machine Learning
+
+Topic *
+Model Deployment & MLOps
+
+Learning Objectives *
+Compute a model's inference latency and serialised size as deployment metrics (MLOPS-049)
+Configure data version control so each dataset version is tracked alongside the code that used it (MLOPS-044)
+Configure a continuous-integration step that runs tests on every push to a model repository (MLOPS-042)
+Explain what a model registry provides that a folder of saved model files does not (MLOPS-037)
+Explain the difference between batch scoring and real-time inference (MLOPS-012)
+Select batch scoring or a real-time endpoint, justifying by latency need and request volume (MLOPS-013)
+Compute a drift statistic comparing live feature distributions against training data (MLOPS-030)
+Monitor the latency and error rate of a prediction endpoint (MLOPS-025)
+
+---
+
+Group Type *
+Deep Learning
+
+Topic *
+Neural Network Foundations
+
+Learning Objectives *
+Compare a single-layer network with logistic regression by their decision functions (NN-020)
+Describe a forward pass as alternating matrix multiplications and activation functions (NN-011)
+Compare sigmoid, tanh and ReLU by output range and gradient behaviour (NN-007)
+Select a hidden-layer activation, justifying the choice by vanishing-gradient and dead-unit risk (NN-008)
+Select an output-layer activation for a stated task, justifying by the target's range (NN-009)
+Select a weight initialisation scheme, justifying the choice by the activation function used (NN-019)
+Describe backpropagation as applying the chain rule backwards through the network (NN-014)
+Trace the chain rule through one backward step of a two-layer network (NN-015)
+
+---
+
+Group Type *
+Deep Learning
+
+Topic *
+PyTorch / TensorFlow
+
+Learning Objectives *
+Construct a tensor from a Python list or NumPy array with a stated dtype (DLFRAME-001)
+Configure a model and its input batch onto the same device (DLFRAME-007)
+Explain autograd as recording operations into a graph to compute gradients (DLFRAME-009)
+Compute a gradient by calling backward and reading the grad attribute (DLFRAME-010)
+Build a model by subclassing the framework's module base class and defining a forward method (DLFRAME-014)
+Write a training loop over epochs and batches performing forward, loss, backward and optimiser step (DLFRAME-016)
+
+---
+
+Group Type *
+Deep Learning
+
+Topic *
+Computer Vision
+
+Learning Objectives *
+Compute the output of convolving a small kernel over a pixel grid by hand (CV-007)
+Compute the output spatial dimensions of a convolution given kernel size, stride and padding (CV-011)
+Compute the output of a max pooling operation on a feature map (CV-012)
+Describe the layer sequence of a typical CNN from input image to class scores (CV-014)
+Visualize the feature maps produced by an early convolutional layer (CV-018)
+Apply augmentation transforms to expand an image training set (CV-021)
+Explain how a residual skip connection lets a deeper network keep training (CV-027)
+Select a pretrained backbone for a stated accuracy, latency and model-size constraint (CV-028)
+Describe what a pretrained vision backbone provides before any task-specific training (CV-023)
+Configure a pretrained backbone by freezing its layers and replacing the classifier head (CV-025)
+Apply fine-tuning by unfreezing upper backbone layers at a reduced learning rate (CV-026)
+Select augmentations for a stated image domain, justifying by whether the label survives the transform (CV-022)
+Classify a vision problem as classification, detection, semantic or instance segmentation (CV-029)
+Describe how an object detector outputs bounding boxes with class labels and confidence scores (CV-030)
+Compute the intersection over union of a predicted and a ground-truth bounding box (CV-031)
+Explain how non-maximum suppression reduces overlapping detections of a single object (CV-032)
+Apply a pretrained detector to a set of images and read off its predictions (CV-033)
+Construct a labelled image dataset with bounding-box annotations in a detector's expected format (CV-035)
+Compare semantic and instance segmentation by the output each produces (CV-036)
+Describe how a U-Net's encoder, decoder and skip connections produce a pixel-level segmentation mask (CV-050)
+Apply a pretrained segmentation model to produce a pixel mask for an image (CV-037)
+Retrieve an image file from disk into a displayable pixel array (CV-040)
+Convert an image between colour spaces and to grayscale using OpenCV (CV-004)
+Transform an image by resizing and cropping it to a stated input size (CV-005)
+Apply a classical edge-detection filter to an image at stated threshold values (CV-006)
+Extract object contours from a binary image using contour detection and morphological operations (CV-051)
+Apply a pretrained image classifier to a single image and read off its top predictions (CV-042)
+Visualize the image regions that drive a CNN's prediction using Grad-CAM (CV-052)
+Describe a GAN as a generator and a discriminator trained against each other (CV-044)
+
+---
+
+Group Type *
+Deep Learning
+
+Topic *
+NLP & Text Representation
+
+Learning Objectives *
+Explain the limitations of a bag-of-words representation for meaning and vocabulary size (NLP-010)
+Describe how a recurrent network carries a hidden state across time steps (NLP-024)
+Trace the hidden state of a recurrent network across three input time steps (NLP-025)
+Explain why gradients vanish in a recurrent network over long sequences (NLP-026)
+Classify a text problem as classification, entity extraction, topic discovery or similarity search (NLP-002)
+Clean a raw text corpus by normalising case, punctuation and whitespace (NLP-003)
+Apply word tokenization to a document collection (NLP-004)
+Compare stemming and lemmatization by the outputs they produce (NLP-006)
+Construct a bag-of-words matrix from a document collection (NLP-009)
+Transform a document collection into a TF-IDF feature matrix using a vectorizer (NLP-013)
+Describe how word2vec learns word vectors from surrounding context (NLP-019)
+Interpret the nearest neighbours of a word vector as learned semantic relationships (NLP-021)
+Apply pretrained word vectors to represent a document as an averaged vector (NLP-022)
+Describe how LSTM gates decide what is kept, forgotten and output (NLP-027)
+Compare LSTM and GRU by gate count and parameter cost (NLP-028)
+Build an LSTM classifier for a labelled text dataset (NLP-029)
+
+---
+
+Group Type *
+Deep Learning
+
+Topic *
+Transformers & Attention
+
+Learning Objectives *
+Explain how a recurrent encoder-decoder maps a sequence and why its fixed context vector limits it (TFMR-002)
+Describe how attention produces an output as a weighted sum over value vectors (TFMR-003)
+Compute a scaled dot-product attention output for a short worked example (TFMR-004)
+Explain why attention scores are scaled by the square root of the key dimension (TFMR-005)
+Describe what multi-head attention adds over a single attention head (TFMR-008)
+Explain why a transformer needs positional information added to its input (TFMR-010)
+Describe the sublayers of a single transformer block in order (TFMR-012)
+Describe masked language modelling as the pretraining objective of an encoder model (TFMR-022)
+Apply a pretrained transformer encoder to a downstream task by attaching a task head (TFMR-025)
+Retrieve a pretrained transformer and its matching tokenizer from a model hub (TFMR-030)
+Explain how causal masking prevents a decoder from attending to future tokens (TFMR-014)
+
+---
+
+Group Type *
+Generative & Applied AI
+
+Topic *
+LLM Foundations — Tokens, Context, Sampling
+
+Learning Objectives *
+Configure temperature, top-p and max tokens for a stated task (LLM-010)
+Configure an API call to return output conforming to a supplied schema (LLM-024)
+Explain what a context window limits and what counts against it (LLM-006)
+Explain why a model can produce fluent text that is factually wrong (LLM-029)
+Compare open-weight and proprietary hosted models on cost, control and deployment (LLM-017)
+Construct a tool-calling schema describing one external function and its parameters (LLM-025)
+
+---
+
+Group Type *
+Generative & Applied AI
+
+Topic *
+Prompt Engineering
+
+Learning Objectives *
+Construct a few-shot prompt with worked input-output examples (PROMPT-004)
+Write a chain-of-thought prompt that requests reasoning before the final answer (PROMPT-009)
+Write a system prompt that fixes the assistant's role, scope and constraints (PROMPT-006)
+
+---
+
+Group Type *
+Generative & Applied AI
+
+Topic *
+Fine-tuning & Adaptation
+
+Learning Objectives *
+Explain what fine-tuning changes in a model that prompting cannot change (FINETUNE-001)
+Explain how a LoRA adapter approximates a weight update with two low-rank matrices (FINETUNE-006)
+Describe how QLoRA quantises base weights so training fits on a single GPU (FINETUNE-010)
+Configure a LoRA adapter on a chosen base model using a PEFT library (FINETUNE-008)
+Format an instruction dataset as JSONL with prompt and completion fields (FINETUNE-013)
+Describe the difference between continued pretraining, instruction tuning and preference tuning (FINETUNE-004)
+Explain how RLHF uses a reward model trained on human preference data (FINETUNE-020)
+
+---
+
+Group Type *
+Generative & Applied AI
+
+Topic *
+Embeddings & Vector Stores
+
+Learning Objectives *
+Encode a list of text documents into embedding vectors using a hosted model (EMBED-005)
+Compute the cosine similarity between two embedding vectors (EMBED-010)
+Write embedded documents into a vector store together with their ids and metadata (EMBED-019)
+Query a vector store for the top-k nearest neighbours of a query vector (EMBED-020)
+Explain why exact nearest-neighbour search does not scale and what approximate search trades away (EMBED-024)
+Compare lexical search and vector search by the queries each one fails on (EMBED-003)
+Encode images into vectors using a multimodal embedding model for cross-modal search (EMBED-032)
+
+---
+
+Group Type *
+Generative & Applied AI
+
+Topic *
+Retrieval-Augmented Generation
+
+Learning Objectives *
+Describe the stages of a retrieval-augmented pipeline and what each stage produces (RAG-002)
+Build a working retrieval-augmented pipeline over a provided document corpus (RAG-032)
+Chunk a document into fixed-size passages with overlap between neighbours (RAG-006)
+Chunk a structured document on its headings so each passage stays self-contained (RAG-007)
+Identify the failure modes of a retrieval-augmented system (RAG-026)
+
+---
+
+Group Type *
+Generative & Applied AI
+
+Topic *
+LLM Evaluation & Guardrails
+
+Learning Objectives *
+Compute faithfulness and answer-relevance scores for a RAG pipeline's outputs (LLMEVAL-017)
+Describe prompt injection and jailbreaking as attack classes on an LLM application (LLMEVAL-024)
+Implement an input guardrail that blocks off-topic or injected instructions (LLMEVAL-022)
+
+---
+
+Group Type *
+Generative & Applied AI
+
+Topic *
+Agents & Tool Use
+
+Learning Objectives *
+Describe what makes a system an agent rather than a single LLM call (AGENT-001)
+Trace a ReAct loop through its thought, action and observation steps (AGENT-003)
+Build a tool registry exposing several Python functions to an agent (AGENT-012)
+Implement short-term memory carrying conversation state across agent turns (AGENT-017)
+Implement persistent memory that survives across separate agent sessions (AGENT-018)
+Describe the separation between the planning step and the execution step (AGENT-007)
+Build a multi-agent team where a supervisor delegates subtasks to specialist agents (AGENT-023)
+Build an orchestrator-worker graph where one agent assigns subtasks and merges the workers' results (AGENT-046)
+
+---
+
+Group Type *
+Generative & Applied AI
+
+Topic *
+LLM Deployment, Cost & Latency
+
+Learning Objectives *
+Configure tracing across a multi-step LLM chain (LLMOPS-021)
+Prioritize cost-reduction levers for an over-budget LLM feature by saving per unit of effort (LLMOPS-032)
+
+---
+
+Group Type *
+Generative & Applied AI
+
+Topic *
+Multimodal & Image Generation
+
+Learning Objectives *
+Train a GAN on an image dataset and track generator and discriminator loss across epochs (MMODAL-036)
+Diagnose mode collapse in a GAN from a batch of its generated samples (MMODAL-035)
+Evaluate generated images against a written creative brief (MMODAL-023)
+Explain how a diffusion model produces an image by denoising from random noise (MMODAL-013)
+Configure guidance scale and step count to trade prompt fidelity against generation time (MMODAL-018)
+Apply a negative prompt to suppress unwanted elements in a generated image (MMODAL-019)
+Compare diffusion and GAN approaches to image generation (MMODAL-014)
+Describe what distinguishes a multimodal model from a text-only model (MMODAL-001)
+Convert an audio recording to a text transcript using a speech-to-text API (MMODAL-025)
+Design a multimodal workflow that takes a photo and returns a structured result (MMODAL-033)
+
+---

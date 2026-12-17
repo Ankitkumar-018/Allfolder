@@ -1,0 +1,24 @@
+{
+    "products": [
+        {
+            "name": "Laptop",
+            "price": 50000,
+            "category": "electronics"
+        },
+        {
+            "name": "Phone",
+            "price": 15000,
+            "category": "electronics"
+        },
+        {
+            "name": "Chair",
+            "price": 5000,
+            "category": "furniture"
+        },
+        {
+            "name": "washing Machine",
+            "price": 25000,
+            "category": "electronics"
+        }
+    ]
+}

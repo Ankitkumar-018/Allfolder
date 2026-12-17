@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MediaProfile xmlns="http://xmlns.sony.net/pro/metadata/mediaprofile" createdAt="2025-06-21T09:37:44+01:00" version="2.10">
+	<Properties>
+		<System systemId="AC9B0AFFFE860C25" systemKind="HXR-NX100" masterVersion="XAVC-M4@1.10.00"/>
+		<Attached mediaId="B024B566470806C20C25AC9B0AFFFE86" mediaKind="AffordableMemoryCard" mediaName=""/>
+	</Properties>
+</MediaProfile>

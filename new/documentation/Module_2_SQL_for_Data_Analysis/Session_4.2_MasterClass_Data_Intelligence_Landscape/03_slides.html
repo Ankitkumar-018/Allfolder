@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Session 4.2 — MasterClass: The Data and Intelligence Landscape</title>
+<style>
+  :root{
+    --bg:#0a0f1e; --bg2:#0d1424; --surface:#121a2e; --surface2:#161f36;
+    --border:#22304a; --text:#eef2fa; --muted:#93a1bd;
+    --accent:#6366f1; --accent-soft:#818cf8; --accent2:#22d3ee;
+    --good:#34d399; --warn:#fbbf24; --kw:#7dd3fc;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;height:100%;background:
+      radial-gradient(circle at 10% 8%, #17213b 0%, transparent 45%),
+      radial-gradient(circle at 92% 88%, #131c34 0%, transparent 40%),
+      var(--bg);
+    color:var(--text);
+    font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    overflow:hidden;}
+  .deck{position:relative;width:100vw;height:100vh;}
+  .slide{position:absolute;inset:0;display:none;flex-direction:column;
+    padding:3.6vw 6.5vw 5.2vw;}
+  .slide.active{display:flex;}
+  .breadcrumb{display:flex;align-items:center;gap:.5em;color:var(--muted);
+    font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;
+    font-weight:600;margin-bottom:1.6rem;}
+  .breadcrumb .sep{opacity:.5;}
+  .breadcrumb .current{color:var(--accent-soft);}
+  .slide-body{flex:1;display:flex;flex-direction:column;justify-content:center;}
+  .kicker{display:inline-block;color:var(--accent2);text-transform:uppercase;
+    letter-spacing:.12em;font-size:.95rem;font-weight:700;margin-bottom:.6rem;}
+  h1{font-size:3.1rem;margin:.05em 0;line-height:1.08;font-weight:800;
+    letter-spacing:-.01em;}
+  h2{font-size:2.1rem;margin:0 0 .7em;color:var(--text);font-weight:750;
+    letter-spacing:-.01em;}
+  p,li{font-size:1.3rem;line-height:1.55;color:var(--text);}
+  .muted{color:var(--muted);font-size:1.12rem;}
+  ul{margin:0;padding-left:1.2em;}
+  li{margin-bottom:.5em;}
+  li::marker{color:var(--accent-soft);}
+  code{font-family:"SF Mono",Consolas,Menlo,monospace;background:var(--surface2);
+    padding:.1em .4em;border-radius:5px;font-size:.92em;color:var(--accent2);}
+
+  .def-card{background:linear-gradient(135deg,var(--surface),var(--surface2));
+    border:1px solid var(--border);border-left:4px solid var(--accent);
+    border-radius:12px;padding:1.1rem 1.5rem;margin:.8rem 0;}
+  .def-label{color:var(--accent-soft);text-transform:uppercase;font-size:.8rem;
+    font-weight:800;letter-spacing:.1em;margin-bottom:.35rem;}
+  .def-card p{margin:0;font-size:1.2rem;}
+
+  .code-wrap{position:relative;background:var(--bg2);border:1px solid var(--border);
+    border-radius:14px;overflow:hidden;box-shadow:0 8px 30px -12px rgba(0,0,0,.6);}
+  .code-tag{position:absolute;top:.7rem;right:.9rem;font-size:.72rem;
+    text-transform:uppercase;letter-spacing:.08em;color:var(--muted);
+    background:var(--surface2);border:1px solid var(--border);border-radius:999px;
+    padding:.2em .7em;font-weight:700;}
+  pre{margin:0;padding:1.3rem 1.5rem;font-size:1.05rem;overflow-x:auto;line-height:1.5;}
+  pre code{background:none;padding:0;color:var(--text);font-size:1em;}
+
+  table{border-collapse:collapse;font-size:1.12rem;margin-top:.6rem;width:100%;}
+  th,td{border:1px solid var(--border);padding:.55em 1em;text-align:left;}
+  th{color:var(--accent-soft);background:var(--surface);font-weight:700;}
+  tr:nth-child(even) td{background:rgba(255,255,255,.02);}
+
+  .two-col{display:grid;grid-template-columns:1fr 1.15fr;gap:2.6rem;align-items:center;}
+
+  /* Pipeline diagram */
+  .pipeline{display:flex;align-items:stretch;gap:.6rem;margin-top:1rem;}
+  .pipe-step{flex:1;background:var(--surface);border:1px solid var(--border);
+    border-radius:12px;padding:1rem 1.1rem;position:relative;}
+  .pipe-step .n{color:var(--accent2);font-weight:800;font-size:1.5rem;}
+  .pipe-step .t{font-weight:700;margin:.3rem 0;font-size:1.05rem;}
+  .pipe-step .d{color:var(--muted);font-size:.92rem;line-height:1.4;}
+  .pipe-arrow{align-self:center;color:var(--accent-soft);font-size:1.6rem;
+    opacity:.7;}
+  .pipe-step.highlight{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset;}
+
+  .lifecycle{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1rem;}
+  .life-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;
+    padding:1.2rem;text-align:center;}
+  .life-card .icon{width:44px;height:44px;border-radius:50%;background:var(--surface2);
+    border:1px solid var(--border);display:flex;align-items:center;justify-content:center;
+    margin:0 auto .6rem;color:var(--accent2);font-weight:800;font-size:1.1rem;}
+  .life-card .t{font-weight:700;margin-bottom:.4rem;}
+  .life-card .d{color:var(--muted);font-size:.9rem;line-height:1.4;}
+
+  .footer{position:absolute;bottom:0;left:0;right:0;display:flex;
+    justify-content:space-between;align-items:center;padding:1rem 6.5vw;
+    color:var(--muted);font-size:.85rem;border-top:1px solid var(--border);
+    background:linear-gradient(0deg, rgba(10,15,30,.9), transparent);}
+  .footer .badge{display:flex;align-items:center;gap:.6em;}
+  .footer .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);}
+  .progress-track{position:absolute;top:0;left:0;right:0;height:4px;background:var(--border);}
+  .progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));
+    transition:width .3s ease;}
+
+  .nav-btn{position:fixed;top:50%;transform:translateY(-50%);width:44px;height:44px;
+    border-radius:50%;background:var(--surface);border:1px solid var(--border);
+    color:var(--muted);display:flex;align-items:center;justify-content:center;
+    font-size:1.3rem;cursor:pointer;opacity:.55;transition:opacity .2s,color .2s;
+    user-select:none;}
+  .nav-btn:hover{opacity:1;color:var(--accent-soft);}
+  #prevBtn{left:1.2rem;} #nextBtn{right:1.2rem;}
+
+  .center{justify-content:center;text-align:center;align-items:center;}
+  .center .slide-body{align-items:center;}
+  .badge-num{display:inline-flex;align-items:center;justify-content:center;
+    width:2.4em;height:2.4em;border-radius:50%;background:var(--surface);
+    border:1px solid var(--border);color:var(--accent-soft);font-weight:800;
+    font-size:1.1rem;margin-bottom:1rem;}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+  <section class="slide active center">
+    <div class="slide-body">
+      <div class="badge-num">4.2</div>
+      <h1>MasterClass</h1>
+      <h2 style="color:var(--accent-soft);font-weight:600;margin-top:.2em;">The Data and Intelligence Landscape</h2>
+      <p class="muted">Module 2 · SQL for Data Analysis &nbsp;·&nbsp; 90 minutes &nbsp;·&nbsp; Discussion-driven, no coding</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="breadcrumb"><span>Module 2</span><span class="sep">›</span><span class="current">Learning Objectives</span></div>
+    <div class="slide-body">
+      <div class="kicker">Today's Learning Objectives</div>
+      <h2>By the end of this session you will be able to</h2>
+      <ul>
+        <li>Describe the information lifecycle: how data is generated, stored, processed, and consumed</li>
+        <li>Distinguish structured, semi-structured, and unstructured data and where each is used</li>
+        <li>Map the modern AI and analytics ecosystem and where a data analyst sits within it</li>
+        <li>Explain, at a high level, how machine learning emerged and why it matters for analytics</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="breadcrumb"><span>Module 2</span><span class="sep">›</span><span class="current">Core Concept</span></div>
+    <div class="slide-body">
+      <h2>The Information Lifecycle</h2>
+      <div class="def-card">
+        <div class="def-label">Definition</div>
+        <p>The stages data passes through — <b>generated, stored, processed, consumed</b> — from creation to the moment it drives a decision.</p>
+      </div>
+      <div class="lifecycle">
+        <div class="life-card"><div class="icon">1</div><div class="t">Generated</div><div class="d">A click, a sensor reading, a transaction</div></div>
+        <div class="life-card"><div class="icon">2</div><div class="t">Stored</div><div class="d">A database, data lake, or file system</div></div>
+        <div class="life-card"><div class="icon">3</div><div class="t">Processed</div><div class="d">Cleaned, combined, summarized</div></div>
+        <div class="life-card"><div class="icon">4</div><div class="t">Consumed</div><div class="d">A dashboard, report, or automated decision</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="breadcrumb"><span>Module 2</span><span class="sep">›</span><span class="current">Class Exercise</span></div>
+    <div class="slide-body">
+      <h2>Trace an Order Through the Lifecycle</h2>
+      <p>In pairs, map a food-delivery order through all four stages — one sentence each.</p>
+      <ul>
+        <li><b>Generated:</b> you tap "place order" in the app</li>
+        <li><b>Stored:</b> the order lands in the restaurant's order database</li>
+        <li><b>Processed:</b> it's matched to a rider, ETA calculated, receipt generated</li>
+        <li><b>Consumed:</b> you see live tracking; the business sees it in a sales dashboard</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="breadcrumb"><span>Module 2</span><span class="sep">›</span><span class="current">Core Concept</span></div>
+    <div class="slide-body">
+      <h2>Structured, Semi-Structured, Unstructured</h2>
+      <table>
+        <tr><th>Type</th><th>What it looks like</th><th>Example</th></tr>
+        <tr><td>Structured</td><td>Fixed rows/columns, known schema</td><td>A SQL table like <code>orders</code></td></tr>
+        <tr><td>Semi-structured</td><td>Some organization, flexible shape</td><td>JSON from an app log or API</td></tr>
+        <tr><td>Unstructured</td><td>No predefined structure</td><td>Photos, audio, free-text reviews</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="breadcrumb"><span>Module 2</span><span class="sep">›</span><span class="current">Example</span></div>
+    <div class="slide-body">
+      <h2>Semi-Structured Data in the Wild</h2>
+      <div class="code-wrap"><span class="code-tag">JSON</span><pre><code>{
+  "order_id": 21,
+  "customer": {"name": "Rohan Gupta", "city": "Chennai"},
+  "items": [
+    {"product": "Wireless Mouse", "qty": 2}
+  ]
+}</code></pre></div>
+      <p class="muted">Clear structure, but flexible shape — one order might have one item, another three. You can't drop this straight into a SQL table without reshaping it first.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="breadcrumb"><span>Module 2</span><span class="sep">›</span><span class="current">The Big Picture</span></div>
+    <div class="slide-body">
+      <h2>The Modern AI &amp; Analytics Ecosystem</h2>
+      <div class="pipeline">
+        <div class="pipe-step"><div class="n">01</div><div class="t">Data Engineering</div><div class="d">Pipelines, storage, warehouses</div></div>
+        <div class="pipe-arrow">→</div>
+        <div class="pipe-step highlight"><div class="n">02</div><div class="t">Data Analysis</div><div class="d">SQL, dashboards, trend-spotting — you are here</div></div>
+        <div class="pipe-arrow">→</div>
+        <div class="pipe-step"><div class="n">03</div><div class="t">Data Science / ML</div><div class="d">Models, predictions, automation</div></div>
+        <div class="pipe-arrow">→</div>
+        <div class="pipe-step"><div class="n">04</div><div class="t">Decision / Product</div><div class="d">A manager acts, an app personalizes</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="breadcrumb"><span>Module 2</span><span class="sep">›</span><span class="current">Course Roadmap</span></div>
+    <div class="slide-body">
+      <h2>Where This Course Is Headed</h2>
+      <ul>
+        <li><b>Modules 1–2</b> (done / now) — Python + SQL: get and shape data</li>
+        <li><b>Modules 3–4</b> — NumPy, Pandas, visualization: analyze at scale</li>
+        <li><b>Modules 5–7</b> — statistics, ML workflow, supervised &amp; unsupervised learning</li>
+        <li><b>Module 8</b> — generative AI: the newest layer of this same ecosystem</li>
+      </ul>
+      <p class="muted">Nothing in Module 8 works without everything before it.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="breadcrumb"><span>Module 2</span><span class="sep">›</span><span class="current">Core Concept</span></div>
+    <div class="slide-body">
+      <h2>Why Machine Learning Emerged</h2>
+      <div class="def-card">
+        <div class="def-label">Definition</div>
+        <p>A shift from writing explicit rules by hand to giving a computer many labeled examples and letting it learn the pattern itself.</p>
+      </div>
+      <p class="muted">Rule-based code breaks down for problems too complex to enumerate — recognizing a cat in a photo, predicting churn. ML learns the pattern statistically from examples instead.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="breadcrumb"><span>Module 2</span><span class="sep">›</span><span class="current">Key Takeaway</span></div>
+    <div class="slide-body">
+      <h2>Why This Matters for You</h2>
+      <p>Every model built later in this course is only as good as the data that trained it.</p>
+      <p class="muted">Finding, cleaning, and understanding that data is exactly the analyst work you're building toward right now — it's not a side note, it's the biggest reason ML projects succeed or fail.</p>
+    </div>
+  </section>
+
+  <section class="slide center">
+    <div class="slide-body">
+      <div class="kicker">Discussion</div>
+      <h1 style="font-size:2.3rem;max-width:34em;">Where does the biggest risk of a bad decision creep in?</h1>
+      <p class="muted" style="max-width:32em;">Bad data generation, bad storage, bad processing, or a bad model? Defend your pick.</p>
+    </div>
+  </section>
+
+  <div class="footer">
+    <div class="badge"><span class="dot"></span> Module 2 · Session 4.2 — MasterClass: Data &amp; Intelligence Landscape</div>
+    <span id="counter">1 / 11</span>
+  </div>
+</div>
+<div class="nav-btn" id="prevBtn">‹</div>
+<div class="nav-btn" id="nextBtn">›</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const counter = document.getElementById('counter');
+  const progressFill = document.getElementById('progressFill');
+  let i = 0;
+  function show(n){
+    slides[i].classList.remove('active');
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides[i].classList.add('active');
+    counter.textContent = (i+1) + ' / ' + slides.length;
+    progressFill.style.width = ((i+1)/slides.length*100) + '%';
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') show(i+1);
+    else if (e.key === 'ArrowLeft') show(i-1);
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(slides.length-1);
+    else if (e.key.toLowerCase() === 'f') document.documentElement.requestFullscreen?.();
+  });
+  document.getElementById('prevBtn').addEventListener('click', (e) => { e.stopPropagation(); show(i-1); });
+  document.getElementById('nextBtn').addEventListener('click', (e) => { e.stopPropagation(); show(i+1); });
+  document.getElementById('deck').addEventListener('click', (e) => {
+    if (e.target.closest('.nav-btn')) return;
+    const rect = document.getElementById('deck').getBoundingClientRect();
+    if (e.clientX - rect.left > rect.width / 2) show(i+1); else show(i-1);
+  });
+  show(0);
+</script>
+</body>
+</html>

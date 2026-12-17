@@ -1,0 +1,40 @@
+import {
+  Home,
+  Briefcase,
+  GraduationCap,
+  Star,
+  Heart,
+  ShoppingCart,
+  Plane,
+  Dumbbell,
+  BookOpen,
+  Wallet,
+  Music,
+  Code,
+  Palette,
+  Utensils,
+  Gift,
+  Folder,
+  type LucideIcon,
+} from 'lucide-react';
+
+export const PROJECT_ICONS: Record<string, LucideIcon> = {
+  Home,
+  Briefcase,
+  GraduationCap,
+  Star,
+  Heart,
+  ShoppingCart,
+  Plane,
+  Dumbbell,
+  BookOpen,
+  Wallet,
+  Music,
+  Code,
+  Palette,
+  Utensils,
+  Gift,
+  Folder,
+};
+
+export const PROJECT_ICON_NAMES = Object.keys(PROJECT_ICONS);

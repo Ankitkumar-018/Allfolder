@@ -1,0 +1,407 @@
+Group Type *
+Programming & Tooling
+
+Topic *
+Command Line & Environments
+
+Learning Objectives *
+Write and run code in a notebook cell, separating code cells from markdown cells (CLI-037)
+Apply restart-and-run-all to verify a notebook runs top to bottom (CLI-032)
+
+---
+
+Group Type *
+Programming & Tooling
+
+Topic *
+Python Fundamentals
+
+Learning Objectives *
+Classify a value as int, float, str or bool (PY-002)
+Convert a value between string, integer and float types (PY-003)
+Compute a result using arithmetic operators, including integer division and modulo (PY-005)
+Diagnose a TypeError caused by operating on mismatched types (PY-004)
+Implement branching logic for a stated business rule using if/elif/else (PY-011)
+Predict which branch of a conditional executes for a given input (PY-012)
+Construct a boolean expression using comparison and logical operators (PY-007)
+Write a for loop that iterates over a sequence (PY-013)
+Write a while loop that terminates on a stated condition (PY-014)
+Apply break and continue to exit or skip iterations in a loop (PY-016)
+Refactor a repeated block of code into a reusable function (PY-029)
+Write a function that takes arguments and returns a computed value (PY-019)
+Call a function using positional and keyword arguments (PY-020)
+Write a function with default parameter values (PY-021)
+Write a docstring stating a function's purpose, parameters and return value (PY-030)
+Apply string methods to normalise casing and whitespace in a text value (PY-009)
+Format a string using f-strings with embedded expressions (PY-008)
+Extract a substring using indexing and slicing (PY-010)
+Debug a script that runs without error but produces the wrong output (PY-027)
+
+---
+
+Group Type *
+Programming & Tooling
+
+Topic *
+Python Data Structures
+
+Learning Objectives *
+Select a container type for a stated requirement, justifying by lookup, ordering and uniqueness needs (PYDS-033)
+Write a list and access its elements using positive and negative indexing (PYDS-002)
+Retrieve a value from a two-dimensional list using row and column indices (PYDS-016)
+Build a dictionary of key-value pairs, retrieving a value by its key (PYDS-021)
+Write a tuple and unpack it into named variables (PYDS-019)
+Build a set to remove duplicate values from a list (PYDS-031)
+Write a list comprehension with a condition that filters the source sequence (PYDS-035)
+Write a loop over dictionary items that processes each key and value (PYDS-025)
+
+---
+
+Group Type *
+Programming & Tooling
+
+Topic *
+File I/O & Serialisation
+
+Learning Objectives *
+Parse a CSV file into rows using the csv module's reader (PYFILE-012)
+Parse a JSON file from disk into Python dictionaries and lists (PYFILE-016)
+
+---
+
+Group Type *
+Data Handling
+
+Topic *
+Databases & Data Modelling
+
+Learning Objectives *
+Describe how a relational database stores data as tables, rows and a defined schema (DBMS-001)
+Explain what a foreign key enforces between two tables (DBMS-007)
+Explain how an index changes the cost of finding a row (DBMS-019)
+Build an index on a column used in a filter or join (DBMS-020)
+Profile a query's runtime before and after an index is added (DBMS-026)
+Diagnose a slow query and name the change that would speed it up (DBMS-024)
+
+---
+
+Group Type *
+Data Handling
+
+Topic *
+SQL Fundamentals
+
+Learning Objectives *
+Write a SELECT query returning named columns from a single table (SQL-001)
+Retrieve the unique values of a column using DISTINCT (SQL-002)
+Filter rows using comparison operators in a WHERE clause (SQL-005)
+Filter rows using IN, BETWEEN and LIKE pattern matching (SQL-006)
+Filter rows on missing values using IS NULL and IS NOT NULL (SQL-007)
+Construct a multi-condition WHERE clause using AND, OR, NOT and parentheses (SQL-008)
+Format query output using column and table aliases (SQL-003)
+Write a query that sorts results on multiple columns with mixed ASC and DESC (SQL-010)
+Retrieve a fixed number of rows using LIMIT and OFFSET (SQL-004)
+Extract year, month and day parts from a date column (SQL-014)
+Aggregate a column using COUNT, SUM, AVG, MIN and MAX (SQL-016)
+Select an aggregate function for a stated business question, justifying by the quantity the question asks for (SQL-042)
+Apply string functions to clean and combine text columns (SQL-013)
+Compute the interval between two date columns (SQL-015)
+Write conditional logic into a query using a CASE expression (SQL-012)
+Aggregate rows per category using GROUP BY (SQL-018)
+Filter aggregated groups using HAVING (SQL-019)
+Compare WHERE and HAVING by the stage of the query each filters (SQL-020)
+Join two tables on a matching key using INNER JOIN (SQL-023)
+Retrieve rows present in one table but absent from another using LEFT JOIN (SQL-025)
+Predict the row count of a join when the key repeats on one side (SQL-026)
+Compare INNER, LEFT, RIGHT and FULL OUTER joins by which unmatched rows survive (SQL-024)
+Join a table to itself to relate rows within one table (SQL-028)
+Explain what a CROSS JOIN produces and when it is intended (SQL-030)
+Diagnose an inflated SUM caused by join fan-out (SQL-027)
+Debug a LEFT JOIN silently reduced to an inner join by a WHERE filter (SQL-032)
+
+---
+
+Group Type *
+Maths & Statistics
+
+Topic *
+Descriptive Statistics & Probability
+
+Learning Objectives *
+Classify a variable by measurement scale as nominal, ordinal, interval or ratio (STAT-001)
+Classify a column as nominal, ordinal or numeric (STAT-047)
+Classify a stated probability claim as classical, empirical or subjective (STAT-046)
+Compute the probability of an event and of its complement (STAT-019)
+Compute the mean, median and mode of a numeric dataset (STAT-002)
+Compute the range, variance and standard deviation of a dataset (STAT-004)
+Select between the mean and the median as the centre measure, justifying by skew and outliers (STAT-003)
+Describe the shape of a distribution as symmetric, right-skewed or left-skewed (STAT-009)
+Compare a probability density function with a cumulative distribution function (STAT-031)
+Classify a stated scenario as binomial, Poisson or normal (STAT-032)
+Explain why a correlation between two variables does not establish causation (STAT-013)
+Classify a stated association as causal, confounded, reverse-causal or coincidental (STAT-048)
+
+---
+
+Group Type *
+Analysis & Visualisation
+
+Topic *
+Data Visualisation
+
+Learning Objectives *
+Select a chart type for a stated question, justifying by the comparison asked for and each variable's measurement type (VIZ-023)
+Build a chart directly from a DataFrame using its plotting method (VIZ-029)
+Build a histogram of a continuous variable, choosing a bin width (VIZ-004)
+Build a boxplot comparing the spread of a variable across groups (VIZ-005)
+Build a heatmap of a matrix of values (VIZ-008)
+Format a chart with a title, axis labels, units and a legend (VIZ-013)
+Configure a chart's figure size and export resolution for a stated output medium (VIZ-018)
+
+---
+
+Group Type *
+Data Handling
+
+Topic *
+Advanced SQL — Windows, CTEs, Subqueries
+
+Learning Objectives *
+Filter rows using a subquery in the WHERE clause (SQLA-002)
+Compare correlated and uncorrelated subqueries by how often the inner query runs (SQLA-003)
+Refactor a deeply nested subquery into named CTEs (SQLA-010)
+Apply ROW_NUMBER, RANK and DENSE_RANK to rank rows within a partition (SQLA-017)
+Compute a running total using a window ordered by date (SQLA-021)
+Compute a moving average using a ROWS BETWEEN frame (SQLA-022)
+Retrieve the top N rows per group using a ranked subquery (SQLA-019)
+Write a query chaining multiple CTEs into a readable pipeline (SQLA-009)
+Validate a query result against a known control total before reporting it (SQLA-034)
+
+---
+
+Group Type *
+Analysis & Visualisation
+
+Topic *
+Spreadsheets & Excel
+
+Learning Objectives *
+Apply absolute and relative references so a formula copies correctly across a range (SHEET-002)
+Compute summary values for a column using SUM, AVERAGE, COUNT, MIN and MAX (SHEET-004)
+Write a nested IF formula that assigns a category from a numeric value (SHEET-006)
+Filter and sort a table on multiple criteria without breaking row alignment (SHEET-018)
+Apply conditional formatting that highlights rows meeting a stated rule (SHEET-019)
+Write a VLOOKUP that returns a value from another table on an exact match (SHEET-011)
+Write an INDEX and MATCH combination that returns a value left of the lookup key (SHEET-013)
+Write an XLOOKUP that returns a value with an explicit not-found result (SHEET-014)
+Write a formula wrapped in IFERROR or IFNA that returns a readable fallback (SHEET-008)
+Build a pivot table that aggregates a measure by one or more categories (SHEET-027)
+Configure a pivot value field to show a percentage of total or a different summary function (SHEET-028)
+Aggregate pivot rows into date periods or numeric bins using grouping (SHEET-029)
+Configure a slicer so a pivot table filters interactively (SHEET-030)
+Build a KPI dashboard sheet driven by pivots and lookup formulas (SHEET-033)
+Build a pivot chart linked to a pivot table so it updates with the pivot (SHEET-031)
+Explain why a pivot table does not reflect newly added source rows until it is refreshed (SHEET-032)
+Configure a data-validation dropdown that constrains what can be entered in a column (SHEET-021)
+Configure a named range or table reference and use it in a formula (SHEET-020)
+
+---
+
+Group Type *
+Maths & Statistics
+
+Topic *
+Maths for ML — Linear Algebra & Calculus
+
+Learning Objectives *
+Visualize a coordinate pair as a point on an x-y grid (MATHML-062)
+Identify the x and y coordinates of a point plotted on a grid (MATHML-063)
+Describe the slope of a line as the rise over the run between two points (MATHML-064)
+Interpret the slope of a line on a chart as the change in y for each one-unit change in x (MATHML-065)
+
+---
+
+Group Type *
+Maths & Statistics
+
+Topic *
+Inferential Statistics & Hypothesis Testing
+
+Learning Objectives *
+Compare a population parameter with a sample statistic (INFER-001)
+Compute a confidence interval for a population mean (INFER-011)
+Interpret a p-value as a probability computed under the null hypothesis (INFER-022)
+Apply a two-proportion z-test to compare conversion rates (INFER-029)
+
+---
+
+Group Type *
+Analysis & Visualisation
+
+Topic *
+Exploratory Data Analysis
+
+Learning Objectives *
+Interpret a histogram to describe a variable's distribution shape and modality (EDA-008)
+
+---
+
+Group Type *
+Analysis & Visualisation
+
+Topic *
+BI Tools — Tableau / Power BI
+
+Learning Objectives *
+Build a view by assigning fields to rows, columns and marks in a BI tool (BI-007)
+Format numbers, titles and tooltips in a view so the values read correctly without explanation (BI-025)
+Build a dashboard combining multiple views on a single canvas at a fixed size (BI-026)
+Configure a filter on a view and set whether it applies to one worksheet or all (BI-019)
+Configure a parameter that lets a viewer switch a displayed metric or threshold (BI-022)
+Deploy a dashboard to the BI service and set who can view it (BI-031)
+Configure a dashboard action so selecting a mark filters the other views (BI-027)
+
+---
+
+Group Type *
+Analysis & Visualisation
+
+Topic *
+Data Storytelling & Reporting
+
+Learning Objectives *
+Classify a stakeholder audience by the decision they own and the detail they need (STORY-007)
+Construct a narrative layer for a dashboard with headline, context and recommended action (STORY-011)
+Design the sequence of a data story so each finding sets up the next (STORY-010)
+Construct an analytical memo using a context, insight and recommendation structure (STORY-005)
+Build a sequenced set of views that walks a reader from question to recommendation (STORY-012)
+Validate every claim in a written analysis against the underlying figures (STORY-015)
+Write an executive summary that states the conclusion in its first sentence (STORY-018)
+
+---
+
+Group Type *
+Cross-cutting
+
+Topic *
+Problem Framing & Business Metrics
+
+Learning Objectives *
+Construct a stakeholder map placing each role by interest and influence (BIZ-007)
+Compare a stakeholder's proposed solution with the underlying need behind it (BIZ-006)
+Write the questions for a requirements interview with a named stakeholder (BIZ-009)
+Write a metric definition stating numerator, denominator, population and time window (BIZ-012)
+Write requirements documentation that a team can retrieve months after the interview (BIZ-067)
+
+---
+
+Group Type *
+Data Handling
+
+Topic *
+NumPy
+
+Learning Objectives *
+Compare a NumPy array with a Python list on element typing, memory and elementwise arithmetic (NP-004)
+Apply elementwise arithmetic between two arrays of the same shape (NP-008)
+Apply broadcasting to combine arrays of different but compatible shapes (NP-019)
+Aggregate a two-dimensional array along a chosen axis (NP-021)
+Refactor a loop over a Python list into a vectorised array expression (NP-007)
+Extract elements from a one-dimensional array using indexing, slicing and a step (NP-010)
+Reshape an array to a stated shape, using -1 for an inferred dimension (NP-016)
+Construct a larger array by stacking arrays along a chosen axis (NP-022)
+
+---
+
+Group Type *
+Data Handling
+
+Topic *
+Pandas
+
+Learning Objectives *
+Retrieve rows and columns by label using .loc (PD-011)
+Retrieve rows and columns by position using .iloc (PD-012)
+Apply a multi-column sort with mixed ascending and descending directions (PD-015)
+Identify a DataFrame's row count, column names and column dtypes (PD-005)
+Retrieve the first and last rows of a DataFrame to inspect its contents (PD-043)
+Aggregate several columns with different functions using groupby.agg (PD-029)
+Join two DataFrames on a shared key using merge (PD-036)
+Compare inner, left, right and outer joins by which rows survive each (PD-037)
+Construct a single DataFrame by concatenating frames with the same columns (PD-040)
+Reshape a long table into a two-dimensional summary using pivot_table (PD-033)
+Convert a column to a numeric, datetime-free categorical or string dtype (PD-023)
+
+---
+
+Group Type *
+Data Handling
+
+Topic *
+Data Cleaning & Wrangling
+
+Learning Objectives *
+Select between dropping and imputing missing values, justifying by missingness share and mechanism (ETL-013)
+Remove exact duplicate rows from a dataset (ETL-017)
+Classify an extreme value as a data-entry error or a genuine observation (ETL-021)
+Clean a categorical column by collapsing casing, whitespace and spelling variants into single labels (ETL-031)
+
+---
+
+Group Type *
+Machine Learning
+
+Topic *
+Time Series
+
+Learning Objectives *
+Describe a time series as trend, seasonality, cycle and noise components (TS-001)
+Compute a rolling mean to smooth a noisy series (TS-005)
+
+---
+
+Group Type *
+Generative & Applied AI
+
+Topic *
+Prompt Engineering
+
+Learning Objectives *
+Compare zero-shot and few-shot prompting by the task types each suits (PROMPT-003)
+Write a chain-of-thought prompt that requests reasoning before the final answer (PROMPT-009)
+Write a zero-shot prompt that states the task, the input and the expected output (PROMPT-002)
+Write a prompt that generates a SQL query from a schema and a business question (PROMPT-025)
+Write a prompt that produces a spreadsheet formula for a stated calculation (PROMPT-026)
+Validate an AI-generated SQL query against the schema and the question asked (PROMPT-027)
+Write a prompt that returns a stated summary from a CSV attached in a chat tool (PROMPT-028)
+Format a prompt so the response returns as JSON with no surrounding prose (PROMPT-014)
+Debug a prompt that produced a wrong answer by changing one instruction at a time (PROMPT-020)
+Build a reusable prompt template with named placeholders for the variable inputs (PROMPT-017)
+Build a prompt library entry recording the prompt, model, parameters and known failures (PROMPT-018)
+Write a prompt that returns a cleaning plan for a described messy dataset (PROMPT-031)
+Validate AI-generated Python code against the stated requirement before running it (PROMPT-030)
+Configure a persistent AI assistant with instructions and examples for a recurring analyst task (PROMPT-040)
+
+---
+
+Group Type *
+Generative & Applied AI
+
+Topic *
+LLM Foundations — Tokens, Context, Sampling
+
+Learning Objectives *
+Explain why a model can produce fluent text that is factually wrong (LLM-029)
+
+---
+
+Group Type *
+Cross-cutting
+
+Topic *
+Capstone & Project Practice
+
+Learning Objectives *
+Build an end-to-end version of the project before adding any feature (CAP-008)
+
+---

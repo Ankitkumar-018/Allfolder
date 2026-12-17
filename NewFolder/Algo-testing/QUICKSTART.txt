@@ -1,0 +1,216 @@
+================================================================================
+         NIFTY 50 ALGORITHMIC TRADING SYSTEM - QUICK START
+================================================================================
+
+INSTALLATION (first time only):
+-------------------------------
+1. cd /Users/inno/Desktop/Algo-testing
+2. pip install -r requirements.txt
+3. Done!
+
+RUN BACKTEST:
+-------------
+$ python scripts/run_backtest.py
+
+Options:
+  --strategy both          (swing + long-term, default)
+  --strategy swing         (only swing trading)
+  --strategy longterm      (only delivery)
+  --start 2018-01-01       (custom start date)
+  --end 2025-12-31         (custom end date)
+  --capital 250000         (custom starting capital in rupees)
+
+Example:
+$ python scripts/run_backtest.py --strategy both --start 2020-01-01 --end 2025-04-30
+
+GENERATE DAILY SIGNALS:
+----------------------
+$ python scripts/generate_signals.py
+
+Output:
+  - output/swing_signals_YYYYMMDD.csv (BUY opportunities today)
+  - output/longterm_rankings_YYYYMMDD.csv (holdings ranked by score)
+
+VALIDATE SYSTEM:
+----------------
+$ python scripts/test_system.py
+
+Runs synthetic tests (no internet required)
+
+VIEW BACKTEST REPORT:
+--------------------
+Open in browser: output/backtest_report.html
+
+Shows:
+  - Performance metrics (CAGR, Sharpe, Drawdown)
+  - Equity curve vs Nifty 50
+  - Trade log
+  - Monthly returns heatmap
+
+MODIFY CONFIG:
+---------------
+Edit: config.py
+
+Key settings:
+  INITIAL_CAPITAL = 100000     # Your starting capital
+  RISK_PER_TRADE = 0.02        # 2% per trade
+  MAX_POSITIONS_SHORT = 5      # Max swing positions
+  MAX_POSITIONS_LONG = 8       # Max delivery positions
+  TRANSACTION_COST_PCT = 0.0015 # 0.15% round-trip
+
+SWING STRATEGY:
+---------------
+BUY when ALL true:
+  1. 20 EMA > 50 EMA
+  2. RSI(14) = 50-70
+  3. Close > 200 SMA
+  4. Volume > 1.2x average
+
+Stop Loss: Entry - 2×ATR(14)
+Target: Entry + 3×ATR(14)
+Exit: After 30 days or hit stop/target
+
+LONG-TERM STRATEGY:
+--------------------
+Buy top 8 stocks by score:
+  60% weight: 12-month momentum
+  20% weight: Low volatility
+  20% weight: 6-month relative strength
+
+Rebalance: Monthly
+Exit: If drops from top 12 or below 200 SMA
+Risk-off: Hold cash if Nifty < 200 DMA
+
+PLACE TRADES MANUALLY:
+-----------------------
+1. Run: python scripts/generate_signals.py
+2. Open: output/swing_signals_*.csv
+3. In your broker (Zerodha, Angel, etc):
+   - Select BUY
+   - Quantity: from CSV
+   - Price: Entry price
+   - Stop Loss: from CSV
+   - Place order
+
+Example from CSV:
+  RELIANCE.NS | Entry: 2850 | Stop: 2750 | Target: 2980 | Size: 34 shares
+
+PROJECT STRUCTURE:
+-------------------
+Algo-testing/
+├── config.py              # Settings
+├── requirements.txt       # Dependencies
+├── README.md              # Full guide
+├── SETUP_GUIDE.md         # Installation
+├── QUICKSTART.txt         # This file
+│
+├── src/
+│   ├── data_loader.py     # yfinance
+│   ├── indicators.py      # Technical indicators
+│   ├── risk_manager.py    # Position sizing
+│   ├── backtester.py      # Core engine
+│   ├── signal_generator.py # Daily signals
+│   ├── reporter.py        # HTML reports
+│   └── strategies/
+│       ├── swing_strategy.py
+│       └── longterm_strategy.py
+│
+├── scripts/
+│   ├── run_backtest.py    # Main
+│   ├── generate_signals.py # Daily signals
+│   └── test_system.py     # Validation
+│
+├── tests/
+│   └── test_strategies.py
+│
+└── output/               # Reports & signals
+
+DATA CACHING:
+--------------
+First run: Downloads 50 stocks (4 years) - 30-60 seconds
+Cached runs: < 5 seconds (uses CSV in data/ folder)
+Offline mode: Generates synthetic data
+
+PERFORMANCE METRICS EXPLAINED:
+------------------------------
+CAGR              = Annual return (compound)      | Target: >15%
+Sharpe Ratio      = Risk-adjusted return         | Target: >1.0
+Sortino Ratio     = Downside risk adjusted       | Target: >1.5
+Max Drawdown      = Worst loss from peak         | Target: <-20%
+Win Rate          = % profitable trades          | Target: >50%
+Profit Factor     = Avg win / Avg loss ratio     | Target: >1.5
+
+TROUBLESHOOTING:
+----------------
+"ModuleNotFoundError: No module named 'yfinance'"
+  → Run: pip install yfinance
+
+"No data available"
+  → System auto-generates synthetic data for testing
+  → OR check internet connection
+
+"Backtest too slow"
+  → Use shorter date range: --start 2023-01-01
+
+"Permission denied"
+  → Run: chmod +x scripts/*.py
+
+"Too many positions open"
+  → Increase MAX_POSITIONS_SHORT or MAX_POSITIONS_LONG in config.py
+
+NEXT STEPS:
+-----------
+Beginner:
+  1. Run test: python scripts/test_system.py
+  2. Run backtest: python scripts/run_backtest.py
+  3. View report: output/backtest_report.html
+  4. Generate signals: python scripts/generate_signals.py
+
+Intermediate:
+  1. Modify config.py for your capital
+  2. Backtest with custom dates
+  3. Manually trade signals daily
+  4. Track your performance
+
+Advanced:
+  1. Review indicator code (src/indicators.py)
+  2. Understand backtester logic (src/backtester.py)
+  3. Create new strategies (src/strategies/)
+  4. Optimize parameters
+  5. Integrate with broker API
+
+MORE INFO:
+----------
+Full Guide:        README.md
+Setup Steps:       SETUP_GUIDE.md
+System Details:    DELIVERY_MANIFEST.md
+File Locations:    /Users/inno/Desktop/Algo-testing/
+
+CAPITAL REQUIREMENTS:
+---------------------
+Minimum (Conservative): ₹50,000
+Recommended (Beginner):  ₹100,000 - ₹200,000
+Comfortable (Regular):   ₹500,000+
+
+Note: Capital affects position sizes (fixed-fractional risk)
+
+IMPORTANT REMINDERS:
+--------------------
+✓ This is for LEARNING and SIGNAL GENERATION only
+✓ Always use STOP LOSS (system provides it)
+✓ Never risk more than 2% per trade
+✓ Backtest results ≠ Future performance guarantee
+✓ Start with small capital while learning
+✓ Emotions kill traders - follow the system
+
+DISCLAIMER:
+-----------
+Past performance does not guarantee future results.
+This system is for educational purposes.
+Trade at your own risk.
+Do your own research.
+
+================================================================================
+                              HAPPY TRADING!
+                              शुभकामनाएँ!
+================================================================================

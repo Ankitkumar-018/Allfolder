@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Session 7.1 — Common Table Expressions</title>
+<style>
+  :root{
+    --bg:#0a0f1e; --bg2:#0d1424; --surface:#121a2e; --surface2:#161f36;
+    --border:#22304a; --text:#eef2fa; --muted:#93a1bd;
+    --accent:#6366f1; --accent-soft:#818cf8; --accent2:#22d3ee;
+    --good:#34d399; --warn:#fbbf24; --kw:#7dd3fc;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;height:100%;background:
+      radial-gradient(circle at 10% 8%, #17213b 0%, transparent 45%),
+      radial-gradient(circle at 92% 88%, #131c34 0%, transparent 40%),
+      var(--bg);
+    color:var(--text);font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    overflow:hidden;}
+  .deck{position:relative;width:100vw;height:100vh;}
+  .slide{position:absolute;inset:0;display:none;flex-direction:column;padding:3.6vw 6.5vw 5.2vw;}
+  .slide.active{display:flex;}
+  .breadcrumb{display:flex;align-items:center;gap:.5em;color:var(--muted);
+    font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;margin-bottom:1.6rem;}
+  .breadcrumb .sep{opacity:.5;}
+  .breadcrumb .current{color:var(--accent-soft);}
+  .slide-body{flex:1;display:flex;flex-direction:column;justify-content:center;}
+  .kicker{display:inline-block;color:var(--accent2);text-transform:uppercase;
+    letter-spacing:.12em;font-size:.95rem;font-weight:700;margin-bottom:.6rem;}
+  h1{font-size:3rem;margin:.05em 0;line-height:1.08;font-weight:800;letter-spacing:-.01em;}
+  h2{font-size:1.95rem;margin:0 0 .6em;color:var(--text);font-weight:750;letter-spacing:-.01em;}
+  p,li{font-size:1.18rem;line-height:1.44;color:var(--text);}
+  .muted{color:var(--muted);font-size:1rem;}
+  ul{margin:0;padding-left:1.2em;}
+  li{margin-bottom:.5em;}
+  li::marker{color:var(--accent-soft);}
+  code{font-family:"SF Mono",Consolas,Menlo,monospace;background:var(--surface2);
+    padding:.1em .4em;border-radius:5px;font-size:.88em;color:var(--accent2);}
+  .def-card{background:linear-gradient(135deg,var(--surface),var(--surface2));
+    border:1px solid var(--border);border-left:4px solid var(--accent);
+    border-radius:12px;padding:.85rem 1.25rem;margin:.6rem 0;}
+  .def-label{color:var(--accent-soft);text-transform:uppercase;font-size:.76rem;
+    font-weight:800;letter-spacing:.1em;margin-bottom:.3rem;}
+  .def-card p{margin:0;font-size:1.06rem;}
+  .code-wrap{position:relative;background:var(--bg2);border:1px solid var(--border);
+    border-radius:14px;overflow:hidden;box-shadow:0 8px 30px -12px rgba(0,0,0,.6);}
+  .code-tag{position:absolute;top:.6rem;right:.8rem;font-size:.66rem;text-transform:uppercase;
+    letter-spacing:.08em;color:var(--muted);background:var(--surface2);border:1px solid var(--border);
+    border-radius:999px;padding:.16em .6em;font-weight:700;}
+  pre{margin:0;padding:.95rem 1.25rem;font-size:.92rem;overflow-x:auto;line-height:1.4;}
+  pre code{background:none;padding:0;color:var(--text);font-size:1em;}
+  .kw{color:var(--kw);font-weight:700;}
+  .step-badge{display:inline-flex;align-items:center;justify-content:center;
+    background:var(--surface2);color:var(--accent2);border:1px solid var(--border);
+    border-radius:999px;padding:.15em .8em;font-size:.85rem;font-weight:800;margin-bottom:.5rem;}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;align-items:start;}
+  .footer{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-between;
+    align-items:center;padding:1rem 6.5vw;color:var(--muted);font-size:.85rem;
+    border-top:1px solid var(--border);background:linear-gradient(0deg, rgba(10,15,30,.9), transparent);}
+  .footer .badge{display:flex;align-items:center;gap:.6em;}
+  .footer .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);}
+  .progress-track{position:absolute;top:0;left:0;right:0;height:4px;background:var(--border);}
+  .progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s ease;}
+  .nav-btn{position:fixed;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;
+    background:var(--surface);border:1px solid var(--border);color:var(--muted);display:flex;
+    align-items:center;justify-content:center;font-size:1.3rem;cursor:pointer;opacity:.55;
+    transition:opacity .2s,color .2s;user-select:none;}
+  .nav-btn:hover{opacity:1;color:var(--accent-soft);}
+  #prevBtn{left:1.2rem;} #nextBtn{right:1.2rem;}
+  .center{justify-content:center;text-align:center;align-items:center;}
+  .center .slide-body{align-items:center;}
+  .badge-num{display:inline-flex;align-items:center;justify-content:center;width:2.4em;height:2.4em;
+    border-radius:50%;background:var(--surface);border:1px solid var(--border);color:var(--accent-soft);
+    font-weight:800;font-size:1.1rem;margin-bottom:1rem;}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+  <section class="slide active center">
+    <div class="slide-body">
+      <div class="badge-num">7.1</div>
+      <h1>Common Table Expressions</h1>
+      <p class="muted" style="margin-top:.6rem;">Module 2 · SQL for Data Analysis &nbsp;·&nbsp; 120 minutes</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="breadcrumb"><span>Module 2</span><span class="sep">›</span><span class="current">Learning Objectives</span></div>
+    <div class="slide-body">
+      <div class="kicker">Today's Learning Objectives</div>
+      <h2>By the end of this session you will be able to</h2>
+      <ul>
+        <li>Use a CTE to structure a complex query into readable steps</li>
+        <li>Rewrite a nested subquery as a clearer CTE</li>
+        <li>Chain multiple CTEs in one query</li>
+        <li>Build a stepwise analytical query with CTEs</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="breadcrumb"><span>Module 2</span><span class="sep">›</span><span class="current">Core Concept</span></div>
+    <div class="slide-body">
+      <h2>What Is a CTE?</h2>
+      <div class="def-card">
+        <div class="def-label">Definition</div>
+        <p>A named, temporary result set defined with <code>WITH</code> — usable like a table for the rest of the query.</p>
+      </div>
+      <div class="code-wrap"><span class="code-tag">SQL</span><pre><code><span class="kw">WITH</span> high_value_products <span class="kw">AS</span> (
+    <span class="kw">SELECT</span> product_name, price
+    <span class="kw">FROM</span> products
+    <span class="kw">WHERE</span> price > 1000
+)
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> high_value_products
+<span class="kw">ORDER BY</span> price <span class="kw">DESC</span>;</code></pre></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="breadcrumb"><span>Module 2</span><span class="sep">›</span><span class="current">Rewriting</span></div>
+    <div class="slide-body">
+      <h2>Subquery vs. CTE — Same Answer</h2>
+      <div class="two-col">
+        <div>
+          <div class="def-card"><div class="def-label">Correlated Subquery</div></div>
+          <div class="code-wrap"><span class="code-tag">SQL</span><pre><code><span class="kw">SELECT</span> p.product_name, p.price
+<span class="kw">FROM</span> products p
+<span class="kw">WHERE</span> p.price > (
+  <span class="kw">SELECT AVG</span>(p2.price)
+  <span class="kw">FROM</span> products p2
+  <span class="kw">WHERE</span> p2.category = p.category
+);</code></pre></div>
+        </div>
+        <div>
+          <div class="def-card"><div class="def-label">As a CTE</div></div>
+          <div class="code-wrap"><span class="code-tag">SQL</span><pre><code><span class="kw">WITH</span> category_averages <span class="kw">AS</span> (
+  <span class="kw">SELECT</span> category, <span class="kw">AVG</span>(price) <span class="kw">AS</span> avg_price
+  <span class="kw">FROM</span> products <span class="kw">GROUP BY</span> category
+)
+<span class="kw">SELECT</span> p.product_name, p.price
+<span class="kw">FROM</span> products p
+<span class="kw">JOIN</span> category_averages ca <span class="kw">ON</span> p.category=ca.category
+<span class="kw">WHERE</span> p.price > ca.avg_price;</code></pre></div>
+        </div>
+      </div>
+      <p class="muted" style="margin-top:.6rem;">Same result — the CTE version reads top-to-bottom, like an explanation.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="breadcrumb"><span>Module 2</span><span class="sep">›</span><span class="current">Core Concept</span></div>
+    <div class="slide-body">
+      <h2>Chaining Multiple CTEs</h2>
+      <div class="code-wrap"><span class="code-tag">SQL</span><pre><code><span class="kw">WITH</span> customer_totals <span class="kw">AS</span> (
+    <span class="kw">SELECT</span> o.customer_id, <span class="kw">SUM</span>(oi.quantity * p.price) <span class="kw">AS</span> total_spent
+    <span class="kw">FROM</span> orders o <span class="kw">JOIN</span> order_items oi <span class="kw">ON</span> o.order_id=oi.order_id
+    <span class="kw">JOIN</span> products p <span class="kw">ON</span> oi.product_id=p.product_id
+    <span class="kw">GROUP BY</span> o.customer_id
+),
+spending_average <span class="kw">AS</span> (
+    <span class="kw">SELECT AVG</span>(total_spent) <span class="kw">AS</span> avg_spent <span class="kw">FROM</span> customer_totals
+)
+<span class="kw">SELECT</span> c.customer_name, ct.total_spent
+<span class="kw">FROM</span> customer_totals ct
+<span class="kw">JOIN</span> customers c <span class="kw">ON</span> ct.customer_id=c.customer_id
+<span class="kw">JOIN</span> spending_average sa
+<span class="kw">WHERE</span> ct.total_spent > sa.avg_spent;</code></pre></div>
+      <p class="muted">A later CTE can reference an earlier one — same <code>WITH</code> clause.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="breadcrumb"><span>Module 2</span><span class="sep">›</span><span class="current">Build Step by Step</span></div>
+    <div class="slide-body">
+      <span class="step-badge">STEP 1</span>
+      <h2>Revenue Per Category</h2>
+      <div class="code-wrap"><span class="code-tag">SQL</span><pre><code><span class="kw">WITH</span> category_revenue <span class="kw">AS</span> (
+    <span class="kw">SELECT</span> p.category, <span class="kw">SUM</span>(oi.quantity * p.price) <span class="kw">AS</span> revenue
+    <span class="kw">FROM</span> order_items oi
+    <span class="kw">JOIN</span> products p <span class="kw">ON</span> oi.product_id = p.product_id
+    <span class="kw">GROUP BY</span> p.category
+)
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> category_revenue;</code></pre></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="breadcrumb"><span>Module 2</span><span class="sep">›</span><span class="current">Build Step by Step</span></div>
+    <div class="slide-body">
+      <span class="step-badge">STEP 2</span>
+      <h2>Add Total Revenue as a Second CTE</h2>
+      <div class="code-wrap"><span class="code-tag">SQL</span><pre><code><span class="kw">WITH</span> category_revenue <span class="kw">AS</span> ( ... ),
+total_revenue <span class="kw">AS</span> (
+    <span class="kw">SELECT SUM</span>(revenue) <span class="kw">AS</span> total <span class="kw">FROM</span> category_revenue
+)
+<span class="kw">SELECT</span> cr.category, cr.revenue,
+       <span class="kw">ROUND</span>(100.0 * cr.revenue / tr.total, 1) <span class="kw">AS</span> pct_of_total
+<span class="kw">FROM</span> category_revenue cr
+<span class="kw">JOIN</span> total_revenue tr
+<span class="kw">ORDER BY</span> pct_of_total <span class="kw">DESC</span>;</code></pre></div>
+      <p class="muted">A CTE referencing another CTE — very common in real dashboard queries.</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="breadcrumb"><span>Module 2</span><span class="sep">›</span><span class="current">In-Class Practice</span></div>
+    <div class="slide-body">
+      <h2>Customers With More Than 2 Orders</h2>
+      <div class="code-wrap"><span class="code-tag">SQL</span><pre><code><span class="kw">WITH</span> order_counts <span class="kw">AS</span> (
+    <span class="kw">SELECT</span> customer_id, <span class="kw">COUNT</span>(*) <span class="kw">AS</span> order_count
+    <span class="kw">FROM</span> orders
+    <span class="kw">GROUP BY</span> customer_id
+)
+<span class="kw">SELECT</span> c.customer_name, oc.order_count
+<span class="kw">FROM</span> order_counts oc
+<span class="kw">JOIN</span> customers c <span class="kw">ON</span> oc.customer_id = c.customer_id
+<span class="kw">WHERE</span> oc.order_count > 2;</code></pre></div>
+    </div>
+  </section>
+
+  <section class="slide center">
+    <div class="slide-body">
+      <div class="kicker">Wrap-Up</div>
+      <h1 style="font-size:2.6rem;">Great work!</h1>
+      <p style="max-width:36em;">Next, the final piece: window functions — rankings and running totals without collapsing rows.</p>
+    </div>
+  </section>
+
+  <div class="footer">
+    <div class="badge"><span class="dot"></span> Module 2 · Session 7.1 — Common Table Expressions</div>
+    <span id="counter">1 / 9</span>
+  </div>
+</div>
+<div class="nav-btn" id="prevBtn">‹</div>
+<div class="nav-btn" id="nextBtn">›</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const counter = document.getElementById('counter');
+  const progressFill = document.getElementById('progressFill');
+  let i = 0;
+  function show(n){
+    slides[i].classList.remove('active');
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides[i].classList.add('active');
+    counter.textContent = (i+1) + ' / ' + slides.length;
+    progressFill.style.width = ((i+1)/slides.length*100) + '%';
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') show(i+1);
+    else if (e.key === 'ArrowLeft') show(i-1);
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(slides.length-1);
+    else if (e.key.toLowerCase() === 'f') document.documentElement.requestFullscreen?.();
+  });
+  document.getElementById('prevBtn').addEventListener('click', (e) => { e.stopPropagation(); show(i-1); });
+  document.getElementById('nextBtn').addEventListener('click', (e) => { e.stopPropagation(); show(i+1); });
+  document.getElementById('deck').addEventListener('click', (e) => {
+    if (e.target.closest('.nav-btn')) return;
+    const rect = document.getElementById('deck').getBoundingClientRect();
+    if (e.clientX - rect.left > rect.width / 2) show(i+1); else show(i-1);
+  });
+  show(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Character Mapping Sum - LeetCode Style</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 20px;
+      background-color: #f9f9f9;
+    }
+    h1 {
+      color: #333;
+    }
+    .container {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      max-width: 700px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 6px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background-color: #0074cc;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #005fa3;
+    }
+    #output {
+      margin-top: 20px;
+      font-size: 1.2em;
+      color: #2b9348;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Character Mapping Sum</h1>
+  <p><strong>Description:</strong> You are given an integer <code>N</code> and a string <code>str</code> of length <code>K</code>. Each lowercase English character should be mapped starting from <code>N</code>, such that 'a' maps to <code>N</code>, 'b' to <code>N+1</code>, ..., 'z' to <code>N+25</code>. Return the sum of values corresponding to all characters in the string.</p>
+  
+  <label for="n">Enter N:</label>
+  <input type="number" id="n" value="30">
+
+  <label for="str">Enter String (lowercase letters only):</label>
+  <input type="text" id="str" value="abc">
+
+  <button onclick="computeSum()">Compute Sum</button>
+
+  <div id="output"></div>
+</div>
+
+<script>
+  function characterMappingSum(N, str) {
+    let sum = 0;
+    for (let char of str) {
+      let offset = char.charCodeAt(0) - 97; // 'a' = 97
+      sum += N + offset;
+    }
+    return sum;
+  }
+
+  function computeSum() {
+    const N = parseInt(document.getElementById("n").value);
+    const str = document.getElementById("str").value.trim();
+    const output = characterMappingSum(N, str);
+    document.getElementById("output").innerText = "Sum: " + output;
+  }
+</script>
+
+</body>
+</html>

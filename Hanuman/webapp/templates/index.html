@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insta Downloader</title>
+<style>
+  :root { --bg:#fafafa; --card:#fff; --ink:#1c1c1e; --mute:#6b6b70; --line:#e4e4e7; --accent:#e1306c; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#111113; --card:#1b1b1f; --ink:#f2f2f3; --mute:#9a9aa1; --line:#2c2c31; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 -apple-system,system-ui,sans-serif; padding:32px 16px; }
+  .card { max-width:640px; margin:0 auto; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:28px; }
+  h1 { margin:0 0 4px; font-size:22px; }
+  p.sub { margin:0 0 20px; color:var(--mute); font-size:14px; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; }
+  input, select { padding:12px 14px; border:1px solid var(--line); border-radius:10px; background:var(--bg); color:var(--ink); font-size:16px; }
+  input { flex:1; min-width:200px; }
+  button { padding:12px 18px; border:0; border-radius:10px; background:var(--accent); color:#fff; font-size:16px; cursor:pointer; }
+  button.secondary { background:transparent; color:var(--ink); border:1px solid var(--line); }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  .meta { margin-top:18px; display:flex; justify-content:space-between; color:var(--mute); font-size:14px; }
+  pre { margin:12px 0 0; background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:12px; height:260px; overflow:auto; font-size:12px; white-space:pre-wrap; word-break:break-all; }
+  .err { color:#d92d20; margin-top:10px; font-size:14px; }
+  .note { margin-top:16px; font-size:13px; color:var(--mute); }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Insta Downloader</h1>
+  <p class="sub">Enter an Instagram username or profile link. All posts are saved to the <b>downloads</b> folder.</p>
+  <div class="row">
+    <input id="user" placeholder="hanuman or instagram.com/hanuman" autofocus>
+    <select id="browser" title="Browser where you're logged in to Instagram">
+      <option>chrome</option><option>safari</option><option>firefox</option><option>brave</option><option>edge</option>
+    </select>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <button id="go">Download all posts</button>
+    <button id="stop" class="secondary" disabled>Stop</button>
+    <button id="open" class="secondary">Open folder</button>
+  </div>
+  <div id="err" class="err"></div>
+  <div class="meta"><span id="state">Idle</span><span id="count">0 files</span></div>
+  <pre id="log"></pre>
+  <p class="note">Uses your logged-in Instagram session from the chosen browser (no password needed). Re-running the same username resumes and skips posts already saved.</p>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+async function post(url, body) {
+  const r = await fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body||{})});
+  return [r.ok, await r.json()];
+}
+$('go').onclick = async () => {
+  $('err').textContent = '';
+  const [ok, d] = await post('/start', {username:$('user').value, browser:$('browser').value});
+  if (!ok) $('err').textContent = d.error;
+};
+$('stop').onclick = () => post('/stop');
+$('open').onclick = () => post('/open-folder');
+async function poll() {
+  try {
+    const s = await (await fetch('/status')).json();
+    $('state').textContent = s.running ? `Downloading @${s.username}…` : (s.done ? 'Finished' : 'Idle');
+    $('count').textContent = `${s.files} files`;
+    $('go').disabled = s.running; $('stop').disabled = !s.running;
+    const log = $('log'), atEnd = log.scrollTop + log.clientHeight >= log.scrollHeight - 20;
+    log.textContent = s.log.join('\n');
+    if (atEnd) log.scrollTop = log.scrollHeight;
+  } catch (e) {}
+  setTimeout(poll, 1500);
+}
+poll();
+</script>
+</body>
+</html>

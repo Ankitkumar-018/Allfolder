@@ -1,0 +1,407 @@
+Group Type *
+Machine Learning
+
+Topic *
+ML Foundations & Workflow
+
+Learning Objectives *
+Compare AI, machine learning and generative AI by what each term covers (MLFOUND-001)
+Classify a dataset as structured or unstructured by whether it fits a fixed row-and-column format (MLFOUND-053)
+Recommend ML or a rule-based solution, justifying by the rule's condition count and the labelled rows available (MLFOUND-007)
+Classify a described problem as supervised, unsupervised or reinforcement learning (MLFOUND-002)
+Identify the features and the target in a described dataset (MLFOUND-004)
+Classify a supervised problem as regression or classification from its target variable (MLFOUND-003)
+Build a scikit-learn Pipeline chaining preprocessing steps to an estimator (MLFOUND-028)
+Design a modelling plan for a stated business problem, from target definition to validation strategy (MLFOUND-032)
+Apply class weighting or resampling to a training set with a rare positive class (MLFOUND-019)
+Diagnose data leakage in a workflow reporting implausibly high validation scores (MLFOUND-021)
+Compare overfitting and underfitting by their training and validation error signatures (MLFOUND-022)
+Construct a three-way train, validation and test split for model selection (MLFOUND-013)
+Apply k-fold cross-validation to obtain a stable estimate of model performance (MLFOUND-015)
+Diagnose overfitting from the gap between training and validation scores (MLFOUND-023)
+Compare a model parameter with a hyperparameter, naming which one fitting sets (MLFOUND-027)
+Describe the difference between a training run and an inference call on new data (MLFOUND-031)
+
+---
+
+Group Type *
+Programming & Tooling
+
+Topic *
+Command Line & Environments
+
+Learning Objectives *
+Write and run code in a notebook cell, separating code cells from markdown cells (CLI-037)
+
+---
+
+Group Type *
+Programming & Tooling
+
+Topic *
+Python Fundamentals
+
+Learning Objectives *
+Write a script that stores values in named variables following Python naming conventions (PY-001)
+Classify a value as int, float, str or bool (PY-002)
+Diagnose a TypeError caused by operating on mismatched types (PY-004)
+Implement branching logic for a stated business rule using if/elif/else (PY-011)
+Write a for loop that iterates over a sequence (PY-013)
+Write a while loop that terminates on a stated condition (PY-014)
+Write a function that takes arguments and returns a computed value (PY-019)
+
+---
+
+Group Type *
+Programming & Tooling
+
+Topic *
+File I/O & Serialisation
+
+Learning Objectives *
+Write a script that reads a text file into a string using a with-block (PYFILE-002)
+Write a text file containing one record per line from a Python list (PYFILE-005)
+Parse a CSV file into rows using the csv module's reader (PYFILE-012)
+Write a list of records to a CSV file including a header row (PYFILE-014)
+
+---
+
+Group Type *
+Maths & Statistics
+
+Topic *
+Descriptive Statistics & Probability
+
+Learning Objectives *
+Compute the mean, median and mode of a numeric dataset (STAT-002)
+Compute the range, variance and standard deviation of a dataset (STAT-004)
+Compute the probability of an event and of its complement (STAT-019)
+
+---
+
+Group Type *
+Data Handling
+
+Topic *
+NumPy
+
+Learning Objectives *
+Compare a NumPy array with a Python list on element typing, memory and elementwise arithmetic (NP-004)
+Construct a NumPy array from a Python list or nested list (NP-001)
+Apply elementwise arithmetic between two arrays of the same shape (NP-008)
+Explain why a vectorised array expression runs faster than an equivalent element loop (NP-005)
+Extract a submatrix from a two-dimensional array using row and column slices (NP-011)
+Aggregate a two-dimensional array along a chosen axis (NP-021)
+Reshape an array to a stated shape, using -1 for an inferred dimension (NP-016)
+
+---
+
+Group Type *
+Data Handling
+
+Topic *
+Pandas
+
+Learning Objectives *
+Compare a Series and a DataFrame by dimensionality, indexing and what each operation returns (PD-004)
+Parse a CSV file into a DataFrame using read_csv with a stated separator and index column (PD-001)
+Identify a DataFrame's row count, column names and column dtypes (PD-005)
+Retrieve the first and last rows of a DataFrame to inspect its contents (PD-043)
+Filter rows of a DataFrame using a boolean mask on one column (PD-008)
+Apply a multi-column sort with mixed ascending and descending directions (PD-015)
+Aggregate one column by a grouping key using groupby (PD-028)
+Convert a column to a numeric, datetime-free categorical or string dtype (PD-023)
+
+---
+
+Group Type *
+Deep Learning
+
+Topic *
+Neural Network Foundations
+
+Learning Objectives *
+Explain why stacked linear layers without activations collapse to a single linear layer (NN-006)
+Compare sigmoid, tanh and ReLU by output range and gradient behaviour (NN-007)
+Explain how softmax converts a vector of logits into a probability distribution (NN-010)
+Describe a perceptron as a weighted sum with bias passed through an activation function (NN-002)
+Identify the input, hidden and output layers and their widths in a network diagram (NN-005)
+Compare hand-engineered features with representations learned by hidden layers (NN-021)
+Train a feedforward network on a tabular dataset and report held-out accuracy (NN-027)
+
+---
+
+Group Type *
+Analysis & Visualisation
+
+Topic *
+Exploratory Data Analysis
+
+Learning Objectives *
+Compute the missingness rate for every column and rank columns by it (EDA-005)
+Interpret a histogram to describe a variable's distribution shape and modality (EDA-008)
+Compute summary statistics for every numeric column in one pass (EDA-029)
+Write an exploratory findings log recording each observation with its supporting numbers (EDA-023)
+
+---
+
+Group Type *
+Data Handling
+
+Topic *
+Data Cleaning & Wrangling
+
+Learning Objectives *
+Select between dropping and imputing missing values, justifying by missingness share and mechanism (ETL-013)
+Remove rows or columns with missing values, reporting the row loss caused (ETL-007)
+Impute missing numeric values using the column mean or median (ETL-008)
+Validate a cleaned dataset against a stated schema of column types, ranges and uniqueness (ETL-029)
+Remove exact duplicate rows from a dataset (ETL-017)
+Select an outlier treatment — remove, cap or retain — justifying by the value's cause and downstream use (ETL-023)
+
+---
+
+Group Type *
+Analysis & Visualisation
+
+Topic *
+Data Visualisation
+
+Learning Objectives *
+Build a line chart showing a metric over time (VIZ-003)
+Build a bar chart comparing a metric across categories (VIZ-002)
+Build a histogram of a continuous variable, choosing a bin width (VIZ-004)
+Select a chart type for a stated question, justifying by the comparison asked for and each variable's measurement type (VIZ-023)
+
+---
+
+Group Type *
+Machine Learning
+
+Topic *
+Feature Engineering
+
+Learning Objectives *
+Explain why a model requires numeric input and categorical values must be encoded (FEAT-001)
+Encode a nominal categorical column using one-hot encoding (FEAT-002)
+Apply standardisation to numeric features (FEAT-010)
+Transform a right-skewed feature using a log or power transform (FEAT-014)
+Construct a ratio or difference feature from two existing columns (FEAT-015)
+
+---
+
+Group Type *
+Machine Learning
+
+Topic *
+Regression
+
+Learning Objectives *
+Describe how a linear regression model maps numeric features to a continuous target (REG-001)
+Train a simple linear regression model on one numeric feature (REG-002)
+Interpret the slope and intercept of a simple linear regression in the units of the data (REG-003)
+Analyze a residual plot for non-linearity and non-constant variance (REG-009)
+
+---
+
+Group Type *
+Machine Learning
+
+Topic *
+Model Evaluation & Metrics
+
+Learning Objectives *
+Compute MAE and RMSE for a set of regression predictions (MLEVAL-001)
+Interpret an R-squared value against a mean-predicting baseline (MLEVAL-004)
+Convert predicted probabilities into class labels at a chosen threshold (MLEVAL-019)
+Compare two trained models on the same held-out set using one agreed metric (MLEVAL-030)
+Compute precision, recall and F1 from a confusion matrix (MLEVAL-009)
+Interpret a confusion matrix by naming what each error type costs in the stated domain (MLEVAL-008)
+Tune a model's hyperparameters using cross-validated grid search (MLEVAL-026)
+Interpret a hyperparameter search result table to identify the winning setting and its margin (MLEVAL-028)
+Extract ranked feature importances from a fitted tree ensemble (MLEVAL-033)
+
+---
+
+Group Type *
+Machine Learning
+
+Topic *
+Classification
+
+Learning Objectives *
+Train a logistic regression model for a binary target (CLF-005)
+Retrieve predicted class probabilities from a fitted classifier for unseen rows (CLF-029)
+
+---
+
+Group Type *
+Machine Learning
+
+Topic *
+Trees & Ensemble Methods
+
+Learning Objectives *
+Explain how a decision tree partitions the feature space through recursive binary splits (ENSEMBLE-001)
+Train a decision tree classifier on a labelled tabular dataset (ENSEMBLE-004)
+Interpret a plotted decision tree as a set of if-then rules (ENSEMBLE-007)
+Trace a single record through a fitted decision tree to its predicted leaf (ENSEMBLE-006)
+Explain how bootstrap aggregation reduces the variance of a high-variance learner (ENSEMBLE-014)
+Train a random forest classifier on a tabular dataset (ENSEMBLE-016)
+
+---
+
+Group Type *
+Machine Learning
+
+Topic *
+Clustering & Dimensionality Reduction
+
+Learning Objectives *
+Cluster a scaled numeric dataset into k groups using k-means (UNSUP-003)
+Interpret cluster centroids as segment profiles described in business terms (UNSUP-010)
+Apply PCA to reduce a feature set to a stated number of components (UNSUP-026)
+Visualize a high-dimensional dataset in two principal components (UNSUP-031)
+Explain PCA as a projection onto orthogonal directions of maximum variance (UNSUP-025)
+
+---
+
+Group Type *
+Cross-cutting
+
+Topic *
+Capstone & Project Practice
+
+Learning Objectives *
+State the limitations of the delivered project and the next step each implies (CAP-016)
+Justify a tooling or modelling choice against the rejected alternative using a measured cost or score (CAP-015)
+Write a project proposal stating the question, the data source and the deliverable (CAP-001)
+
+---
+
+Group Type *
+Deep Learning
+
+Topic *
+Training, Regularisation & Tuning
+
+Learning Objectives *
+Explain the role of a loss function as the scalar signal being minimised (DLTRAIN-002)
+Interpret training and validation loss curves to identify overfitting or underfitting (DLTRAIN-016)
+
+---
+
+Group Type *
+Maths & Statistics
+
+Topic *
+Maths for ML — Linear Algebra & Calculus
+
+Learning Objectives *
+Compute one gradient descent parameter update by hand (MATHML-040)
+
+---
+
+Group Type *
+Deep Learning
+
+Topic *
+PyTorch / TensorFlow
+
+Learning Objectives *
+Train a Keras model through the compile and fit interface (DLFRAME-026)
+Build a feedforward network using a sequential container (DLFRAME-013)
+Monitor training and validation loss per epoch by logging them during the run (DLFRAME-028)
+
+---
+
+Group Type *
+Deep Learning
+
+Topic *
+Computer Vision
+
+Learning Objectives *
+Describe how a digital image is represented as an array of pixel intensities across channels (CV-002)
+Retrieve an image file from disk into a displayable pixel array (CV-040)
+Compare a convolutional layer with a fully connected layer on the same input image (CV-009)
+Build a CNN for image classification with a stated input size and class count (CV-016)
+Train a CNN on a labelled image dataset and report held-out accuracy (CV-017)
+Classify a vision problem as classification, detection, semantic or instance segmentation (CV-029)
+Identify deployed computer vision applications and the perception problem each one solves (CV-049)
+
+---
+
+Group Type *
+Machine Learning
+
+Topic *
+Model Deployment & MLOps
+
+Learning Objectives *
+Configure experiment tracking so a run's parameters, metrics and artifact are recoverable (MLOPS-036)
+Write a fitted model to disk as a serialised artifact (MLOPS-002)
+Explain the difference between data drift and concept drift (MLOPS-029)
+Recommend retraining or no action from a drift report, justifying against a stated performance threshold (MLOPS-031)
+
+---
+
+Group Type *
+Generative & Applied AI
+
+Topic *
+LLM Foundations — Tokens, Context, Sampling
+
+Learning Objectives *
+Describe next-token prediction as the mechanism that produces an LLM response (LLM-001)
+Call a hosted LLM API, extracting the generated text from the response envelope (LLM-015)
+Explain why a model can produce fluent text that is factually wrong (LLM-029)
+Describe a model's knowledge cutoff and its effect on recent-fact questions (LLM-028)
+
+---
+
+Group Type *
+Generative & Applied AI
+
+Topic *
+Prompt Engineering
+
+Learning Objectives *
+Write a zero-shot prompt that states the task, the input and the expected output (PROMPT-002)
+
+---
+
+Group Type *
+Cross-cutting
+
+Topic *
+Problem Framing & Business Metrics
+
+Learning Objectives *
+Identify generative AI applications in a stated industry and the task each automates (BIZ-068)
+
+---
+
+Group Type *
+Cross-cutting
+
+Topic *
+Responsible AI
+
+Learning Objectives *
+Classify a described generative AI risk as bias, misinformation or data privacy (ETHICS-060)
+
+---
+
+Group Type *
+Generative & Applied AI
+
+Topic *
+Agents & Tool Use
+
+Learning Objectives *
+Describe what makes a system an agent rather than a single LLM call (AGENT-001)
+Implement a ReAct loop that calls a tool and feeds the observation back (AGENT-013)
+Classify a task as suited to a single prompt, a fixed chain or an agent loop (AGENT-006)
+
+---

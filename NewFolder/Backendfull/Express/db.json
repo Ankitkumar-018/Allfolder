@@ -1,0 +1,30 @@
+{
+    "students": [
+        {
+            "name": "Chunnu",
+            "city": "Mumbai"
+        },
+        {
+            "name": "Munnu",
+            "city": "Mumbai"
+        },
+        {
+            "name": "neelu",
+            "city": "Pune"
+        },
+        {
+            "name": "Raghu",
+            "city": "Pune"
+        }
+    ],
+    "teachers": [
+        {
+            "name": "Albert",
+            "sub": "Coding"
+        },
+        {
+            "name": "Ankush",
+            "sub": "DSA"
+        }
+    ]
+}

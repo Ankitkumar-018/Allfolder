@@ -1,0 +1,518 @@
+Group Type *
+Machine Learning
+
+Topic *
+ML Foundations & Workflow
+
+Learning Objectives *
+Compare AI, machine learning and generative AI by what each term covers (MLFOUND-001)
+Classify a described problem as supervised, unsupervised or reinforcement learning (MLFOUND-002)
+Convert a business question into an ML task naming target, features and unit of analysis (MLFOUND-006)
+Split a dataset into training and test sets with a fixed random seed (MLFOUND-011)
+Apply k-fold cross-validation to obtain a stable estimate of model performance (MLFOUND-015)
+Build a scikit-learn Pipeline chaining preprocessing steps to an estimator (MLFOUND-028)
+Explain how fitting a scaler before splitting leaks test information into training (MLFOUND-020)
+Diagnose data leakage in a workflow reporting implausibly high validation scores (MLFOUND-021)
+Explain how a Pipeline prevents preprocessing leakage during cross-validation (MLFOUND-029)
+Apply class weighting or resampling to a training set with a rare positive class (MLFOUND-019)
+Diagnose overfitting from the gap between training and validation scores (MLFOUND-023)
+Explain the bias-variance trade-off in terms of model complexity (MLFOUND-024)
+Apply stratified splitting to preserve class proportions in each fold (MLFOUND-017)
+
+---
+
+Group Type *
+Programming & Tooling
+
+Topic *
+Git & Version Control
+
+Learning Objectives *
+Configure a local repository with git init and the identity used for commit authorship (GIT-002)
+
+---
+
+Group Type *
+Programming & Tooling
+
+Topic *
+Command Line & Environments
+
+Learning Objectives *
+Write and run code in a notebook cell, separating code cells from markdown cells (CLI-037)
+Configure a .env file and load credentials from it at run time (CLI-027)
+Explain why an API key must never be hard-coded in a script or notebook (CLI-026)
+
+---
+
+Group Type *
+Programming & Tooling
+
+Topic *
+Python Fundamentals
+
+Learning Objectives *
+Write a script that stores values in named variables following Python naming conventions (PY-001)
+Classify a value as int, float, str or bool (PY-002)
+Compute a result using arithmetic operators, including integer division and modulo (PY-005)
+Construct a boolean expression using comparison and logical operators (PY-007)
+Write a script that prints a labelled result to the console (PY-031)
+Write a script that reads a value from the user at the console (PY-032)
+Format a string using f-strings with embedded expressions (PY-008)
+Implement branching logic for a stated business rule using if/elif/else (PY-011)
+Predict which branch of a conditional executes for a given input (PY-012)
+Write a for loop that iterates over a sequence (PY-013)
+Write a while loop that terminates on a stated condition (PY-014)
+Apply break and continue to exit or skip iterations in a loop (PY-016)
+Write a function that takes arguments and returns a computed value (PY-019)
+Call a function using positional and keyword arguments (PY-020)
+Explain why a variable defined inside a function is not visible outside it (PY-022)
+Refactor a repeated block of code into a reusable function (PY-029)
+
+---
+
+Group Type *
+Programming & Tooling
+
+Topic *
+Python Data Structures
+
+Learning Objectives *
+Write a list and access its elements using positive and negative indexing (PYDS-002)
+Write a loop using enumerate to access both the index and the item (PYDS-014)
+Apply union, intersection and difference to compare two sets (PYDS-032)
+Build a dictionary of key-value pairs, retrieving a value by its key (PYDS-021)
+Write a tuple and unpack it into named variables (PYDS-019)
+Build a set to remove duplicate values from a list (PYDS-031)
+Justify storing a fixed record as a tuple rather than a list, by immutability and hashability (PYDS-020)
+Select a container type for a stated requirement, justifying by lookup, ordering and uniqueness needs (PYDS-033)
+
+---
+
+Group Type *
+Maths & Statistics
+
+Topic *
+Maths for ML — Linear Algebra & Calculus
+
+Learning Objectives *
+Describe how binary digits represent a boolean true or false decision (MATHML-060)
+Construct a truth table for a compound logical expression using AND, OR and NOT (MATHML-061)
+Describe a function as a rule that turns each input into exactly one output (MATHML-055)
+Visualize a coordinate pair as a point on an x-y grid (MATHML-062)
+Construct the equation of a straight line from two given points (MATHML-002)
+Construct the squared-error loss as a function of the model parameters (MATHML-038)
+Interpret a derivative as the slope of the tangent at a point (MATHML-026)
+Implement gradient descent to minimise a single-variable function (MATHML-041)
+Compute vector addition, subtraction and scalar multiplication (MATHML-005)
+Compute the magnitude of a vector using the L2 norm (MATHML-006)
+Compute the dot product of two vectors (MATHML-008)
+Compute the angle between two vectors using the cosine formula (MATHML-010)
+Compute the derivative of a polynomial function using the power rule (MATHML-027)
+Compute the stationary points of a function by setting its derivative to zero (MATHML-030)
+
+---
+
+Group Type *
+Programming & Tooling
+
+Topic *
+File I/O & Serialisation
+
+Learning Objectives *
+Write a script that reads a text file into a string using a with-block (PYFILE-002)
+Write a text file containing one record per line from a Python list (PYFILE-005)
+Parse a JSON file from disk into Python dictionaries and lists (PYFILE-016)
+Write a Python dictionary to a JSON file (PYFILE-017)
+
+---
+
+Group Type *
+Programming & Tooling
+
+Topic *
+APIs, JSON & Web Requests
+
+Learning Objectives *
+Call a public REST endpoint from Python and inspect the response (API-005)
+Interpret an HTTP status code to state whether the client or the server must change (API-010)
+Explain what a rate limit is and what a 429 response requires the client to do (API-020)
+Catch a failed request so one bad response does not stop the whole data pull (API-022)
+Implement retry with exponential backoff and jitter for a request rejected by a rate limit (API-021)
+
+---
+
+Group Type *
+Data Handling
+
+Topic *
+NumPy
+
+Learning Objectives *
+Construct a NumPy array from a Python list or nested list (NP-001)
+Extract elements from a one-dimensional array using indexing, slicing and a step (NP-010)
+Extract a submatrix from a two-dimensional array using row and column slices (NP-011)
+Apply elementwise arithmetic between two arrays of the same shape (NP-008)
+Apply broadcasting to combine arrays of different but compatible shapes (NP-019)
+Reshape an array to a stated shape, using -1 for an inferred dimension (NP-016)
+
+---
+
+Group Type *
+Data Handling
+
+Topic *
+Pandas
+
+Learning Objectives *
+Parse a CSV file into a DataFrame using read_csv with a stated separator and index column (PD-001)
+Identify a DataFrame's row count, column names and column dtypes (PD-005)
+Retrieve the first and last rows of a DataFrame to inspect its contents (PD-043)
+Filter rows of a DataFrame using a boolean mask on one column (PD-008)
+Retrieve rows and columns by label using .loc (PD-011)
+Retrieve rows and columns by position using .iloc (PD-012)
+Aggregate one column by a grouping key using groupby (PD-028)
+Aggregate several columns with different functions using groupby.agg (PD-029)
+Join two DataFrames on a shared key using merge (PD-036)
+Construct a single DataFrame by concatenating frames with the same columns (PD-040)
+
+---
+
+Group Type *
+Analysis & Visualisation
+
+Topic *
+Exploratory Data Analysis
+
+Learning Objectives *
+Profile a tabular dataset reporting per-column type, range, cardinality and summary statistics (EDA-004)
+Interpret a histogram to describe a variable's distribution shape and modality (EDA-008)
+Interpret a boxplot to locate extreme values in a variable (EDA-009)
+Analyze a change in a headline metric by decomposing it across segments (EDA-015)
+
+---
+
+Group Type *
+Data Handling
+
+Topic *
+Data Cleaning & Wrangling
+
+Learning Objectives *
+Remove rows or columns with missing values, reporting the row loss caused (ETL-007)
+Impute missing numeric values using the column mean or median (ETL-008)
+Select between dropping and imputing missing values, justifying by missingness share and mechanism (ETL-013)
+
+---
+
+Group Type *
+Maths & Statistics
+
+Topic *
+Descriptive Statistics & Probability
+
+Learning Objectives *
+Compute the mean, median and mode of a numeric dataset (STAT-002)
+Compute the range, variance and standard deviation of a dataset (STAT-004)
+Interpret a standard deviation in the units and context of the variable (STAT-005)
+Select between the mean and the median as the centre measure, justifying by skew and outliers (STAT-003)
+Compute a correlation coefficient between two numeric variables (STAT-011)
+Compute the probability of an event and of its complement (STAT-019)
+Apply the addition rule to mutually exclusive and to overlapping events (STAT-020)
+Compute a conditional probability from a two-way table (STAT-025)
+Apply Bayes' theorem to update a probability given a test result (STAT-026)
+Compute joint and marginal probabilities from a two-way table (STAT-024)
+
+---
+
+Group Type *
+Analysis & Visualisation
+
+Topic *
+Data Visualisation
+
+Learning Objectives *
+Build a line chart showing a metric over time (VIZ-003)
+Build a bar chart comparing a metric across categories (VIZ-002)
+Build a scatter plot of two continuous variables (VIZ-006)
+Build a histogram of a continuous variable, choosing a bin width (VIZ-004)
+Build an interactive Plotly chart with hover tooltips (VIZ-019)
+Select a chart type for a stated question, justifying by the comparison asked for and each variable's measurement type (VIZ-023)
+
+---
+
+Group Type *
+Data Handling
+
+Topic *
+SQL Fundamentals
+
+Learning Objectives *
+Filter rows using comparison operators in a WHERE clause (SQL-005)
+Write a query that sorts results on multiple columns with mixed ASC and DESC (SQL-010)
+Aggregate rows per category using GROUP BY (SQL-018)
+Retrieve the unique values of a column using DISTINCT (SQL-002)
+Retrieve a fixed number of rows using LIMIT and OFFSET (SQL-004)
+Filter aggregated groups using HAVING (SQL-019)
+Join two tables on a matching key using INNER JOIN (SQL-023)
+Retrieve rows present in one table but absent from another using LEFT JOIN (SQL-025)
+Compare INNER, LEFT, RIGHT and FULL OUTER joins by which unmatched rows survive (SQL-024)
+Select the join type for a stated reporting requirement, justifying by which rows must survive (SQL-031)
+
+---
+
+Group Type *
+Analysis & Visualisation
+
+Topic *
+Spreadsheets & Excel
+
+Learning Objectives *
+Write a VLOOKUP that returns a value from another table on an exact match (SHEET-011)
+Write an XLOOKUP that returns a value with an explicit not-found result (SHEET-014)
+Build a pivot table that aggregates a measure by one or more categories (SHEET-027)
+Write a conditional aggregation using SUMIFS or COUNTIFS over multiple criteria (SHEET-005)
+Apply conditional formatting that highlights rows meeting a stated rule (SHEET-019)
+
+---
+
+Group Type *
+Machine Learning
+
+Topic *
+Model Evaluation & Metrics
+
+Learning Objectives *
+Design an evaluation plan naming the metric, the split and the acceptance threshold (MLEVAL-032)
+Compute MAE and RMSE for a set of regression predictions (MLEVAL-001)
+Interpret an R-squared value against a mean-predicting baseline (MLEVAL-004)
+Convert predicted probabilities into class labels at a chosen threshold (MLEVAL-019)
+Predict how precision and recall move as the decision threshold is raised (MLEVAL-020)
+Compute precision, recall and F1 from a confusion matrix (MLEVAL-009)
+Construct a confusion matrix from predicted and actual labels (MLEVAL-007)
+Interpret a confusion matrix by naming what each error type costs in the stated domain (MLEVAL-008)
+Select a decision threshold meeting a stated minimum recall, justifying the precision given up (MLEVAL-021)
+Select precision or recall as the headline metric, justifying by which error is costlier (MLEVAL-012)
+Compute an ROC curve and its AUC from predicted probabilities (MLEVAL-016)
+Extract ranked feature importances from a fitted tree ensemble (MLEVAL-033)
+Tune a model's hyperparameters using cross-validated grid search (MLEVAL-026)
+Interpret a hyperparameter search result table to identify the winning setting and its margin (MLEVAL-028)
+Compare two trained models on the same held-out set using one agreed metric (MLEVAL-030)
+
+---
+
+Group Type *
+Machine Learning
+
+Topic *
+Feature Engineering
+
+Learning Objectives *
+Encode a nominal categorical column using one-hot encoding (FEAT-002)
+Select between one-hot, ordinal and target encoding, justifying by cardinality and model family (FEAT-007)
+Apply standardisation to numeric features (FEAT-010)
+Select between standardisation, min-max and robust scaling, justifying by outliers and model family (FEAT-012)
+
+---
+
+Group Type *
+Machine Learning
+
+Topic *
+Regression
+
+Learning Objectives *
+Describe the least-squares criterion that regression fitting minimises (REG-007)
+Train a simple linear regression model on one numeric feature (REG-002)
+Interpret the slope and intercept of a simple linear regression in the units of the data (REG-003)
+Train a Ridge regression model with an L2 penalty (REG-015)
+Train a Lasso regression model with an L1 penalty (REG-016)
+Compare Ridge and Lasso by their effect on coefficient magnitudes (REG-017)
+Explain how the regularisation strength alpha trades fit against coefficient size (REG-018)
+
+---
+
+Group Type *
+Machine Learning
+
+Topic *
+Classification
+
+Learning Objectives *
+Train a logistic regression model for a binary target (CLF-005)
+Retrieve predicted class probabilities from a fitted classifier for unseen rows (CLF-029)
+Classify a described prediction problem as binary, multiclass or multilabel (CLF-001)
+Train a multiclass classification model on a target with more than two classes (CLF-009)
+
+---
+
+Group Type *
+Machine Learning
+
+Topic *
+Trees & Ensemble Methods
+
+Learning Objectives *
+Train a decision tree classifier on a labelled tabular dataset (ENSEMBLE-004)
+Interpret a plotted decision tree as a set of if-then rules (ENSEMBLE-007)
+Configure depth and leaf-size constraints to limit the complexity of a decision tree (ENSEMBLE-009)
+Explain why an unconstrained decision tree fits noise in the training data (ENSEMBLE-008)
+Trace a single record through a fitted decision tree to its predicted leaf (ENSEMBLE-006)
+Train a random forest classifier on a tabular dataset (ENSEMBLE-016)
+Compare a fitted ensemble with a single tree on training time and prediction latency (ENSEMBLE-039)
+Explain how bootstrap aggregation reduces the variance of a high-variance learner (ENSEMBLE-014)
+
+---
+
+Group Type *
+Machine Learning
+
+Topic *
+Model Deployment & MLOps
+
+Learning Objectives *
+Write a fitted model to disk as a serialised artifact (MLOPS-002)
+Validate that a reloaded model reproduces the predictions of the fitted one (MLOPS-004)
+
+---
+
+Group Type *
+Machine Learning
+
+Topic *
+Clustering & Dimensionality Reduction
+
+Learning Objectives *
+Cluster a scaled numeric dataset into k groups using k-means (UNSUP-003)
+Select k where the marginal drop in inertia falls below a stated fraction of the previous drop (UNSUP-004)
+Interpret a silhouette score as a measure of cluster cohesion and separation (UNSUP-005)
+
+---
+
+Group Type *
+Cross-cutting
+
+Topic *
+Communication & Presentation
+
+Learning Objectives *
+Explain a technical method to a non-technical listener without using its jargon (COMM-004)
+
+---
+
+Group Type *
+Generative & Applied AI
+
+Topic *
+LLM Foundations — Tokens, Context, Sampling
+
+Learning Objectives *
+Describe next-token prediction as the mechanism that produces an LLM response (LLM-001)
+Describe how a tokenizer splits text into subword tokens (LLM-003)
+Explain what a context window limits and what counts against it (LLM-006)
+Predict how raising temperature changes the variability of an output (LLM-011)
+Call a hosted LLM API, extracting the generated text from the response envelope (LLM-015)
+Construct a multi-turn message list using system, user and assistant roles (LLM-008)
+Interpret the finish_reason and token usage fields of an API response (LLM-014)
+Construct a JSON schema describing the fields a model response must return (LLM-023)
+Configure an API call to return output conforming to a supplied schema (LLM-024)
+
+---
+
+Group Type *
+Generative & Applied AI
+
+Topic *
+Prompt Engineering
+
+Learning Objectives *
+Write a zero-shot prompt that states the task, the input and the expected output (PROMPT-002)
+Construct a few-shot prompt with worked input-output examples (PROMPT-004)
+Apply role prompting to set the vocabulary and depth of an answer (PROMPT-008)
+Write a chain-of-thought prompt that requests reasoning before the final answer (PROMPT-009)
+Debug a prompt that produced a wrong answer by changing one instruction at a time (PROMPT-020)
+Diagnose a failing prompt as caused by ambiguity, missing context or unstated format (PROMPT-019)
+Build a reusable prompt template with named placeholders for the variable inputs (PROMPT-017)
+Apply prompt chaining so one prompt's output becomes the next prompt's input (PROMPT-023)
+
+---
+
+Group Type *
+Generative & Applied AI
+
+Topic *
+LLM Evaluation & Guardrails
+
+Learning Objectives *
+Construct a fixed eval set of inputs and expected outputs for a stated LLM task (LLMEVAL-002)
+Implement a validation and repair loop for malformed structured outputs (LLMEVAL-020)
+Analyze a generated answer to identify hallucinated entities and citations (LLMEVAL-015)
+Compute retrieval recall at k for a RAG pipeline against a labelled question set (LLMEVAL-016)
+Compute faithfulness and answer-relevance scores for a RAG pipeline's outputs (LLMEVAL-017)
+Explain where input and output guardrails sit in the request path (LLMEVAL-021)
+Implement an output guardrail that filters unsafe content before it reaches the user (LLMEVAL-023)
+
+---
+
+Group Type *
+Generative & Applied AI
+
+Topic *
+LLM Deployment, Cost & Latency
+
+Learning Objectives *
+Explain what an LLM gateway adds over calling the provider SDK directly (LLMOPS-033)
+
+---
+
+Group Type *
+Generative & Applied AI
+
+Topic *
+Retrieval-Augmented Generation
+
+Learning Objectives *
+Build a working retrieval-augmented pipeline over a provided document corpus (RAG-032)
+Chunk a document into fixed-size passages with overlap between neighbours (RAG-006)
+Configure a retriever's top-k and score threshold for a stated context budget (RAG-011)
+Format retrieved chunks into a context block with numbered source markers (RAG-020)
+
+---
+
+Group Type *
+Generative & Applied AI
+
+Topic *
+Embeddings & Vector Stores
+
+Learning Objectives *
+Encode a list of text documents into embedding vectors using a hosted model (EMBED-005)
+Compute the cosine similarity between two embedding vectors (EMBED-010)
+Compare lexical search and vector search by the queries each one fails on (EMBED-003)
+Configure a vector store collection with a stated dimension and distance metric (EMBED-018)
+Compare flat, IVF and HNSW indexes by build cost, query latency and recall (EMBED-025)
+Query a vector store for the top-k nearest neighbours of a query vector (EMBED-020)
+
+---
+
+Group Type *
+Generative & Applied AI
+
+Topic *
+Agents & Tool Use
+
+Learning Objectives *
+Build a tool registry exposing several Python functions to an agent (AGENT-012)
+Implement a ReAct loop that calls a tool and feeds the observation back (AGENT-013)
+Describe how an agent selects one tool from several offered to it (AGENT-011)
+Implement an agent that chains two dependent tool calls to answer one question (AGENT-014)
+Configure a stopping rule limiting an agent's iterations and total tool calls (AGENT-015)
+Debug a tool call that fails because the agent passed malformed arguments (AGENT-030)
+Construct an agent graph with nodes and edges in LangGraph (AGENT-020)
+Implement a conditional route that sends a run down a different branch (AGENT-021)
+Implement a retry and fallback path for a tool call that fails (AGENT-026)
+Configure checkpointing so an interrupted agent run resumes from its last state (AGENT-022)
+Select between a graph-based orchestrator and a single-agent executor, justifying by whether the workflow needs branching or retry state (AGENT-048)
+Build an orchestrator-worker graph where one agent assigns subtasks and merges the workers' results (AGENT-046)
+
+---

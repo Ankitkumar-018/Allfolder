@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Session 3.2 — Core Data Structures</title>
+<style>
+  :root{
+    --bg:#0f172a; --panel:#111827; --text:#f1f5f9; --muted:#94a3b8;
+    --accent:#38bdf8; --accent2:#22d3ee; --code-bg:#0b1220; --border:#1e293b;
+    --good:#34d399; --warn:#fbbf24;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--text);
+    font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;overflow:hidden;}
+  .deck{position:relative;width:100vw;height:100vh;}
+  .slide{position:absolute;inset:0;display:none;flex-direction:column;
+    justify-content:center;padding:6vw 8vw;}
+  .slide.active{display:flex;}
+  .kicker{color:var(--accent);text-transform:uppercase;letter-spacing:.12em;
+    font-size:1rem;font-weight:700;margin-bottom:.5rem;}
+  h1{font-size:3rem;margin:.1em 0;line-height:1.1;}
+  h2{font-size:2.2rem;margin:.2em 0 .6em;color:var(--accent2);}
+  p,li{font-size:1.35rem;line-height:1.5;color:var(--text);}
+  .muted{color:var(--muted);font-size:1.15rem;}
+  ul{margin:0;padding-left:1.3em;}
+  li{margin-bottom:.5em;}
+  code,.code{font-family:"SF Mono",Consolas,Menlo,monospace;}
+  pre{background:var(--code-bg);border:1px solid var(--border);border-radius:12px;
+    padding:1rem 1.3rem;font-size:1.15rem;overflow-x:auto;line-height:1.45;}
+  pre .c{color:var(--good);}
+  pre .w{color:var(--warn);}
+  table{border-collapse:collapse;font-size:1.2rem;margin-top:.5rem;}
+  th,td{border:1px solid var(--border);padding:.5em 1em;text-align:left;}
+  th{color:var(--accent);}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center;}
+  .footer{position:absolute;bottom:1.2rem;left:8vw;right:8vw;display:flex;
+    justify-content:space-between;color:var(--muted);font-size:.95rem;}
+  .progress{position:absolute;top:0;left:0;height:5px;background:var(--accent);
+    transition:width .25s ease;}
+  .nav-hint{position:fixed;bottom:1rem;right:1.5rem;color:var(--muted);
+    font-size:.85rem;opacity:.7;}
+  .center{justify-content:center;align-items:center;text-align:center;}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+  <div class="progress" id="progress"></div>
+
+  <section class="slide active center">
+    <div class="kicker">Module 1 · Session 3.2</div>
+    <h1>Core Data Structures</h1>
+    <h2 style="margin-top:0">Lists, Dictionaries, Tuples and Sets</h2>
+    <p class="muted">Duration: 120 minutes</p>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Today's Learning Objectives</div>
+    <h2>By the end of this session you will be able to</h2>
+    <ul>
+      <li>Create and modify 1D lists, access items by index, and slice them</li>
+      <li>Build and navigate 2D lists by row and column</li>
+      <li>Store and look up data with dictionaries (key-value pairs)</li>
+      <li>Create and use tuples for fixed, ordered data</li>
+      <li>Use sets for uniqueness and membership operations</li>
+    </ul>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Core Concept</div>
+    <h2>Lists — Ordered and Changeable</h2>
+    <pre>fruits = ["apple", "banana", "cherry"]
+fruits[1] = "blueberry"
+fruits.append("mango")
+fruits.remove("apple")
+print(fruits)   <span class="c"># ['blueberry', 'cherry', 'mango']</span></pre>
+    <p class="muted">Unlike strings, lists are <b>mutable</b> — change, add, remove after creation.</p>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Core Concept</div>
+    <h2>Slicing a List</h2>
+    <pre>numbers = [10, 20, 30, 40, 50]
+numbers[1:3]    <span class="c"># [20, 30]</span>
+numbers[:2]      <span class="c"># [10, 20]</span>
+numbers[-2:]     <span class="c"># [40, 50]</span></pre>
+    <p class="muted">Same slicing rules as strings.</p>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Core Concept</div>
+    <h2>2D Lists — Rows and Columns</h2>
+    <pre>grid = [
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9]
+]
+grid[0]       <span class="c"># [1, 2, 3]  first row</span>
+grid[0][1]    <span class="c"># 2          row 0, col 1</span></pre>
+    <p class="muted"><code>grid[row][col]</code> — exactly how you'll select a cell in a Pandas DataFrame.</p>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Core Concept</div>
+    <h2>Dictionaries — Key-Value Storage</h2>
+    <div class="two-col">
+      <pre>student = {
+    "name": "Rahul",
+    "age": 22,
+    "city": "Mumbai"
+}
+print(student["name"])</pre>
+      <pre>student["age"] = 23
+student["grade"] = "A"
+del student["city"]
+
+student.get("email", "N/A")</pre>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Direct Connection</div>
+    <h2>Dictionaries → DataFrame Rows</h2>
+    <p>A dictionary with named keys ("name", "age", "city") is exactly what one row of a Pandas DataFrame looks like — named columns, one value each.</p>
+    <pre>for key, value in student.items():
+    print(key, ":", value)</pre>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Core Concept</div>
+    <h2>Tuples — Fixed, Ordered Data</h2>
+    <pre>point = (4, 7)
+print(point[0])   <span class="c"># 4</span>
+<span class="w"># point[0] = 10   -> TypeError, tuples can't change</span>
+
+x, y = point   <span class="c"># unpacking</span></pre>
+    <p class="muted">Use for data that shouldn't change: coordinates, dates, fixed records.</p>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Core Concept</div>
+    <h2>Sets — Uniqueness and Membership</h2>
+    <pre>numbers = [1, 2, 2, 3, 3, 3, 4]
+set(numbers)   <span class="c"># {1, 2, 3, 4}</span>
+
+"admin" in {"admin", "manager"}   <span class="c"># True, fast check</span></pre>
+    <pre>class_a = {"Rahul", "Priya", "Ananya"}
+class_b = {"Priya", "Karan", "Ananya"}
+class_a & class_b   <span class="c"># intersection</span>
+class_a | class_b   <span class="c"># union</span>
+class_a - class_b   <span class="c"># difference</span></pre>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Recap Table</div>
+    <h2>Choosing the Right Structure</h2>
+    <table>
+      <tr><th>Structure</th><th>Ordered?</th><th>Changeable?</th><th>Duplicates?</th><th>Access by</th></tr>
+      <tr><td>List <code>[]</code></td><td>Yes</td><td>Yes</td><td>Yes</td><td>position</td></tr>
+      <tr><td>Tuple <code>()</code></td><td>Yes</td><td>No</td><td>Yes</td><td>position</td></tr>
+      <tr><td>Dict <code>{}</code></td><td>Insertion order</td><td>Yes</td><td>Keys unique</td><td>key</td></tr>
+      <tr><td>Set <code>{}</code></td><td>No</td><td>Yes</td><td>No</td><td>membership</td></tr>
+    </table>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">In-Class Practice</div>
+    <h2>Student Records</h2>
+    <pre>students = [
+    {"name": "Rahul", "marks": 82, "city": "Mumbai"},
+    {"name": "Priya", "marks": 68, "city": "Delhi"},
+    {"name": "Ananya", "marks": 91, "city": "Mumbai"},
+]
+toppers, cities = [], set()
+for record in students:
+    if record["marks"] > 75:
+        toppers.append(record["name"])
+    cities.add(record["city"])</pre>
+  </section>
+
+  <section class="slide center">
+    <div class="kicker">Module 1 Complete</div>
+    <h1>You're ready for Pandas.</h1>
+    <p>Indexing by position, lookup by key, rows and columns — you've just learned the exact vocabulary the rest of this course is built on.</p>
+  </section>
+
+  <div class="footer">
+    <span>Module 1 · Session 3.2 — Core Data Structures</span>
+    <span id="counter">1 / 11</span>
+  </div>
+</div>
+<div class="nav-hint">← → arrow keys to navigate · F for fullscreen</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const counter = document.getElementById('counter');
+  const progress = document.getElementById('progress');
+  let i = 0;
+  function show(n){
+    slides[i].classList.remove('active');
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides[i].classList.add('active');
+    counter.textContent = (i+1) + ' / ' + slides.length;
+    progress.style.width = ((i+1)/slides.length*100) + '%';
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') show(i+1);
+    else if (e.key === 'ArrowLeft') show(i-1);
+    else if (e.key.toLowerCase() === 'f') {
+      document.documentElement.requestFullscreen?.();
+    }
+  });
+  document.getElementById('deck').addEventListener('click', (e) => {
+    const rect = document.getElementById('deck').getBoundingClientRect();
+    if (e.clientX - rect.left > rect.width / 2) show(i+1); else show(i-1);
+  });
+  show(0);
+</script>
+</body>
+</html>

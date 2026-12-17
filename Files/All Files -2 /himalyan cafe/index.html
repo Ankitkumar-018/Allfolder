@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Himaalayan Cafe</title>
+  <style>
+    :root { --border:#e5e7eb; --muted:#6b7280; --brand:#059669; --bg:#fafafa; }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,'Helvetica Neue',Arial,'Noto Sans',sans-serif;background:var(--bg);color:#111}
+    .container{max-width:1000px;margin:0 auto;padding:0 16px}
+    /* Header */
+    .header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.9);backdrop-filter:saturate(180%) blur(6px);border-bottom:1px solid var(--border)}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand-badge{width:36px;height:36px;border-radius:14px;background:#f59e0b;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+    .brand-title{font-size:18px;font-weight:600;line-height:1}
+    .brand-sub{margin-top:2px;font-size:12px;color:var(--muted)}
+    .btn{border:1px solid var(--border);background:#fff;border-radius:12px;padding:10px 14px;font-size:14px;font-weight:500;cursor:pointer}
+    .btn:active{transform:scale(.98)}
+    .badge{margin-left:8px;min-width:24px;height:24px;padding:0 6px;border-radius:999px;background:#059669;color:#fff;font-size:12px;display:inline-flex;align-items:center;justify-content:center}
+    /* Filters */
+    .filters{padding:16px 0}
+    .row{display:flex;gap:8px}
+    .search{flex:1;padding:12px 16px;border:1px solid var(--border);border-radius:16px;outline:none}
+    .select{padding:12px 12px;border:1px solid var(--border);border-radius:16px;font-size:14px;background:#fff}
+    /* Grid */
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    @media(min-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+    @media(min-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+    .card{border:1px solid var(--border);background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,.05);transition:box-shadow .2s}
+    .card:hover{box-shadow:0 6px 18px rgba(0,0,0,.08)}
+    .imgwrap{aspect-ratio:4/3;background:#f3f4f6;overflow:hidden}
+    .img{width:100%;height:100%;object-fit:cover;display:block}
+    .card-body{padding:12px}
+    .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+    .card-title{font-size:15px;font-weight:600;line-height:1.25;margin:0}
+    .dot{margin-top:3px;width:10px;height:10px;border-radius:999px}
+    .dot-veg{background:#059669}
+    .dot-nonveg{background:#dc2626}
+    .card-sub{margin-top:2px;font-size:12px;color:var(--muted)}
+    .card-bottom{margin-top:8px;display:flex;align-items:center;justify-content:space-between}
+    .price{font-weight:700}
+    .qtybox{display:flex;align-items:center;gap:8px}
+    .qtybtn{width:36px;height:36px;border:1px solid var(--border);border-radius:12px;background:#fff;cursor:pointer}
+    .addbtn{padding:10px 12px;border-radius:12px;background:var(--brand);color:#fff;border:none;font-weight:600;cursor:pointer}
+    /* Bottom Bar */
+    .bottombar{position:fixed;left:0;right:0;bottom:12px;z-index:40}
+    .bottombar-inner{border:1px solid var(--border);background:#fff;border-radius:16px;box-shadow:0 8px 20px rgba(0,0,0,.12);padding:12px;display:flex;align-items:center;justify-content:space-between}
+    .b-actions{display:flex;gap:8px}
+    .primary{background:var(--brand);color:#fff;border:none}
+    /* Drawer */
+    .drawer{position:fixed;inset:0;z-index:50}
+    .backdrop{position:absolute;inset:0;background:rgba(0,0,0,.35)}
+    .panel{position:absolute;top:0;right:0;height:100%;width:100%;max-width:420px;background:#fff;box-shadow:-6px 0 20px rgba(0,0,0,.15);display:flex;flex-direction:column}
+    .panel-head{padding:16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+    .panel-body{flex:1;overflow:auto}
+    .empty{padding:24px;color:var(--muted)}
+    .list{list-style:none;margin:0;padding:0}
+    .item{display:flex;gap:12px;align-items:center;padding:16px;border-bottom:1px solid var(--border)}
+    .thumb{width:56px;height:56px;border-radius:12px;object-fit:cover;background:#f3f4f6}
+    .item-title{margin:0;font-weight:600}
+    .item-sub{font-size:13px;color:var(--muted)}
+    .item-amt{font-weight:700}
+    .item-controls{margin-top:8px;display:flex;align-items:center;gap:8px}
+    .smallbtn{padding:6px 10px;border:1px solid var(--border);border-radius:10px;background:#fff;font-size:13px;cursor:pointer}
+    .footer{padding:16px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:12px}
+    .grid2{display:grid;grid-template-columns:1fr;gap:10px}
+    @media(min-width:640px){.grid2{grid-template-columns:1fr 1fr}}
+    .input,.textarea{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:12px;font-size:14px}
+    .textarea{resize:vertical;min-height:84px}
+    .foot-row{display:flex;align-items:center;justify-content:space-between}
+    .muted{font-size:13px;color:var(--muted)}
+    .copy{margin:24px 0 80px;text-align:center;font-size:12px;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-badge">HC</div>
+        <div>
+          <div class="brand-title">Himaalayan Cafe</div>
+          <div class="brand-sub">Authentic Indian bites • Open 11 AM – 11 PM</div>
+        </div>
+      </div>
+      <button class="btn" id="openCartBtn">Cart <span class="badge" id="cartCount">0</span></button>
+    </div>
+  </header>
+
+  <!-- Filters -->
+  <section class="container filters">
+    <div class="row">
+      <input id="searchInput" class="search" placeholder="Search dishes (e.g., biryani, paneer)" />
+      <select id="categorySelect" class="select"></select>
+    </div>
+  </section>
+
+  <!-- Menu Grid -->
+  <main class="container" style="padding-bottom:96px">
+    <div class="grid" id="menuGrid"></div>
+
+    <!-- Bottom Bar -->
+    <div class="bottombar">
+      <div class="container">
+        <div class="bottombar-inner">
+          <div>
+            <div class="muted">Items: <span id="bbItems">0</span></div>
+            <div class="price">Total: <span id="bbTotal">₹0</span></div>
+          </div>
+          <div class="b-actions">
+            <button class="btn" id="viewCartBtn">View Cart</button>
+            <button class="btn primary" id="waOrderBtn">Order via WhatsApp</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Cart Drawer -->
+  <div class="drawer" id="drawer" style="display:none">
+    <div class="backdrop" id="backdrop"></div>
+    <aside class="panel">
+      <div class="panel-head">
+        <div class="brand-title">Your Cart</div>
+        <button class="btn" id="closeCartBtn">Close</button>
+      </div>
+      <div class="panel-body">
+        <p class="empty" id="emptyMsg">Your cart is empty. Add some delicious dishes! 😋</p>
+        <ul class="list" id="cartList" style="display:none"></ul>
+      </div>
+      <div class="footer">
+        <div class="grid2">
+          <input id="custName" class="input" placeholder="Your name (optional)" />
+          <input id="custPhone" class="input" placeholder="Your phone (optional)" />
+        </div>
+        <textarea id="note" class="textarea" placeholder="Any special instructions? (e.g., less spicy, no onion)"></textarea>
+        <div class="foot-row">
+          <div>
+            <div class="muted">Items: <span id="fItems">0</span></div>
+            <div class="price">Total: <span id="fTotal">₹0</span></div>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button class="btn" id="clearBtn">Clear</button>
+            <button class="btn primary" id="placeBtn">Place Order</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="container copy">© <span id="year"></span> Himaalayan Cafe • Orders via WhatsApp</div>
+
+  <script>
+    // ====== CONFIG ======
+    // Replace with your restaurant owner's WhatsApp number (country code + number, no plus sign)
+    // Example: India +91 9876543210 -> "919876543210"
+    const OWNER_WHATSAPP_PHONE = "919876543210";
+
+    // ====== DATA ======
+    const DISHES = [
+      { id: "paneer-tikka", name: "Paneer Tikka", price: 220, veg: true, category: "Starter", img: "https://images.unsplash.com/photo-1604908176997-431c82f36662?q=80&w=1200&auto=format&fit=crop" },
+      { id: "chicken-tikka", name: "Chicken Tikka", price: 260, veg: false, category: "Starter", img: "https://images.unsplash.com/photo-1591899075032-042b1f3a8696?q=80&w=1200&auto=format&fit=crop" },
+      { id: "butter-chicken", name: "Butter Chicken", price: 320, veg: false, category: "Main Course", img: "https://images.unsplash.com/photo-1604908554027-8d9f3bf8ab40?q=80&w=1200&auto=format&fit=crop" },
+      { id: "dal-makhani", name: "Dal Makhani", price: 240, veg: true, category: "Main Course", img: "https://images.unsplash.com/photo-1631452180519-207d04b2d4cf?q=80&w=1200&auto=format&fit=crop" },
+      { id: "naan", name: "Butter Naan", price: 60, veg: true, category: "Breads", img: "https://images.unsplash.com/photo-1563636619-e9143da7973b?q=80&w=1200&auto=format&fit=crop" },
+      { id: "jeera-rice", name: "Jeera Rice", price: 160, veg: true, category: "Rice", img: "https://images.unsplash.com/photo-1633933037570-0d0bbd2fdd6b?q=80&w=1200&auto=format&fit=crop" },
+      { id: "biryani", name: "Chicken Biryani", price: 300, veg: false, category: "Rice", img: "https://images.unsplash.com/photo-1604908811849-0fc9a3b9a2a8?q=80&w=1200&auto=format&fit=crop" },
+      { id: "gulab-jamun", name: "Gulab Jamun (2 pc)", price: 120, veg: true, category: "Dessert", img: "https://images.unsplash.com/photo-1625940974722-2dfb23808439?q=80&w=1200&auto=format&fit=crop" },
+    ];
+
+    // ====== STATE (LocalStorage) ======
+    const LS_CART = "him-cafe-cart-v1";
+    const LS_NOTE = "him-cafe-note-v1";
+    const LS_CUST = "him-cafe-customer-v1";
+
+    const loadLocal = (key, fallback) => {
+      try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch { return fallback; }
+    };
+    const saveLocal = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} };
+
+    let cart = loadLocal(LS_CART, {}); // {id: { ...dish, qty }}
+    let note = loadLocal(LS_NOTE, "");
+    let customer = loadLocal(LS_CUST, { name: "", phone: "" });
+
+    // ====== ELEMENTS ======
+    const yearEl = document.getElementById('year');
+    const menuGrid = document.getElementById('menuGrid');
+    const searchInput = document.getElementById('searchInput');
+    const categorySelect = document.getElementById('categorySelect');
+
+    const cartCountEl = document.getElementById('cartCount');
+    const bbItems = document.getElementById('bbItems');
+    const bbTotal = document.getElementById('bbTotal');
+
+    const drawer = document.getElementById('drawer');
+    const backdrop = document.getElementById('backdrop');
+    const openCartBtn = document.getElementById('openCartBtn');
+    const viewCartBtn = document.getElementById('viewCartBtn');
+    const closeCartBtn = document.getElementById('closeCartBtn');
+    const placeBtn = document.getElementById('placeBtn');
+    const waOrderBtn = document.getElementById('waOrderBtn');
+    const clearBtn = document.getElementById('clearBtn');
+
+    const emptyMsg = document.getElementById('emptyMsg');
+    const cartList = document.getElementById('cartList');
+    const fItems = document.getElementById('fItems');
+    const fTotal = document.getElementById('fTotal');
+    const custName = document.getElementById('custName');
+    const custPhone = document.getElementById('custPhone');
+    const noteEl = document.getElementById('note');
+
+    // ====== UTILS ======
+    const formatINR = n => new Intl.NumberFormat('en-IN', { style:'currency', currency:'INR'}).format(n);
+
+    const categories = ["All", ...Array.from(new Set(DISHES.map(d => d.category)))];
+    categorySelect.innerHTML = categories.map(c => `<option value="${c}">${c}</option>`).join('');
+
+    function filteredDishes() {
+      const q = searchInput.value.trim().toLowerCase();
+      const cat = categorySelect.value;
+      return DISHES.filter(d => (cat === 'All' || d.category === cat) && d.name.toLowerCase().includes(q));
+    }
+
+    function renderMenu() {
+      const data = filteredDishes();
+      menuGrid.innerHTML = data.map(d => `
+        <article class="card">
+          <div class="imgwrap"><img src="${d.img}" alt="${d.name}" class="img"/></div>
+          <div class="card-body">
+            <div class="card-top">
+              <h3 class="card-title">${d.name}</h3>
+              <span class="dot ${d.veg ? 'dot-veg':'dot-nonveg'}" title="${d.veg?'Vegetarian':'Non-Veg'}"></span>
+            </div>
+            <div class="card-sub">${d.category}</div>
+            <div class="card-bottom">
+              <span class="price">${formatINR(d.price)}</span>
+              <div class="qtybox">
+                ${cart[d.id]?.qty ? `
+                  <button class="qtybtn" data-dec="${d.id}">−</button>
+                  <span style="min-width:24px;text-align:center;font-weight:600">${cart[d.id].qty}</span>
+                  <button class="qtybtn" data-inc="${d.id}">＋</button>
+                ` : `
+                  <button class="addbtn" data-add="${d.id}">Add</button>
+                `}
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function cartItemsArr() { return Object.values(cart); }
+    function cartCount() { return cartItemsArr().reduce((s,i)=>s+i.qty,0); }
+    function cartTotal() { return cartItemsArr().reduce((s,i)=>s+i.qty*i.price,0); }
+
+    function syncLS() {
+      saveLocal(LS_CART, cart);
+      saveLocal(LS_NOTE, note);
+      saveLocal(LS_CUST, customer);
+    }
+
+    function updateBars() {
+      cartCountEl.textContent = cartCount();
+      bbItems.textContent = cartCount();
+      bbTotal.textContent = formatINR(cartTotal());
+      fItems.textContent = cartCount();
+      fTotal.textContent = formatINR(cartTotal());
+    }
+
+    function renderCart() {
+      const items = cartItemsArr();
+      if (!items.length) {
+        emptyMsg.style.display = '';
+        cartList.style.display = 'none';
+        cartList.innerHTML = '';
+        return;
+      }
+      emptyMsg.style.display = 'none';
+      cartList.style.display = '';
+      cartList.innerHTML = items.map(i => `
+        <li class="item">
+          <img src="${i.img}" alt="${i.name}" class="thumb" />
+          <div style="flex:1;min-width:0">
+            <p class="item-title">${i.name}</p>
+            <p class="item-sub">${formatINR(i.price)} each</p>
+            <div class="item-controls">
+              <button class="qtybtn" data-dec="${i.id}">−</button>
+              <span style="min-width:24px;text-align:center;font-weight:600">${i.qty}</span>
+              <button class="qtybtn" data-inc="${i.id}">＋</button>
+              <button class="smallbtn" data-remove="${i.id}">Remove</button>
+            </div>
+          </div>
+          <div class="item-amt">${formatINR(i.price*i.qty)}</div>
+        </li>
+      `).join('');
+    }
+
+    function add(id){
+      const dish = DISHES.find(d=>d.id===id); if(!dish) return;
+      cart[id] = cart[id] || { ...dish, qty:0 };
+      cart[id].qty += 1;
+      syncLS(); renderMenu(); renderCart(); updateBars();
+    }
+    function dec(id){
+      const it = cart[id]; if(!it) return; it.qty -= 1; if(it.qty<=0) delete cart[id];
+      syncLS(); renderMenu(); renderCart(); updateBars();
+    }
+    function removeItem(id){ delete cart[id]; syncLS(); renderMenu(); renderCart(); updateBars(); }
+
+    function buildWAmessage(){
+      const parts = [];
+      parts.push('*Order — Himaalayan Cafe*');
+      if (customer.name) parts.push(`Customer: ${customer.name}`);
+      if (customer.phone) parts.push(`Phone: ${customer.phone}`);
+      parts.push('', '*Items*:');
+      cartItemsArr().forEach(i => parts.push(`• ${i.name} x${i.qty} — ${formatINR(i.price*i.qty)}`));
+      parts.push('', `Subtotal: ${formatINR(cartTotal())}`);
+      if (note) parts.push('', `Note: ${note}`);
+      parts.push('\nPlease confirm the order and estimated time.\nThank you!');
+      return parts.join('\n');
+    }
+
+    function placeOrder(){
+      if (!cartItemsArr().length) { alert('Your cart is empty.'); return; }
+      const url = `https://wa.me/918700732484?text=${encodeURIComponent(buildWAmessage())}`;
+      window.open(url, '_blank');
+    }
+
+    // ====== EVENT WIRING ======
+    document.addEventListener('click', (e)=>{
+      const addId = e.target.getAttribute('data-add');
+      const incId = e.target.getAttribute('data-inc');
+      const decId = e.target.getAttribute('data-dec');
+      const remId = e.target.getAttribute('data-remove');
+      if (addId) add(addId);
+      if (incId) add(incId);
+      if (decId) dec(decId);
+      if (remId) removeItem(remId);
+      if (e.target === openCartBtn || e.target === viewCartBtn) drawer.style.display = '';
+      if (e.target === closeCartBtn || e.target === backdrop) drawer.style.display = 'none';
+      if (e.target === placeBtn || e.target === waOrderBtn) placeOrder();
+      if (e.target === clearBtn) { cart = {}; syncLS(); renderMenu(); renderCart(); updateBars(); }
+    });
+
+    searchInput.addEventListener('input', renderMenu);
+    categorySelect.addEventListener('change', renderMenu);
+
+    custName.value = customer.name; custPhone.value = customer.phone; noteEl.value = note;
+    custName.addEventListener('input', ()=>{ customer.name = custName.value; syncLS(); });
+    custPhone.addEventListener('input', ()=>{ customer.phone = custPhone.value; syncLS(); });
+    noteEl.addEventListener('input', ()=>{ note = noteEl.value; syncLS(); });
+
+    // ====== INIT ======
+    yearEl.textContent = new Date().getFullYear();
+    renderMenu(); renderCart(); updateBars();
+  </script>
+</body>
+</html>
